@@ -1,0 +1,69 @@
+%---------------------------------------------------------------------------%
+%->> MyThesis standalone entry (no Tex changes)
+%---------------------------------------------------------------------------%
+\documentclass[fontset=windows]{Style/neuthesis}%
+
+\usepackage[bibtex,myhdr,table,list,geometry,math]{Style/artratex}
+\usepackage{Style/artracom}% user defined commands
+\usepackage{amssymb}
+\usepackage{etoolbox}
+
+\def\alltex{}
+\begin{document}
+
+{
+  \titlecontents{chapter}
+  [1.55cm]
+  {\vspace{-1.2ex}\bf\large}
+  {\contentslabel{3em}}
+  {\hspace*{-3em}}
+  {
+    \mytitlerule
+    \chapterPageNumber
+    \contentspage
+  }
+  \titlecontents{section}
+  [1.4cm]
+  {\vspace{-0.8ex}\songti\normalsize}
+  {\contentslabel{1.5em}}{}
+  {\titlerule*[0.3pc]{\raisebox{0.5ex}{.}}\contentspage}
+
+  \titlecontents{subsection}
+  [2.6cm]{\vspace{-1.2ex}\songti}
+  {\contentslabel{2.5em}}{}
+  {\titlerule*[0.3pc]{\raisebox{0.5ex}{.}}\contentspage}
+}
+
+%-
+%-> Frontmatter
+%-
+\frontmatter
+\input{MyThesis/Frontpages}
+\input{MyThesis/Abstract}
+
+{
+  \begingroup
+  \let\cleardoublepage\clearpage
+  \setcounter{tocdepth}{2}
+  \tableofcontents
+  \endgroup
+  \linespread{1.5}
+}
+
+%-
+%-> Mainmatter
+%-
+\mainmatter
+\linespread{1.4}
+\zihao{-4}
+\input{MyThesis/Mainmatter}
+
+%-
+%-> Backmatter
+%-
+\backmatter
+\intotoc{\bibname}
+\bibliography{MyThesis/Biblio/ref}
+\input{MyThesis/Backmatter}
+
+\end{document}

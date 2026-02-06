@@ -1,0 +1,94 @@
+\ttl@change@i {\@ne }{chapter}{1.55cm}{\vspace {-1.2ex}\bf \large }{\contentslabel {3em}}{\hspace *{-3em}}{\mytitlerule \chapterPageNumber \contentspage }\relax 
+\ttl@change@v {chapter}{}{}{}\relax 
+\ttl@change@i {\@ne }{section}{1.4cm}{\vspace {-0.8ex}\songti \normalsize }{\contentslabel {1.5em}}{}{\titlerule *[0.3pc]{\raisebox {0.5ex}{.}}\contentspage }\relax 
+\ttl@change@v {section}{}{}{}\relax 
+\ttl@change@i {\@ne }{subsection}{2.6cm}{\vspace {-1.2ex}\songti }{\contentslabel {2.5em}}{}{\titlerule *[0.3pc]{\raisebox {0.5ex}{.}}\contentspage }\relax 
+\ttl@change@v {subsection}{}{}{}\relax 
+\contentsline {chapter}{独创性声明}{I}{chapter*.1}%
+\contentsline {chapter}{摘\hskip 1em\relax 要}{III}{chapter*.2}%
+\contentsline {chapter}{Abstract}{V}{chapter*.3}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {1}}\,章\hspace {.3em}}绪论}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}研究背景}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}NUMA架构}{1}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}持久内存}{3}{subsection.1.1.2}%
+\contentsline {section}{\numberline {1.2}国内外研究现状}{5}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}NUMA感知技术}{5}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}持久内存存储引擎}{6}{subsection.1.2.2}%
+\contentsline {section}{\numberline {1.3}研究目的和意义}{7}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}研究目的}{7}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}研究意义}{8}{subsection.1.3.2}%
+\contentsline {section}{\numberline {1.4}研究内容}{10}{section.1.4}%
+\contentsline {section}{\numberline {1.5}论文组织结构}{11}{section.1.5}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {2}}\,章\hspace {.3em}}相关工作}{13}{chapter.2}%
+\contentsline {section}{\numberline {2.1}基于内存的NUMA感知技术}{13}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Linux内置NUMA内存管理技术}{13}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}AutoNUMA：内存与线程迁移优化}{14}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Home Node：基于主节点的分配策略}{14}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}DINO：基于硬件的内存迁移与复制}{15}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.1.5}Carrefour：基于硬件的互联链路优化}{16}{subsection.2.1.5}%
+\contentsline {subsection}{\numberline {2.1.6}SAP-HANA NUMA：NUMA感知OLAP数据库}{17}{subsection.2.1.6}%
+\contentsline {section}{\numberline {2.2}基于持久内存的NUMA感知}{17}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Nap：NUMA感知的持久内存索引}{17}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}GoldenX：NUMA感知的持久内存事务处理}{18}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2.3}数据划分}{19}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Schism：基于图的数据库划分方法}{19}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}PREF：基于谓词引用的划分方法}{19}{subsection.2.3.2}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {3}}\,章\hspace {.3em}}基于多表关联关系的NUMA感知数据分区策略}{21}{chapter.3}%
+\contentsline {section}{\numberline {3.1}系统设计需求与挑战}{21}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}设计需求}{21}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}设计挑战}{23}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}基于表间关系图的数据分区}{24}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}1:n关系图}{25}{subsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.1.1}1:n关系图的基本概念}{25}{subsubsection.3.2.1.1}%
+\contentsline {subsubsection}{\numberline {3.2.1.2}隐式1:n关系的补充提取}{25}{subsubsection.3.2.1.2}%
+\contentsline {subsubsection}{\numberline {3.2.1.3}1:n关系图的构建流程}{26}{subsubsection.3.2.1.3}%
+\contentsline {subsection}{\numberline {3.2.2}事务共现矩阵}{27}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}事务亲和关系图}{29}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}基于字段的数据划分}{30}{subsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.4.1}划分字段选取条件}{30}{subsubsection.3.2.4.1}%
+\contentsline {subsubsection}{\numberline {3.2.4.2}字段选取流程}{30}{subsubsection.3.2.4.2}%
+\contentsline {section}{\numberline {3.3}动态负载变化自适应}{32}{section.3.3}%
+\contentsline {section}{\numberline {3.4}NUMA感知的线程调度}{33}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}基于数据分区的线程调度}{33}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}基于历史统计的线程调度}{34}{subsection.3.4.2}%
+\contentsline {section}{\numberline {3.5}本章小结}{35}{section.3.5}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {4}}\,章\hspace {.3em}}基于持久内存的NUMA架构设计}{37}{chapter.4}%
+\contentsline {section}{\numberline {4.1}DRAM-PM两层架构}{37}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}两层架构设计}{38}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}两级数据分区策略}{40}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}高并发NUMA内存池设计}{42}{section.4.2}%
+\contentsline {section}{\numberline {4.3}NUMA感知相关结构持久化}{45}{section.4.3}%
+\contentsline {section}{\numberline {4.4}NUMA感知的线程本地资源结构}{46}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}NUMA感知的UndoSegment}{47}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}NUMA感知的ThreadLocalTableCache}{49}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}本章小结}{51}{section.4.5}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {5}}\,章\hspace {.3em}}基于openGauss的持久内存NUMA感知系统集成}{53}{chapter.5}%
+\contentsline {section}{\numberline {5.1}openGauss nvmdb的NUMA架构改进}{53}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}FDW 接口层的扩展}{53}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}NVM 底层存储的 NUMA 架构改进}{53}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}NUMA 感知的线程资源分配机制}{55}{subsection.5.1.3}%
+\contentsline {section}{\numberline {5.2}基于事务亲和关系图的NUMA感知的实现}{57}{section.5.2}%
+\contentsline {section}{\numberline {5.3}事务共现矩阵异步更新}{59}{section.5.3}%
+\contentsline {section}{\numberline {5.4}线程调度机制实现}{62}{section.5.4}%
+\contentsline {section}{\numberline {5.5}本章小结}{63}{section.5.5}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {6}}\,章\hspace {.3em}}实验}{65}{chapter.6}%
+\contentsline {section}{\numberline {6.1}实验配置}{65}{section.6.1}%
+\contentsline {section}{\numberline {6.2}NUMA感知策略分析实验}{67}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}内存远程访问比例}{67}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}路由字段展示}{68}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.2.3}线程调度统计展示}{69}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}工作负载下系统性能对比}{70}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}不同NUMA感知系统整体性能对比}{71}{subsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.3.1.1}YCSB 工作负载下的性能对比}{71}{subsubsection.6.3.1.1}%
+\contentsline {subsubsection}{\numberline {6.3.1.2}TPCC 工作负载下的性能对比}{72}{subsubsection.6.3.1.2}%
+\contentsline {subsection}{\numberline {6.3.2}不同数据库系统性能对比}{73}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}NUMA节点粒度的扩展性实验}{75}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}动态负载变化实验}{76}{subsection.6.3.4}%
+\contentsline {section}{\numberline {6.4}本章小结}{76}{section.6.4}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {7}}\,章\hspace {.3em}}总结与展望}{79}{chapter.7}%
+\contentsline {section}{\numberline {7.1}总结}{79}{section.7.1}%
+\contentsline {section}{\numberline {7.2}展望}{80}{section.7.2}%
+\contentsline {chapter}{参考文献}{83}{section*.44}%
+\contentsline {chapter}{致谢}{89}{chapter*.46}%
+\contentsline {chapter}{攻读硕士学位期间取得的学术成果}{91}{chapter*.47}%
+\contentsfinish 

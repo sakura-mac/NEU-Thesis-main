@@ -1,0 +1,568 @@
+\begin{thebibliography}{83}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\relax\else
+  \urlstyle{same}\fi
+\providecommand{\href}[2]{\url{#2}}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+
+\bibitem[Lameter(2013)]{lameter2013numa}
+Lameter~C.
+\newblock Numa (non-uniform memory access): An overview: Numa becomes more
+  common because memory controllers get close to execution units on
+  microprocessors.\allowbreak[J].
+\newblock Queue, 2013, 11\penalty0 (7):\penalty0 40-51.
+
+\bibitem[Blagodurov\ et~al.(2010{\natexlab{a}})Blagodurov, Zhuravlev, and
+  Fedorova]{blagodurov2010contention}
+Blagodurov~S, Zhuravlev~S, Fedorova~A.
+\newblock Contention-aware scheduling on multicore systems\allowbreak[J].
+\newblock ACM Transactions on Computer Systems (TOCS), 2010, 28\penalty0
+  (4):\penalty0 1-45.
+
+\bibitem[木鸟杂记(2023)]{muniaoz}
+木鸟杂记.
+\newblock NUMA-Aware 执行引擎论文解读\allowbreak[EB/OL].
+\newblock 2023\allowbreak[2025-04-14].
+\newblock \url{https://zhuanlan.zhihu.com/p/648345174}.
+
+\bibitem[Chen(2016)]{chen2016review}
+Chen~A.
+\newblock A review of emerging non-volatile memory (nvm) technologies and
+  applications\allowbreak[J].
+\newblock Solid-State Electronics, 2016, 125:\penalty0 25-38.
+
+\bibitem[Yang\ et~al.(2020)Yang, Kim, Hoseinzadeh, Izraelevitz, and
+  Swanson]{yang2020empirical}
+Yang~J, Kim~J, Hoseinzadeh~M, et~al.
+\newblock An empirical guide to the behavior and use of scalable persistent
+  memory\allowbreak[C]//\allowbreak{}18th USENIX Conference on File and Storage
+  Technologies (FAST 20).
+\newblock 2020: 169-182.
+
+\bibitem[姜天洋\ 等(2022)姜天洋, 张广艳, and
+  李之悦]{jiang2022neicun}
+姜天洋, 张广艳, 李之悦.
+\newblock 内存事务中并发控制协议研究综述\allowbreak[J].
+\newblock 计算机研究与发展, 2022, 59\penalty0 (4):\penalty0 721-736.
+
+\bibitem[舒继武\ 等(2021)舒继武, 陈游旻, 胡庆达, and
+  陆游游]{shu2021feiyi}
+舒继武, 陈游旻, 胡庆达, 等.
+\newblock 非易失主存的系统软件研究进展\allowbreak[J].
+\newblock 中国科学: 信息科学, 2021.
+
+\bibitem[openGauss Community(2025)]{openGauss2025}
+openGauss Community.
+\newblock opengauss: An open-source database system\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://opengauss.org/en/}.
+
+\bibitem[Culler\ et~al.(1999)Culler, Singh, and Gupta]{culler1999parallel}
+Culler~D, Singh~J~P, Gupta~A.
+\newblock Parallel computer architecture: a hardware/software
+  approach\allowbreak[M].
+\newblock Gulf Professional Publishing, 1999.
+
+\bibitem[Ziakas\ et~al.(2010)Ziakas, Baum, Maddox, and
+  Safranek]{ziakas2010intel}
+Ziakas~D, Baum~A, Maddox~R~A, et~al.
+\newblock Intel{\textregistered} quickpath interconnect architectural features
+  supporting scalable system architectures\allowbreak[C]//\allowbreak{}2010
+  18th IEEE Symposium on High Performance Interconnects.
+\newblock IEEE, 2010: 1-6.
+
+\bibitem[Conway\ et~al.(2010)Conway, Kalyanasundharam, Donley, Lepak, and
+  Hughes]{conway2010cache}
+Conway~P, Kalyanasundharam~N, Donley~G, et~al.
+\newblock Cache hierarchy and memory subsystem of the amd opteron
+  processor\allowbreak[J].
+\newblock IEEE micro, 2010, 30\penalty0 (2):\penalty0 16-29.
+
+\bibitem[Li\ et~al.(1989)Li and Hudak]{li1989memory}
+Li~K, Hudak~P.
+\newblock Memory coherence in shared virtual memory systems\allowbreak[J].
+\newblock ACM Transactions on Computer Systems (TOCS), 1989, 7\penalty0
+  (4):\penalty0 321-359.
+
+\bibitem[Lovett\ et~al.(1996)Lovett and Clapp]{lovett1996sting}
+Lovett~T, Clapp~R.
+\newblock Sting: A cc-numa computer system for the commercial
+  marketplace\allowbreak[C]//\allowbreak{}Proceedings of the 23rd annual
+  international symposium on Computer architecture.
+\newblock 1996: 308-317.
+
+\bibitem[Gilbert\ et~al.(2012)Gilbert and Rowland]{gilbert2012intel}
+Gilbert~J, Rowland~M.
+\newblock The intel{\textregistered} xeon{\textregistered} processor e5 family
+  architecture, power efficiency, and
+  performance\allowbreak[C]//\allowbreak{}2012 IEEE Hot Chips 24 Symposium
+  (HCS).
+\newblock IEEE Computer Society, 2012: 1-25.
+
+\bibitem[Giceva\ et~al.(2014)Giceva, Alonso, Roscoe, and
+  Harris]{giceva2014deployment}
+Giceva~J, Alonso~G, Roscoe~T, et~al.
+\newblock Deployment of query plans on multicores\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2014, 8\penalty0 (3):\penalty0
+  233-244.
+
+\bibitem[Izraelevitz\ et~al.(2019)Izraelevitz, Yang, Zhang, Kim, Liu,
+  Memaripour, Soh, Wang, Xu, Dulloor, et~al.]{izraelevitz2019basic}
+Izraelevitz~J, Yang~J, Zhang~L, et~al.
+\newblock Basic performance measurements of the intel optane dc persistent
+  memory module\allowbreak[J].
+\newblock arXiv preprint arXiv:1903.05714, 2019.
+
+\bibitem[Koutsoukos\ et~al.(2021)Koutsoukos, Bhartia, Klimovic, and
+  Alonso]{koutsoukos2021use}
+Koutsoukos~D, Bhartia~R, Klimovic~A, et~al.
+\newblock How to use persistent memory in your database\allowbreak[J].
+\newblock arXiv preprint arXiv:2112.00425, 2021.
+
+\bibitem[Rudoff(2015)]{Rudoff2015}
+Rudoff~A.
+\newblock Persistent memory programming\allowbreak[EB/OL].
+\newblock 2015\allowbreak[2025-04-14].
+\newblock
+  \url{https://www.usenix.org/publications/login/august-2015/rudoff-persistent-memory-programming}.
+
+\bibitem[Group(2023)]{PostgreSQL2023}
+Group~P~G~D.
+\newblock Postgresql documentation: Using persistent memory as
+  tablespaces\allowbreak[EB/OL].
+\newblock 2023\allowbreak[2025-04-14].
+\newblock \url{https://www.postgresql.org/docs/current/storage.html}.
+
+\bibitem[Corporation(2024)]{Microsoft2024}
+Corporation~M.
+\newblock Configure persistent memory (pmem) for sql server on
+  windows\allowbreak[EB/OL].
+\newblock 2024\allowbreak[2025-04-14].
+\newblock
+  \url{https://learn.microsoft.com/en-us/sql/relational-databases/configure-windows/configure-persistent-memory?view=sql-server-ver16}.
+
+\bibitem[Corporation(2022)]{Oracle2022}
+Corporation~O.
+\newblock Persistent memory database for oracle database 21c\allowbreak[EB/OL].
+\newblock 2022\allowbreak[2025-04-14].
+\newblock
+  \url{https://docs.oracle.com/en/database/oracle/oracle-database/21/admin/oracle-database-structure-and-storage.html}.
+
+\bibitem[Kimura(2015)]{kimura2015foedus}
+Kimura~H.
+\newblock Foedus: Oltp engine for a thousand cores and
+  nvram\allowbreak[C]//\allowbreak{}Proceedings of the 2015 ACM SIGMOD
+  International Conference on Management of Data.
+\newblock 2015: 691-706.
+
+\bibitem[Van~Renen\ et~al.(2019)Van~Renen, Vogel, Leis, Neumann, and
+  Kemper]{van2019persistent}
+Van~Renen~A, Vogel~L, Leis~V, et~al.
+\newblock Persistent memory i/o
+  primitives\allowbreak[C]//\allowbreak{}Proceedings of the 15th International
+  Workshop on Data Management on New Hardware.
+\newblock 2019: 1-7.
+
+\bibitem[Liu\ et~al.(2021)Liu, Chen, and Chen]{liu2021zen}
+Liu~G, Chen~L, Chen~S.
+\newblock Zen: A high-throughput log-free oltp engine for non-volatile main
+  memory\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2021, 14\penalty0 (5):\penalty0
+  835-848.
+
+\bibitem[Benson\ et~al.(2021)Benson, Makait, and Rabl]{benson2021viper}
+Benson~L, Makait~H, Rabl~T.
+\newblock Viper: an efficient hybrid pmem-dram key-value store\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2021, 14\penalty0 (9):\penalty0
+  1544-1556.
+
+\bibitem[Corbet(2012)]{Corbet2012}
+Corbet~J.
+\newblock Autonuma: Automatic numa balancing\allowbreak[EB/OL].
+\newblock 2012\allowbreak[2025-04-14].
+\newblock \url{https://lwn.net/Articles/523405/}.
+
+\bibitem[Blagodurov\ et~al.(2011)Blagodurov and Fedorova]{blagodurov2011user}
+Blagodurov~S, Fedorova~A.
+\newblock User-level scheduling on numa multicore systems under
+  linux\allowbreak[C]//\allowbreak{}Linux symposium: volume 2011.
+\newblock 2011.
+
+\bibitem[Blagodurov\ et~al.(2010{\natexlab{b}})Blagodurov, Zhuravlev, Fedorova,
+  and Kamali]{blagodurov2010case}
+Blagodurov~S, Zhuravlev~S, Fedorova~A, et~al.
+\newblock A case for numa-aware contention management on multicore
+  systems\allowbreak[C]//\allowbreak{}Proceedings of the 19th international
+  conference on Parallel architectures and compilation techniques.
+\newblock 2010{\natexlab{b}}: 557-558.
+
+\bibitem[Dashti\ et~al.(2013)Dashti, Fedorova, Funston, Gaud, Lachaize, Lepers,
+  Quema, and Roth]{dashti2013traffic}
+Dashti~M, Fedorova~A, Funston~J, et~al.
+\newblock Traffic management: a holistic approach to memory placement on numa
+  systems\allowbreak[J].
+\newblock ACM SIGPLAN Notices, 2013, 48\penalty0 (4):\penalty0 381-394.
+
+\bibitem[Psaroudakis\ et~al.(2016)Psaroudakis, Scheuer, May, Sellami, and
+  Ailamaki]{psaroudakis2016adaptive}
+Psaroudakis~I, Scheuer~T, May~N, et~al.
+\newblock Adaptive numa-aware data placement and task scheduling for analytical
+  workloads in main-memory column-stores\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2016, 10\penalty0 (2):\penalty0
+  37-48.
+
+\bibitem[IBM(2025)]{IBMOLAPOLTP2025}
+IBM.
+\newblock Olap vs. oltp: What’s the difference?\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://www.ibm.com/think/topics/olap-vs-oltp}.
+
+\bibitem[Services(2025)]{AWSOLTPOLAP2025}
+Services~A~W.
+\newblock What's the difference between olap and oltp?\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock
+  \url{https://aws.amazon.com/compare/the-difference-between-olap-and-oltp/}.
+
+\bibitem[Wang\ et~al.(2021)Wang, Lu, Li, and Shu]{wang2021nap}
+Wang~Q, Lu~Y, Li~J, et~al.
+\newblock Nap: A $\{$Black-Box$\}$ approach to $\{$NUMA-Aware$\}$ persistent
+  memory indexes\allowbreak[C]//\allowbreak{}15th USENIX Symposium on Operating
+  Systems Design and Implementation (OSDI 21).
+\newblock 2021: 93-111.
+
+\bibitem[屠要峰\ 等(2021)屠要峰, 陈河堆, 王涵毅, 闫宗帅,
+  孔鲁, and 陈兵]{tu2021numa}
+屠要峰, 陈河堆, 王涵毅, 等.
+\newblock NUMA 感知的持久内存存储引擎优化设计\allowbreak[J].
+\newblock 软件学报, 2021, 33\penalty0 (3):\penalty0 891-908.
+
+\bibitem[Yang\ et~al.(2022)Yang, Yang, Han, Zhuang, Yang, Yang, Cheng, Zhao,
+  Shi, Xi, et~al.]{yang2022oceanbase}
+Yang~Z, Yang~C, Han~F, et~al.
+\newblock Oceanbase: a 707 million tpmc distributed relational database
+  system\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2022, 15\penalty0 (12):\penalty0
+  3385-3397.
+
+\bibitem[Jinzhuan Xinke~Co.(2024)]{GoldenDB2024}
+Jinzhuan Xinke~Co.~L.
+\newblock Goldendb distributed database\allowbreak[EB/OL].
+\newblock 2024\allowbreak[2025-04-14].
+\newblock \url{https://www.goldendbjz.com}.
+
+\bibitem[Huang\ et~al.(2020)Huang, Liu, Cui, Fang, Ma, Xu, Shen, Tang, Zhou,
+  Huang, et~al.]{huang2020tidb}
+Huang~D, Liu~Q, Cui~Q, et~al.
+\newblock Tidb: a raft-based htap database\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2020, 13\penalty0 (12):\penalty0
+  3072-3084.
+
+\bibitem[Li\ et~al.(2021)Li, Zhou, Sun, Yu, Han, Jin, Li, Wang, and
+  Li]{li2021opengauss}
+Li~G, Zhou~X, Sun~J, et~al.
+\newblock opengauss: An autonomous database system\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2021, 14\penalty0 (12):\penalty0
+  3028-3042.
+
+\bibitem[Kalia\ et~al.(2016)Kalia, Kaminsky, and Andersen]{kalia2016design}
+Kalia~A, Kaminsky~M, Andersen~D~G.
+\newblock Design guidelines for high performance $\{$RDMA$\}$
+  systems\allowbreak[C]//\allowbreak{}2016 USENIX annual technical conference
+  (USENIX ATC 16).
+\newblock 2016: 437-450.
+
+\bibitem[Das~Sharma\ et~al.(2024)Das~Sharma, Blankenship, and
+  Berger]{das2024introduction}
+Das~Sharma~D, Blankenship~R, Berger~D.
+\newblock An introduction to the compute express link (cxl)
+  interconnect\allowbreak[J].
+\newblock ACM Computing Surveys, 2024, 56\penalty0 (11):\penalty0 1-37.
+
+\bibitem[Mittal\ et~al.(2015)Mittal and Vetter]{mittal2015survey}
+Mittal~S, Vetter~J~S.
+\newblock A survey of cpu-gpu heterogeneous computing techniques\allowbreak[J].
+\newblock ACM Computing Surveys (CSUR), 2015, 47\penalty0 (4):\penalty0 1-35.
+
+\bibitem[Curino\ et~al.(2010)Curino, Jones, Zhang, and
+  Madden]{curino2010schism}
+Curino~C, Jones~E, Zhang~Y, et~al.
+\newblock Schism: a workload-driven approach to database replication and
+  partitioning\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2010, 3\penalty0 (1).
+
+\bibitem[Zamanian\ et~al.(2015)Zamanian, Binnig, and
+  Salama]{zamanian2015locality}
+Zamanian~E, Binnig~C, Salama~A.
+\newblock Locality-aware partitioning in parallel database
+  systems\allowbreak[C]//\allowbreak{}Proceedings of the 2015 ACM SIGMOD
+  International Conference on Management of Data.
+\newblock 2015: 17-30.
+
+\bibitem[Quamar\ et~al.(2013)Quamar, Kumar, and Deshpande]{quamar2013sword}
+Quamar~A, Kumar~K~A, Deshpande~A.
+\newblock Sword: scalable workload-aware data placement for transactional
+  workloads\allowbreak[C]//\allowbreak{}Proceedings of the 16th international
+  conference on extending database technology.
+\newblock 2013: 430-441.
+
+\bibitem[Oracle(2025)]{MySQLUndoLogs2025}
+Oracle.
+\newblock Innodb undo logs\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://dev.mysql.com/doc/refman/8.0/en/innodb-undo-logs.html}.
+
+\bibitem[Contributors(2025{\natexlab{a}})]{WikipediaLevenshtein2025}
+Contributors~W.
+\newblock Levenshtein distance\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://en.wikipedia.org/wiki/Levenshtein_distance}.
+
+\bibitem[Council(2010)]{TPC2010}
+Council~T~P~P.
+\newblock Tpc benchmark c: Standard specification\allowbreak[EB/OL].
+\newblock 2010\allowbreak[2025-04-14].
+\newblock \url{http://www.tpc.org/tpcc/}.
+
+\bibitem[Contributors(2025{\natexlab{b}})]{WikipediaNormalizationStats2025}
+Contributors~W.
+\newblock Normalization (statistics)\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://en.wikipedia.org/wiki/Normalization_(statistics)}.
+
+\bibitem[Weisstein(2025)]{WolframFrobenius2025}
+Weisstein~E~W.
+\newblock Frobenius norm\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://mathworld.wolfram.com/FrobeniusNorm.html}.
+
+\bibitem[numactl Contributors(2025)]{LibnumaGitHub2025}
+numactl Contributors.
+\newblock numactl: Numa policy library\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://github.com/numactl/numactl}.
+
+\bibitem[man-pages Project(2025)]{LinuxSchedSetaffinity2025}
+man-pages Project~L.
+\newblock sched\_setaffinity(2) - linux manual page\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html}.
+
+\bibitem[Gaud\ et~al.(2015)Gaud, Lepers, Funston, Dashti, Fedorova, Qu{\'e}ma,
+  Lachaize, and Roth]{gaud2015challenges}
+Gaud~F, Lepers~B, Funston~J, et~al.
+\newblock Challenges of memory management on modern numa systems\allowbreak[J].
+\newblock Communications of the ACM, 2015, 58\penalty0 (12):\penalty0 59-66.
+
+\bibitem[Intel(2025)]{IntelPMDK2025}
+Intel.
+\newblock Persistent memory development kit\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://pmem.io/pmdk/}.
+
+\bibitem[Smith(1979)]{smith1979characterizing}
+Smith~A~J.
+\newblock Characterizing the storage process and its effect on the update of
+  main memory by write through\allowbreak[J].
+\newblock Journal of the ACM (JACM), 1979, 26\penalty0 (1):\penalty0 6-27.
+
+\bibitem[{numactl contributors}(2025)]{NumaLibnuma2025}
+{numactl contributors}.
+\newblock {libnuma.c} source code\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://github.com/codyps/numactl/blob/master/libnuma.c}.
+
+\bibitem[Kenwright(2022)]{kenwright2022fast}
+Kenwright~B.
+\newblock Fast efficient fixed-size memory pool: No loops and no
+  overhead\allowbreak[J].
+\newblock arXiv e-prints, 2022:\penalty0 arXiv-2210.
+
+\bibitem[{Linux man-pages Project}(2025{\natexlab{a}})]{NUMAMan2025}
+{Linux man-pages Project}.
+\newblock numa(3) - {NUMA} policy library\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://man7.org/linux/man-pages/man3/numa.3.html}.
+
+\bibitem[Leis\ et~al.(2014)Leis, Boncz, Kemper, and Neumann]{leis2014morsel}
+Leis~V, Boncz~P, Kemper~A, et~al.
+\newblock Morsel-driven parallelism: a numa-aware query evaluation framework
+  for the many-core age\allowbreak[C]//\allowbreak{}Proceedings of the 2014 ACM
+  SIGMOD international conference on Management of data.
+\newblock 2014: 743-754.
+
+\bibitem[{Micron Technology, Inc.}(2025)]{MicronDRAM2025}
+{Micron Technology, Inc.}
+\newblock {DRAM} technology overview\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://www.micron.com/products/dram}.
+
+\bibitem[Arulraj\ et~al.(2016)Arulraj, Perron, and Pavlo]{arulraj2016write}
+Arulraj~J, Perron~M, Pavlo~A.
+\newblock Write-behind logging\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2016, 10\penalty0 (4):\penalty0
+  337-348.
+
+\bibitem[Oukid\ et~al.(2016)Oukid, Lasperas, Nica, Willhalm, and
+  Lehner]{oukid2016fptree}
+Oukid~I, Lasperas~J, Nica~A, et~al.
+\newblock Fptree: A hybrid scm-dram persistent and concurrent b-tree for
+  storage class memory\allowbreak[C]//\allowbreak{}Proceedings of the 2016
+  International Conference on Management of Data.
+\newblock 2016: 371-386.
+
+\bibitem[Wang\ et~al.(2012)Wang, Dey, Mars, Tang, Davidson, and
+  Soffa]{wang2012performance}
+Wang~W, Dey~T, Mars~J, et~al.
+\newblock Performance analysis of thread mappings with a holistic view of the
+  hardware resources\allowbreak[C]//\allowbreak{}2012 IEEE International
+  Symposium on Performance Analysis of Systems \& Software.
+\newblock IEEE, 2012: 156-167.
+
+\bibitem[Bernstein\ et~al.(1981)Bernstein and
+  Goodman]{bernstein1981concurrency}
+Bernstein~P~A, Goodman~N.
+\newblock Concurrency control in distributed database systems\allowbreak[J].
+\newblock ACM Computing Surveys (CSUR), 1981, 13\penalty0 (2):\penalty0
+  185-221.
+
+\bibitem[{Oracle Corporation}(2025{\natexlab{a}})]{OracleRowid2025}
+{Oracle Corporation}.
+\newblock {Oracle} database concepts: {ROWID} mapping\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock
+  \url{https://docs.oracle.com/en/database/oracle/oracle-database/21/cncpt/logical-storage-structures.html}.
+
+\bibitem[F{\"u}rnkranz(2002)]{furnkranz2002round}
+F{\"u}rnkranz~J.
+\newblock Round robin classification\allowbreak[J].
+\newblock Journal of Machine Learning Research, 2002, 2\penalty0
+  (Mar):\penalty0 721-747.
+
+\bibitem[{PostgreSQL Global Development
+  Group}(2025{\natexlab{a}})]{PostgresFDW2025}
+{PostgreSQL Global Development Group}.
+\newblock Foreign data wrappers in {PostgreSQL}\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://www.postgresql.org/docs/current/postgres-fdw.html}.
+
+\bibitem[Kim\ et~al.(2021)Kim, Krishnan, Fu, Kashyap, and Min]{kim2021pactree}
+Kim~W~H, Krishnan~R~M, Fu~X, et~al.
+\newblock Pactree: A high performance persistent range index using pac
+  guidelines\allowbreak[C]//\allowbreak{}Proceedings of the ACM SIGOPS 28th
+  Symposium on Operating Systems Principles.
+\newblock 2021: 424-439.
+
+\bibitem[{Juejin Community}(2022)]{JuejinRedo2022}
+{Juejin Community}.
+\newblock Understanding database redo log\allowbreak[EB/OL].
+\newblock 2022\allowbreak[2025-04-14].
+\newblock \url{https://juejin.cn/post/7166262385576476709}.
+
+\bibitem[{Zhihu Community}(2020)]{ZhihuAppDirect2020}
+{Zhihu Community}.
+\newblock {Intel Optane Persistent Memory Modes}\allowbreak[EB/OL].
+\newblock 2020\allowbreak[2025-04-14].
+\newblock \url{https://zhuanlan.zhihu.com/p/264478058}.
+
+\bibitem[{YCSB Contributors}(2025)]{YCSBGitHub2025}
+{YCSB Contributors}.
+\newblock {YCSB} benchmark wiki\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://github.com/brianfrankcooper/YCSB/wiki/}.
+
+\bibitem[{Linux man-pages Project}(2025{\natexlab{b}})]{NUMAInterleave2025}
+{Linux man-pages Project}.
+\newblock numa(3) - {NUMA} interleave policy\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://man7.org/linux/man-pages/man3/numa.3.html}.
+
+\bibitem[{Linux man-pages Project}(2025{\natexlab{c}})]{NUMABind2025}
+{Linux man-pages Project}.
+\newblock numa(3) - {NUMA} bind policy\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://man7.org/linux/man-pages/man3/numa.3.html}.
+
+\bibitem[{plantegg}(2021)]{PlanteggCPU2021}
+{plantegg}.
+\newblock {CPU} performance and {Cache}\allowbreak[EB/OL].
+\newblock 2021\allowbreak[2025-04-14].
+\newblock
+  \url{https://plantegg.github.io/2021/07/19/CPU%E6%80%A7%E8%83%BD%E5%92%8CCACHE/}.
+
+\bibitem[{PostgreSQL Global Development
+  Group}(2025{\natexlab{b}})]{Postgres132025}
+{PostgreSQL Global Development Group}.
+\newblock {PostgreSQL} 13 documentation\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock \url{https://www.postgresql.org/docs/13/index.html}.
+
+\bibitem[{Oracle Corporation}(2025{\natexlab{b}})]{Oracle21c2025}
+{Oracle Corporation}.
+\newblock {Oracle} database 21c enterprise edition
+  documentation\allowbreak[EB/OL].
+\newblock 2025\allowbreak[2025-04-14].
+\newblock
+  \url{https://docs.oracle.com/en/database/oracle/oracle-database/21/index.html}.
+
+\bibitem[M{\"u}hlig\ et~al.(2023)M{\"u}hlig and Teubner]{muhlig2023micro}
+M{\"u}hlig~J, Teubner~J.
+\newblock Micro partitioning: Friendly to the hardware and the
+  developer\allowbreak[C]//\allowbreak{}Proceedings of the 19th International
+  Workshop on Data Management on New Hardware.
+\newblock 2023: 27-34.
+
+\bibitem[Taft\ et~al.(2014)Taft, Mansour, Serafini, Duggan, Elmore, Aboulnaga,
+  Pavlo, and Stonebraker]{taft2014store}
+Taft~R, Mansour~E, Serafini~M, et~al.
+\newblock E-store: Fine-grained elastic partitioning for distributed
+  transaction processing systems\allowbreak[J].
+\newblock Proceedings of the VLDB Endowment, 2014, 8\penalty0 (3):\penalty0
+  245-256.
+
+\bibitem[Li\ et~al.(2024)Li, Wang, and Chen]{li2024opengauss}
+Li~G~L, Wang~J, Chen~G.
+\newblock opengauss: An enterprise-grade open-source database
+  system\allowbreak[J].
+\newblock Journal of Computer Science and Technology, 2024, 39\penalty0
+  (5):\penalty0 1007-1028.
+
+\bibitem[Saroliya\ et~al.(2024)Saroliya, Arima, Liu, and
+  Schulz]{saroliya2024reinforcement}
+Saroliya~U, Arima~E, Liu~D, et~al.
+\newblock Reinforcement learning-driven co-scheduling and diverse resource
+  assignments on numa systems\allowbreak[C]//\allowbreak{}2024 IEEE 42nd
+  International Conference on Computer Design (ICCD).
+\newblock IEEE, 2024: 170-178.
+
+\bibitem[Son\ et~al.(2018)Son and Buyya]{son2018priority}
+Son~J, Buyya~R.
+\newblock Priority-aware vm allocation and network bandwidth provisioning in
+  software-defined networking (sdn)-enabled clouds\allowbreak[J].
+\newblock IEEE Transactions on Sustainable Computing, 2018, 4\penalty0
+  (1):\penalty0 17-28.
+
+\bibitem[Tang\ et~al.(2024)Tang, Ai, and Wu]{tang2024tiresias}
+Tang~W, Ai~T, Wu~J.
+\newblock Tiresias: Optimizing numa performance with cxl memory and
+  locality-aware process scheduling\allowbreak[C]//\allowbreak{}Proceedings of
+  the ACM Turing Award Celebration Conference-China 2024.
+\newblock 2024: 6-11.
+
+\bibitem[Zhou\ et~al.(2023)Zhou, Peng, Zhang, Zhang, Ren, Li, Fu, Cui, Li, Wu,
+  et~al.]{zhou2023geogauss}
+Zhou~W, Peng~Q, Zhang~Z, et~al.
+\newblock Geogauss: Strongly consistent and light-coordinated oltp for
+  geo-replicated sql database\allowbreak[J].
+\newblock Proceedings of the ACM on Management of Data, 2023, 1\penalty0
+  (1):\penalty0 1-27.
+
+\bibitem[Boissier\ et~al.(2018)Boissier and Daniel]{boissier2018workload}
+Boissier~M, Daniel~K.
+\newblock Workload-driven horizontal partitioning and pruning for large htap
+  systems\allowbreak[C]//\allowbreak{}2018 IEEE 34th International Conference
+  on Data Engineering Workshops (ICDEW).
+\newblock IEEE, 2018: 116-121.
+
+\end{thebibliography}

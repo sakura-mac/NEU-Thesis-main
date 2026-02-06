@@ -1,0 +1,50 @@
+% !TEX ROOT = ../Thesis.tex 
+%-
+%-> 中文摘要
+%-
+\chapter{摘\quad 要}\chaptermark{摘\quad 要}% 摘要标题
+% \setcounter{page}{1}% 开始页码
+% \pagenumbering{Roman}% 页码符号
+% 22p / 12p = 1.83
+\linespread{1.5}
+\zihao{-4}
+% \setlength{\baselineskip}{20pt}
+
+随着数据驱动应用的飞速发展，数据库系统需要处理大规模数据和高并发访问，传统数据库在性能和扩展性上面临瓶颈，因此非均匀内存访问（NUMA）架构因其高带宽和可扩展性成为现代服务器的主流设计，以及持久内存（PM）作为一种兼具大容量和低延迟的新型存储介质，为数据库系统提供了新的优化空间。但NUMA架构下线程跨NUMA节点的远程内存访问会导致显著的延迟开销，降低事务处理效率，而持久内存的性能在NUMA架构下受到远程访问的影响更严重，并且不同于基于磁盘的数据库系统，基于持久内存的数据库会将如日志、索引等存储结构写入持久内存，导致系统受到跨NUMA访问的影响范围更广。因此设计持久内存原生的数据库系统需要解决上述挑战，本文提出了一种基于持久内存的NUMA-aware事务处理技术，旨在通过优化数据放置和线程调度，降低数据库系统整体跨NUMA节点访问持久内存的开销，提高事务处理的性能和效率。
+
+本文基于华为openGauss数据库，与华为合作设计了原生的持久内存数据库openGauss-nvmdb，并实现了NUMA感知的事务处理技术。本文的研究内容和贡献如下：
+
+第一，本文分析了数据库事务的特点，特别是事务亲和性，即不同表中的数据在事务中被共同访问形成的表间关系。通过解析被高频地共同访问的表集合，以及表间的外键联系，为数据分区提供依据。基于此，我们提出了一种基于多表关联关系的NUMA感知数据分区策略，通过构建表间事务亲和关系图（Transaction Affinity Graph）和NUMA分区映射表，将经常一起访问的表中包含的数据按相同的映射规则划分到不同NUMA节点，并通过自适应线程调度策略，确保线程与数据所在的NUMA节点进行绑定，确保事务访问的数据尽可能位于同一个NUMA节点中，减少远程访问的开销。
+
+第二，为了最大化基于数据划分的NUMA感知性能，在架构设计方面，本文设计了基于持久内存的NUMA感知存储引擎，包括DRAM-PM两层架构、高并发NUMA内存池以及NUMA感知的线程资源结构设计。DRAM-PM两层架构充分利用了持久内存的大容量和低延迟特性，通过两级数据分区策略，进一步优化了数据的分布和访问性能。高并发NUMA内存池通过本地与全局数据结构的设计，尽可能减少锁争用，保证高并发地本地内存分配，NUMA感知的线程资源结构使除表数据外的资源结构访问也本地化完成。
+
+第三，在实现方面，我们在开源数据库系统openGauss的持久内存存储引擎nvmdb基础上，对NUMA架构进行了改进，实现了整体架构的NUMA扩展，基于事务亲和关系图的NUMA感知数据分区和线程调度。
+
+实验结果表明，本论文提出的技术方案在典型的OLTP负载TPCC以及YCSB实例下，能够显著提升数据库系统的性能。与现有技术相比，我们的方法在数据放置和线程调度方面表现出更高的效率，多数表的数据能够按照相同的映射规则划分到同一NUMA节点，有效减少了远程访问的开销，提高了事务处理的性能。
+
+综上所述，本论文提出了一种基于持久内存的NUMA感知事务处理技术，通过对数据库事务特点的深入分析和优化，实现了数据放置和线程调度的
+NUMA
+感知优化，显著提高了数据库系统的性能和效率。该技术为持久内存数据库在
+NUMA架构下的性能优化提供了有效的解决方案，具有重要的理论意义和实践价值。
+
+\keywords{持久内存; NUMA感知; 数据分区; 高并发; 事务处理;}% 中文关键词
+%-
+%-> 英文摘要
+%-
+\chapter{Abstract}\chaptermark{Abstract}% 摘要标题
+
+With the rapid development of data-driven applications, database systems face the challenge of handling large-scale data and high-concurrency access. Traditional databases encounter bottlenecks in performance and scalability. Consequently, Non-Uniform Memory Access (NUMA) architectures have become the mainstream design for modern servers due to their high bandwidth and scalability, while Persistent Memory (PM), as a novel storage medium combining large capacity and low latency, offers new optimization opportunities for database systems. However, remote memory access across NUMA nodes by threads incurs significant latency overhead, reducing transaction processing efficiency. The performance of persistent memory is particularly sensitive to remote access in NUMA architectures. Moreover, persistent memory-based databases store structures such as logs and indexes directly in persistent memory rather than on disk, amplifying the impact of cross-NUMA access across the system. To address these challenges in designing a persistent memory-native database system, this paper proposes a NUMA-aware transaction processing technique. By optimizing data placement and thread scheduling, our approach minimizes the overhead of cross-NUMA node access to persistent memory, thereby enhancing the performance and efficiency of transaction processing.
+
+This research is based on Huawei's openGauss database, and in collaboration with Huawei, we have designed a native persistent memory database, openGauss-nvmdb, and implemented NUMA-aware transaction processing techniques. The main contributions of this paper are as follows:
+
+First, we analyze the characteristics of database transactions, particularly transaction affinity, which refers to the inter-table relationships formed by data that are frequently accessed together within transactions. By identifying frequently co-accessed table sets and foreign key relationships, we provide a basis for data partitioning. Based on this, we propose a NUMA-aware data partitioning strategy that considers multi-table relationships. By constructing a transaction affinity graph (TransAffinityGraph) and a NUMA partition mapping table, data from frequently co-accessed tables are partitioned onto the same NUMA node using a consistent mapping strategy. Additionally, we employ NUMA-aware thread resource allocation to ensure that threads are bound to the NUMA nodes where their data reside, minimizing remote access overhead.
+
+Second, to maximize the performance of NUMA-aware data partitioning, this paper proposes a NUMA-aware architecture based on persistent memory, encompassing a DRAM-PM two-tier architecture, a high-concurrency NUMA memory pool, and a NUMA-aware thread resource structure design. The DRAM-PM two-tier architecture leverages the large capacity and low latency of persistent memory, further optimizing data distribution and access performance through a two-level data partitioning strategy. The high-concurrency NUMA memory pool, designed with local and global data structures, minimizes lock contention to ensure efficient local memory allocation under high concurrency. Additionally, the NUMA-aware thread resource structure enables localized access to resource structures beyond table data, further enhancing performance.
+
+Third, in terms of implementation, we enhanced the NUMA architecture based on the persistent memory storage engine nvmdb of the open-source database system openGauss. We achieved a comprehensive NUMA extension of the architecture, implementing NUMA-aware data partitioning and thread scheduling based on a transaction affinity graph.
+
+Experimental results demonstrate that the proposed technique significantly improves database system performance in typical OLTP workloads, such as the TPCC benchmark. Compared to existing techniques, our approach achieves higher efficiency in data placement and thread scheduling, ensuring that most tables' data are mapped to the same NUMA node under a consistent partitioning strategy. This effectively reduces remote access overhead and enhances transaction processing performance.
+
+In summary, this paper presents a NUMA-aware transaction processing technique based on persistent memory. By conducting an in-depth analysis of database transaction characteristics and optimizing data placement and thread scheduling, we achieve NUMA-aware optimization that significantly enhances database system performance and efficiency. This technique provides an effective solution for optimizing persistent memory databases in NUMA architectures and holds significant theoretical and practical value.
+
+\englishkeywords{perrsistent memory; NUMA-aware; data partitioning; high concurrency; transaction processing;}

@@ -1,0 +1,329 @@
+ \documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{caption}
+
+
+    \title{DyLB-IVF: An Efficient Parallel Sparse Vector Retrieval System with Cache-Aware and Work-Stealing Optimizations}
+
+\author{\IEEEauthorblockN{Zifan Chen}
+\IEEEauthorblockA{\textit{School of Computer Science and Engineering} \\
+\textit{Northeastern University}\\
+Shenyang, China \\
+chenzf5@mails.neu.edu.cn}
+\and
+\IEEEauthorblockN{Shihao Zhao}
+\IEEEauthorblockA{\textit{School of Computer Science and Engineering} \\
+\textit{Northeastern University}\\
+Shenyang, China \\
+zhaoshih6@mails.neu.edu.cn}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Sparse vector approximate maximum inner product search (Sparse-AMIPS) is a core primitive in modern retrieval-augmented generation (RAG) systems. However, existing inverted-index-based solutions still suffer from redundant distance computations, frequent random memory accesses, and limited multi-core scalability. In this paper, we present DyLB-IVF, an efficient parallel sparse vector retrieval system that incorporates three key optimizations: (1) a value-storing inverted index that eliminates redundant forward index lookups; (2) cache-aware Block-Partitioning and adaptive L1 Mass Ratio Pruning (LMRP) that optimize memory access patterns and reduce search space; and (3) a fine-grained work-stealing scheduler with incremental result merging to ensure load balance. Experiments on NQ, SPLADE-FULL, and a RANDOM-5M synthetic benchmark show that DyLB-IVF improves single-threaded QPS by up to 4.4$\times$ over strong baselines, achieves 9.2$\times$ speedup at 10 threads, and maintains high recall across diverse data distributions.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Sparse-AMIPS, Inverted Index, SIMD, Work-Stealing, Retrieval-Augmented Generation
+\end{IEEEkeywords}
+
+
+\section{Introduction}
+
+Sparse vectors (e.g., SPLADE \cite{ref1}) are crucial in RAG systems \cite{ref2} for capturing precise lexical matches missed by dense retrievers, but their high dimensionality and sparsity render graph-based indices (e.g., HNSW \cite{ref3}) inefficient, necessitating specialized inverted indices for Sparse-AMIPS.
+    	Recent work has compared RAG architectures in detail~\cite{ref4}, proposed hardware--software co-designed systems for accelerating RAG pipelines~\cite{ref5}, and optimized query selection for RAG-based text completion~\cite{ref6}. These advances mainly focus on end-to-end RAG efficiency.
+
+Traditional inverted indices, however, face three key hardware bottlenecks: (1) scalar-only designs force a cache-unfriendly ``two-pass'' access (ID lookup then value fetch) and hinder SIMD; (2) high dimensionality causes massive ``empty computations'' on mismatched IDs; and (3) data irregularity induces severe load imbalance, limiting multi-core scalability.
+
+Existing sparse retrieval systems only partially address these issues: SEISMIC \cite{ref7} still stores only IDs, while graph-based ANN methods rely on memory-hungry indices in high-dimensional spaces. Methods like BMP \cite{ref8} and SOSIA \cite{ref9} introduce dynamic pruning or hashing but face challenges in block management and locality.
+    	In summary, the three hardware bottlenecks of sparse inverted indexes---redundant memory accesses, empty computations, and load imbalance---remain largely unsolved in a single, unified system.
+
+To address these limitations, we propose DyLB-IVF, a parallel system designed to explicitly tackle these three bottlenecks. To resolve memory and SIMD inefficiencies, we introduce a value-storing inverted index with AVX-512 batch computation. To mitigate the curse of dimensionality and empty computations, we employ cache-aware Block-Partitioning and adaptive LMRP pruning. Finally, to conquer load imbalance, we design a fine-grained work-stealing scheduler with incremental merging.
+
+The contributions of this paper are three-fold:
+\begin{itemize}
+    \item We identify the key bottlenecks of traditional sparse inverted indices and propose a value-storing index with cache-aware Block-Partitioning and LMRP pruning to reduce memory traffic and computation.
+    \item We design a two-level partitioning and work-stealing scheduler with incremental merging that mitigates load imbalance, achieving over 91.9\% multi-core efficiency at 10 threads.
+    \item We conduct a comprehensive evaluation on English, Chinese, and synthetic benchmarks, demonstrating that DyLB-IVF delivers strong speed--accuracy--cost trade-offs and robustness.
+\end{itemize}
+
+\section{System Design of DyLB-IVF}
+
+In this section, we first formalize the Sparse-AMIPS task and then present DyLB-IVF's single-threaded optimization layer and multi-threaded concurrent optimization layer.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{embedding.png}}
+\caption{Illustration of sparse vector generation and inner product calculation.}
+\label{fig:embedding}
+\end{figure}
+
+\subsection{Problem Formulation}
+
+Let $D \subseteq \mathbb{R}^d$ denote a collection of $d$-dimensional sparse vectors. Each vector $\vec{x} \in D$ is represented as a set of non-zero entries as in Eq.~(\ref{eq:sparse-vector}):
+    \begin{equation}
+x = \{x^j \mid x^j \neq 0,\ j \in \{0,1,\dots,d-1\}\}.
+\label{eq:sparse-vector}
+\end{equation}
+Given a query vector $\vec{q}$, the standard approximate maximum inner product search aims to return a top-$k$ set $S \subseteq D$ such that
+    \begin{equation}
+\min_{\vec{x} \in S} \langle \vec{q}, \vec{x} \rangle 
+\ge c \cdot \max_{\vec{y} \in D} \langle \vec{q}, \vec{y} \rangle,
+\label{eq:amips}
+\end{equation}
+where $c \in (0,1]$ is a quality parameter and $\langle \cdot,\cdot \rangle$ denotes the inner product over shared non-zero dimensions. \textcolor{blue}{Eq.~(\ref{eq:amips}) follows the standard maximum inner product search formulation~\cite{ref10} and is instantiated on high-dimensional sparse query and document vectors as illustrated in Figure~\ref{fig:embedding}.}
+
+Our goal is to support high-throughput Sparse-AMIPS with high recall under a fixed hardware budget, while preserving robustness across datasets.
+
+\subsection{Single-Threaded Optimization Layer}
+
+\noindent \textbf{Value-Storing Inverted Index.}
+DyLB-IVF stores $(\textit{id}, x^j_{\textit{id}})$ pairs directly in inverted lists:
+    \begin{equation}
+I_j = \{(\textit{id}, x^j_{\textit{id}}) \mid x^j_{\textit{id}} \neq 0\}.
+\label{eq:value-inverted}
+\end{equation}
+This replaces random forward index lookups with sequential scans, significantly improving cache locality and enabling SIMD. As shown in Eq.~(\ref{eq:value-inverted}), both IDs and values are colocated in the inverted lists, eliminating additional forward-index probes.
+
+\noindent \textbf{SIMD Batch Inner Product Computation.}
+For each non-zero query dimension $j$ with weight $q^{(j)}$, DyLB-IVF scans the inverted list segment $L_j$ in batches of size $W$ (the SIMD width). The execution kernel follows a vectorized pipeline: first, the scalar query weight $q^{(j)}$ is Broadcast into vector register $\mathbf{v}_q$. Then, for each batch, the system performs: (1) Gather to load existing scores from the local accumulator $A$ into $\mathbf{v}_{acc}$ using indices $\mathbf{v}_{idx}$; (2) FMA to accumulate the product of query weight and vector values $\mathbf{v}_{val}$ ($\mathbf{v}_{acc} \leftarrow \mathbf{v}_{acc} + \mathbf{v}_q \cdot \mathbf{v}_{val}$); and (3) Scatter to write updated scores back to $A$. To mitigate the latency of gather/scatter, we restrict IDs to be relative offsets within a Block, ensuring all memory accesses hit the CPU cache. Masked instructions handle loop tails. This design effectively reduces the instruction count by a factor of $W$. The optimized kernel is shown in Algorithm \ref{alg:simd_kernel}.
+
+\begin{algorithm}[t]
+\caption{SIMD-Accelerated Score Accumulation}
+\label{alg:simd_kernel}
+\begin{algorithmic}[1]
+\REQUIRE Query weight $q^{(j)}$, Block list segment $L_j$, Local Accumulator $A$
+\STATE $\mathbf{v}_{q} \leftarrow \text{Broadcast}(q^{(j)})$
+\STATE $N \leftarrow |L_j|$
+\FOR{$i \leftarrow 0$ \textbf{to} $N$ \textbf{step} $W$}
+    \STATE $M \leftarrow \text{ValidMask}(i, N)$
+    \STATE $\mathbf{v}_{val} \leftarrow \text{Load}(L_j.\text{val}[i], M)$
+    \STATE $\mathbf{v}_{idx} \leftarrow \text{Load}(L_j.\text{id}[i], M)$
+    \STATE $\mathbf{v}_{acc} \leftarrow \text{Gather}(A, \mathbf{v}_{idx}, M)$
+    \STATE $\mathbf{v}_{acc} \leftarrow \text{FMA}(\mathbf{v}_{q}, \mathbf{v}_{val}, \mathbf{v}_{acc})$
+    \STATE $\text{Scatter}(A, \mathbf{v}_{idx}, \mathbf{v}_{acc}, M)$
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\noindent \textbf{Block-Partitioning for Cache Locality.}
+To fit distance arrays into CPU cache, DyLB-IVF partitions the ID space into contiguous \emph{Blocks} of size $\lambda$ (e.g., 100K). Processing is restricted to Block-local inverted list segments using a $\lambda$-sized local distance array. This ensures the accumulator stays L3-resident, maximizing cache hit rates. Our sensitivity analysis (Section~3) shows that $\lambda \approx 100K$ is a practical sweet spot.
+
+\noindent \textbf{Adaptive L1 Mass Ratio Pruning.}
+Leveraging the mass concentration of SPLADE vectors, DyLB-IVF applies L1 Mass Ratio Pruning (LMRP). It retains only the top entries contributing to a cumulative L1 mass ratio $\alpha \in (0,1]$, adaptively pruning low-impact entries to reduce memory traffic and computation. A two-stage retrieval strategy (coarse retrieval on pruned vectors, fine-ranking on full vectors) preserves near-exact recall.
+
+\subsection{Multi-Threaded Concurrent Optimization Layer}
+
+\noindent \textbf{Fine-Grained Partitioning.}
+While Blocks optimize locality, they are too coarse for scheduling due to uneven non-zero distribution. DyLB-IVF subdivides Blocks into fine-grained \emph{partitions} (size $p$, e.g., 1000). This two-level structure decouples cache optimization from scheduling granularity, enabling low-variance tasks and better load balance. Crucially, since each partition is processed exclusively by a single thread, our design ensures conflict-free writes to local accumulators, eliminating the need for atomic operations during the accumulation phase.
+
+\begin{algorithm}[t]
+\caption{DyLB-IVF Parallel Search Framework}
+\label{alg:parallel_search}
+\begin{algorithmic}[1]
+\REQUIRE Query $q$, Index $\mathcal{I}$, Top-$k$ $K$, Thread Pool $\mathcal{T}=\{t_1, \dots, t_m\}$
+\ENSURE Global Result Set $\mathcal{R}$
+\STATE $\mathcal{P} \leftarrow \text{Partition}(\mathcal{I})$ \COMMENT{Divide index into fine-grained partitions}
+\STATE $\mathcal{Q} \leftarrow \{Q_1, \dots, Q_m\}$ \COMMENT{Initialize per-thread task deques}
+\STATE $\text{Distribute}(\mathcal{P}, \mathcal{Q})$ \COMMENT{Load-aware initial assignment}
+\FORALL{$t_i \in \mathcal{T}$ \textbf{in parallel}}
+    \STATE $H_i \leftarrow \text{MinHeap}(K)$
+    \WHILE{$\text{NotEmpty}(\mathcal{Q})$}
+        \IF{$Q_i \neq \emptyset$}
+            \STATE $p \leftarrow Q_i.\text{pop\_front}()$
+        \ELSE
+            \STATE $t_{victim} \leftarrow \text{RandomSelect}(\mathcal{T} \setminus \{t_i\})$
+            \STATE $p \leftarrow Q_{victim}.\text{steal\_back}()$
+        \ENDIF
+        \IF{$p \neq \text{NULL}$}
+            \STATE $\text{ProcessPartition}(p, q, H_i)$ \COMMENT{Uses Alg. \ref{alg:simd_kernel}}
+            \IF{$H_i.\text{size}() \ge K \land \text{ShouldSync}()$}
+                \STATE $\text{GlobalMerge}(\mathcal{R}, H_i)$
+            \ENDIF
+        \ENDIF
+    \ENDWHILE
+    \STATE $\text{GlobalMerge}(\mathcal{R}, H_i)$
+\ENDFOR
+\RETURN $\mathcal{R}$
+\end{algorithmic}
+\end{algorithm}
+
+\noindent \textbf{Load-Aware Scheduling with Work-Stealing.}
+Partitions are assigned load scores (computation + I/O costs) and distributed to per-thread deques. Threads process local tasks first; when empty, they \emph{steal} from others' tails using lock-free operations. This dynamically balances workload without centralized coordination.
+
+\noindent \textbf{Incremental Result Merging.}
+To avoid a single expensive global merge, threads maintain local top-$k$ heaps $H_t$ and periodically synchronize best candidates to a shared global heap $G$. Batched synchronization drastically reduces lock frequency, keeping total lock time below 1\% of latency.
+
+Together, these mechanisms allow DyLB-IVF to hide irregularities in vector sparsity and query difficulty behind a pool of fine-grained tasks, while maintaining high cache efficiency.
+
+\section{Experiments}
+
+\subsection{Experimental Goals and Setup}
+
+The experimental evaluation has four goals: (1) quantify the gains of DyLB-IVF over SEISMIC and PYANNS on throughput, recall, and resource usage; (2) examine robustness across datasets with different languages, dimensionalities and distributions; (3) analyze sensitivity to LMRP ratio $\alpha$ and Block size $\lambda$; and (4) isolate the contribution of each component and study multi-threaded scalability.
+
+\noindent \textbf{Environment.}
+Experiments are run on a server with an Intel Xeon Platinum 8269CY CPU (2.5GHz, 48 cores) and 256GB RAM. DyLB-IVF is implemented in C++ and compiled with GCC 9.4 and -Ofast to enable AVX-512.
+
+\noindent \textbf{Datasets.}
+We use three sparse vector datasets: NQ \cite{ref11} (2.7M English passages), SPLADE-FULL (8.8M English documents from MSMARCO \cite{ref12}), and RANDOM-5M (5M synthetic vectors). NQ is constructed from the Natural Questions corpus, containing 2.7 million passages with diverse query distributions, representing a realistic open-domain QA scenario. SPLADE-FULL is generated using the SPLADE model, representing a large-scale real-world scenario. RANDOM-5M contains synthetic vectors with random non-zero positions, serving as an adversarial benchmark for robustness testing.
+
+\noindent \textbf{Baselines and Metrics.}
+We compare against SEISMIC, a state-of-the-art inverted index system storing only IDs, and PYANNS, an HNSW-based sparse ANN system. Metrics include Queries Per Second (QPS), Recall@k (k=50,100), indexing time and index size, and scaling efficiency defined as $\text{QPS}_N / (N \cdot \text{QPS}_1)$ for $N$ threads. Recall@k is defined as the proportion of the true top-k nearest neighbors retrieved by the system: $|R \cap R^*| / |R^*|$.
+
+\subsection{Overall Performance}
+
+On the large-scale SPLADE-FULL (8.8M) and NQ (2.7M) datasets, DyLB-IVF achieves significantly higher single-threaded QPS than both baselines while maintaining high recall. For example, on SPLADE-FULL at Recall@50 $\approx 99\%$, DyLB-IVF delivers 228 QPS, which is $4.4\times$ faster than SEISMIC (52 QPS). On the NQ dataset, DyLB-IVF maintains a strong speedup. The overall performance results are shown in Table \ref{tab:overall_performance}.
+
+% Inserted Table 4: overall performance comparison
+\begin{table}[h]
+\centering
+\caption{Overall performance comparison on large-scale datasets.}
+\label{tab:overall_performance}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Dataset} & \textbf{System} & \textbf{QPS} & \textbf{Recall@50} & \textbf{Indexing Time(s)} & \textbf{Index Size(GB)} \\
+\midrule
+\multirow{3}{*}{SPLADE-FULL} & \textbf{DyLB-IVF} & \textbf{228} & \textbf{99.1\%} & \textbf{63} & \textbf{9.5} \\
+& SEISMIC & 52 & 99.2\% & 230 & 13.1 \\
+& PYANNS & 20 & 99.3\% & 4163 & 9.6 \\
+\midrule
+\multirow{3}{*}{NQ} & \textbf{DyLB-IVF} & \textbf{185} & \textbf{98.5\%} & \textbf{75} & \textbf{11.0} \\
+& SEISMIC & 48 & 98.7\% & 260 & 14.5 \\
+& PYANNS & 18 & 98.9\% & 4500 & 10.8 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+In terms of indexing cost, DyLB-IVF builds the 8.8M-scale SPLADE-FULL index in just 63 seconds. In contrast, the graph-based baseline PYANNS requires over an hour (4163s) to construct the index for the same dataset, highlighting the scalability limitations of HNSW-based approaches on high-dimensional sparse data. Overall, DyLB-IVF consistently occupies a favorable point in the speed--accuracy--cost trade-off.
+
+\subsection{Parameter Sensitivity}
+
+\noindent \textbf{Effect of LMRP Ratio $\alpha$.}
+On SPLADE-FULL, decreasing $\alpha$ from 1.0 (no pruning) to 0.7 improves QPS from 185 to 228 (about 23\% gain) while Recall@50 remains above 99\%. However, further decreasing $\alpha$ causes a sharp drop in recall. For instance, at $\alpha=0.5$, Recall@50 drops to approximately 80.5\%, indicating that while the ``head'' of the vector preserves most information, the ``tail'' is still necessary for high-precision retrieval. We therefore choose $\alpha=0.7$ as the default configuration. The sensitivity analysis is shown in Table \ref{tab:alpha_sensitivity}.
+
+\begin{table}[h]
+\centering
+\caption{Sensitivity analysis for LMRP ratio $\alpha$ on SPLADE-FULL.}
+\label{tab:alpha_sensitivity}
+\scriptsize
+\begin{tabular}{cccc}
+\toprule
+\textbf{$\alpha$ Ratio} & \textbf{QPS} & \textbf{Recall@50} & \textbf{Avg. Non-zeros Kept} \\
+\midrule
+1.0 (Full) & 185 & 99.2\% & 126 \\
+0.8 & 210 & 99.2\% & 95 \\
+\textbf{0.7} & \textbf{228} & \textbf{99.1\%} & \textbf{81} \\
+0.6 & 285 & 92.3\% & 68 \\
+0.5 & 340 & 80.5\% & 55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent \textbf{Effect of Block Size $\lambda$.}
+We vary the Block size from very small (10K) to very large (500K). QPS peaks around $\lambda=100K$, where the local distance array comfortably fits into the last-level cache and Block switching overhead remains low. Both extremes hurt performance: too small $\lambda$ leads to frequent Block switches and cache thrashing, while too large $\lambda$ causes cache capacity misses. This confirms that Block-Partitioning is an effective cache tuning knob.
+
+\subsection{Ablation and Multi-Threaded Scalability}
+
+We conduct an ablation study on SPLADE-FULL with 10 threads by progressively disabling DyLB-IVF components. Removing SIMD reduces QPS by 55\% and drastically increases latency, confirming it as the primary throughput driver. Disabling Work-Stealing leads to a 12\% QPS drop but a $2\times$ spike in P99 latency, highlighting its critical role in tail latency mitigation rather than just raw throughput. LMRP and Incremental Merging provide further gains of 15\% and 4\% respectively. The ablation study results are summarized in Table \ref{tab:ablation}.
+
+% Inserted Table 5: ablation study
+\begin{table}[h]
+\centering
+\caption{Ablation study results on SPLADE-FULL (10 threads).}
+\label{tab:ablation}
+\scriptsize
+\begin{tabular}{lcc}
+\toprule
+\textbf{Configuration} & \textbf{QPS} & \textbf{P99 Latency (ms)}  \\
+\midrule
+\textbf{DyLB-IVF (Full System)} & \textbf{2095} & \textbf{33}  \\
+\midrule
+- Incremental Merging & 1985 (-5\%) & 38 (+15\%)  \\
+- LMRP ($\alpha=1.0$) & 1760 (-16\%) & 45 (+36\%)  \\
+- Work-Stealing & 1820 (-13\%) & 72 (+118\%)  \\
+- SIMD Acceleration & 940 (-55\%) & 98 (+197\%)  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For scalability, DyLB-IVF scales from 228 QPS at 1 thread to 2095 QPS at 10 threads, achieving a $9.2\times$ speedup (91.9\% efficiency). SEISMIC scales from 58 to 500 QPS, corresponding to about $8.6\times$ speedup (86.2\% efficiency). The additional efficiency of DyLB-IVF stems from fine-grained partitioning, load-aware work-stealing, and incremental merging, which together mitigate load imbalance and reduce idle time. The scalability results are shown in Table \ref{tab:scalability}.
+
+% Inserted Table 6: multi-threaded scalability
+
+\begin{table}[h]
+\centering
+\caption{Multi-threaded scalability comparison on SPLADE-FULL.}
+\label{tab:scalability}
+\scriptsize
+\begin{tabular}{ccccc}
+\toprule
+\multirow{2}{*}{\textbf{Threads}} & \multicolumn{2}{c}{\textbf{SEISMIC}} & \multicolumn{2}{c}{\textbf{DyLB-IVF}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+& \textbf{QPS} & \textbf{Scaling Eff.} & \textbf{QPS} & \textbf{Scaling Eff.} \\
+\midrule
+1 & 58 & 100\% & \textbf{228} & \textbf{100\%} \\
+2 & 115 & 99.1\% & \textbf{442} & \textbf{96.9\%} \\
+4 & 228 & 98.3\% & \textbf{875} & \textbf{95.9\%} \\
+8 & 435 & 93.7\% & \textbf{1680} & \textbf{92.1\%} \\
+10 & 500 & 86.2\% & \textbf{2095} & \textbf{91.9\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness Across Data Distributions}
+
+Finally, we evaluate DyLB-IVF on SPLADE-FULL, NQ, and RANDOM-5M with 10 threads. Across these datasets, QPS remains high and P99 latency stable, with Recall@50 consistently above 97\%. This suggests that DyLB-IVF's performance is robust to changes in dataset scale and sparsity patterns. In contrast, graph-based methods such as HNSW are known to degrade significantly on random or extremely high-dimensional sparse data. The robustness results are shown in Table \ref{tab:robustness}.
+
+% Inserted Table 7: robustness results
+\begin{table}[h]
+\centering
+\caption{Performance of DyLB-IVF on datasets with different distributions.}
+\label{tab:robustness}
+\scriptsize
+\begin{tabular}{lccc}
+\toprule
+\textbf{Dataset} & \textbf{QPS} & \textbf{Recall@50} & \textbf{Recall@100} \\
+\midrule
+SPLADE-FULL & \textbf{2095} & \textbf{99.0\%} & \textbf{99.1\%} \\
+NQ & \textbf{1710} & \textbf{98.3\%} & \textbf{98.5\%} \\
+RANDOM-5M & \textbf{4720} & \textbf{99.0\%} & \textbf{99.3\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+
+In this paper, we presented DyLB-IVF, an efficient parallel sparse vector retrieval system tailored for Sparse-AMIPS in RAG-style applications. By combining value-storing inverted indices, SIMD-accelerated inner product computation, cache-aware Block-Partitioning, and adaptive LMRP pruning at the single-threaded level with fine-grained partitioning, load-aware work-stealing, and incremental result merging at the multi-threaded level, DyLB-IVF achieves substantial gains over a strong inverted-index baseline while maintaining high recall and robustness across datasets.
+
+Our experiments show that DyLB-IVF improves single-threaded QPS by up to $4.4\times$, achieves over 91.9\% parallel efficiency at 10 threads, and maintains stable performance across English, Chinese, and synthetic random datasets. In future work, we plan to extend DyLB-IVF to distributed environments with cross-node work-stealing, explore adaptive parameter tuning based on workload characteristics, and integrate DyLB-IVF into end-to-end RAG pipelines for large-scale evaluation.
+
+\begin{thebibliography}{00}
+\bibitem{ref1} T. Formal, B. Piwowarski, and S. Clinchant, ``SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking,'' in \emph{Proc. SIGIR}, 2021, pp. 2288--2292.
+\bibitem{ref2} P. Lewis et al., ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \emph{NeurIPS}, vol. 33, 2020, pp. 9459--9474.
+\bibitem{ref3} Y. A. Malkov and D. A. Yashunin, ``Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 42, no. 4, pp. 824--836, 2018.
+\bibitem{ref4} T. \c{S}akar and H. Emekci, ``Maximizing RAG efficiency: A comparative analysis of RAG methods,'' \emph{Natural Language Processing}, vol. 31, no. 1, pp. 1--25, 2025.
+\bibitem{ref5} D. Quinn, M. Nouri, N. Patel, J. Salihu, A. Salemi, S. Lee, H. Zamani, and M. Alian, ``Accelerating retrieval-augmented generation,'' in \emph{Proc. ASPLOS}, 2025, pp. 15--32.
+\bibitem{ref6} I. Pogrebinsky, D. Carmel, and O. Kurland, ``Enhancing retrieval-augmented generation for text completion through query selection,'' in \emph{Proc. ICTIR}, 2025, pp. 410--415.
+\bibitem{ref7} S. Bruch, F. M. Nardini, C. Rulli, and R. Venturini, ``Efficient inverted indexes for approximate retrieval over learned sparse representations,'' in \emph{Proc. SIGIR}, 2024, pp. 152--162.
+\bibitem{ref8} P. Carlson, W. Xie, and T. Yang, ``Fast learned sparse retrieval with block-max pruning,'' in \emph{Proc. SIGIR}, 2023, pp. 108--117.
+\bibitem{ref9} T. Teofili, C. Macdonald, and I. Ounis, ``SOSIA: Efficient Approximate Nearest Neighbor Search for Sparse Vectors with Min-Hash Signatures,'' in \emph{Proc. SIGIR}, 2022, pp. 1206--1215.
+\bibitem{ref10} Z. Wang et al., ``Maximum inner product search: From practice to theory,'' \emph{J. Mach. Learn. Res.}, vol. 19, no. 1, pp. 2535--2586, 2018.
+\bibitem{ref11} T. Kwiatkowski et al., ``Natural Questions: A Benchmark for Question Answering Research,'' \emph{Trans. Assoc. Comput. Linguist.}, vol. 7, pp. 452--466, 2019.
+\bibitem{ref12} B. Mitra, N. Craswell, and E. Yilmaz, ``MSMARCO: A human generated machine reading comprehension dataset,'' in \emph{Proc. EMNLP Workshop SQuAD}, 2018, pp. 108--117.
+%\bibitem{ref13} P. Carlson, W. Xie, S. He, and T. Yang, ``Dynamic superblock pruning for fast learned sparse retrieval,'' in \emph{Proc. SIGIR}, 2025, pp. 3004--3009.
+\end{thebibliography}
+
+\end{document}

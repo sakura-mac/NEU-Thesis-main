@@ -1,0 +1,40 @@
+% !TEX ROOT = ./Thesis.tex
+%-
+%-> 中文摘要
+%-
+\chapter{摘\quad 要}\chaptermark{摘\quad 要}% 摘要标题
+\linespread{1.5}
+\zihao{-4}
+
+稀疏向量近似最大内积搜索（Sparse-AMIPS）是检索增强生成（RAG）系统中的关键环节。
+现有倒排索引方案仍面临冗余访存、空计算与多核负载不均衡等问题，
+限制了吞吐量与稳定性。本文提出 DyLB-IVF 并行检索系统，
+从索引布局、缓存友好优化与并行调度三方面协同改进：
+首先，采用值存储倒排索引消除前向随机访问，并结合 SIMD 批量累加提升计算密度；
+其次，提出缓存友好的 Block-Partitioning 与自适应 L1 Mass Ratio Pruning（LMRP），
+减少无效维度扫描并提升缓存命中率；最后，设计细粒度分区与工作窃取调度机制，
+并通过增量式结果合并降低同步开销，实现多核负载均衡。
+实验结果表明，DyLB-IVF 在 NQ、SPLADE-FULL 与 RANDOM-5M 数据集上
+取得显著吞吐提升，单线程 QPS 最高提升 4.4$\times$，
+10 线程加速比达 9.2$\times$，同时保持较高召回率与稳定尾部延迟。
+
+\keywords{稀疏向量检索; 倒排索引; SIMD; 工作窃取; 检索增强生成;}% 中文关键词
+%-
+%-> 英文摘要
+%-
+\chapter{Abstract}\chaptermark{Abstract}% 摘要标题
+
+Sparse approximate maximum inner product search (Sparse-AMIPS) is a core
+primitive in retrieval-augmented generation (RAG) systems. Existing inverted-index
+solutions still suffer from redundant memory accesses, empty computations, and
+limited multi-core scalability. This thesis presents DyLB-IVF, a parallel sparse
+vector retrieval system with three key optimizations: (1) a value-storing inverted
+index that eliminates redundant forward lookups and enables SIMD batch accumulation;
+(2) cache-aware Block-Partitioning and adaptive L1 Mass Ratio Pruning (LMRP) to
+improve locality and reduce search space; and (3) a fine-grained work-stealing
+scheduler with incremental result merging to balance workloads. Experiments on NQ,
+SPLADE-FULL, and RANDOM-5M show that DyLB-IVF improves single-thread QPS by up to
+4.4$\times$, achieves 9.2$\times$ speedup at 10 threads, and maintains high recall
+across diverse data distributions.
+
+\englishkeywords{sparse AMIPS; inverted index; SIMD; work stealing; retrieval-augmented generation;}

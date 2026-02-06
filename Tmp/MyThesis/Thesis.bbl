@@ -1,0 +1,80 @@
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\relax\else
+  \urlstyle{same}\fi
+\providecommand{\href}[2]{\url{#2}}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{#1}}
+
+\bibitem[Formal\ et~al.(2021)Formal, Piwowarski, and Clinchant]{ref1}
+Formal~T, Piwowarski~B, Clinchant~S.
+\newblock Splade: Sparse lexical and expansion model for first stage
+  ranking\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
+\newblock 2021: 2288-2292.
+
+\bibitem[Malkov\ et~al.(2018)Malkov and Yashunin]{ref3}
+Malkov~Y~A, Yashunin~D~A.
+\newblock Efficient and robust approximate nearest neighbor search using
+  hierarchical navigable small world graphs\allowbreak[J].
+\newblock IEEE Transactions on Pattern Analysis and Machine Intelligence, 2018,
+  42\penalty0 (4):\penalty0 824-836.
+
+\bibitem[Sakar\ et~al.(2025)Sakar and Emekci]{ref4}
+Sakar~T, Emekci~H.
+\newblock Maximizing rag efficiency: A comparative analysis of rag
+  methods\allowbreak[J].
+\newblock Natural Language Processing, 2025, 31\penalty0 (1):\penalty0 1-25.
+
+\bibitem[Quinn\ et~al.(2025)Quinn, Nouri, Patel, Salihu, Salemi, Lee, Zamani,
+  and Alian]{ref5}
+Quinn~D, Nouri~M, Patel~N, et~al.
+\newblock Accelerating retrieval-augmented
+  generation\allowbreak[C]//\allowbreak{}Proceedings of ASPLOS.
+\newblock 2025: 15-32.
+
+\bibitem[Pogrebinsky\ et~al.(2025)Pogrebinsky, Carmel, and Kurland]{ref6}
+Pogrebinsky~I, Carmel~D, Kurland~O.
+\newblock Enhancing retrieval-augmented generation for text completion through
+  query selection\allowbreak[C]//\allowbreak{}Proceedings of ICTIR.
+\newblock 2025: 410-415.
+
+\bibitem[Lewis\ et~al.(2020)Lewis et~al.]{ref2}
+Lewis~P, et~al.
+\newblock Retrieval-augmented generation for knowledge-intensive nlp
+  tasks\allowbreak[C]//\allowbreak{}Advances in Neural Information Processing
+  Systems (NeurIPS).
+\newblock 2020: 9459-9474.
+
+\bibitem[Bruch\ et~al.(2024)Bruch, Nardini, Rulli, and Venturini]{ref7}
+Bruch~S, Nardini~F~M, Rulli~C, et~al.
+\newblock Efficient inverted indexes for approximate retrieval over learned
+  sparse representations\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
+\newblock 2024: 152-162.
+
+\bibitem[Carlson\ et~al.(2023)Carlson, Xie, and Yang]{ref8}
+Carlson~P, Xie~W, Yang~T.
+\newblock Fast learned sparse retrieval with block-max
+  pruning\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
+\newblock 2023: 108-117.
+
+\bibitem[Teofili\ et~al.(2022)Teofili, Macdonald, and Ounis]{ref9}
+Teofili~T, Macdonald~C, Ounis~I.
+\newblock Sosia: Efficient approximate nearest neighbor search for sparse
+  vectors with min-hash signatures\allowbreak[C]//\allowbreak{}Proceedings of
+  SIGIR.
+\newblock 2022: 1206-1215.
+
+\bibitem[Kwiatkowski\ et~al.(2019)Kwiatkowski et~al.]{ref11}
+Kwiatkowski~T, et~al.
+\newblock Natural questions: A benchmark for question answering
+  research\allowbreak[J].
+\newblock Transactions of the Association for Computational Linguistics, 2019,
+  7:\penalty0 452-466.
+
+\bibitem[Mitra\ et~al.(2018)Mitra, Craswell, and Yilmaz]{ref12}
+Mitra~B, Craswell~N, Yilmaz~E.
+\newblock Msmarco: A human generated machine reading comprehension
+  dataset\allowbreak[C]//\allowbreak{}Proceedings of EMNLP Workshop SQuAD.
+\newblock 2018: 108-117.
+
+\end{thebibliography}
