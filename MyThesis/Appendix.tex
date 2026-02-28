@@ -1,0 +1,251 @@
+%---------------------------------------------------------------------------%
+%->> Appendix (MyThesis)
+%---------------------------------------------------------------------------%
+\chapter{主要符号与缩略语表}\label{app:symbols}
+
+\section*{主要符号}
+\begin{tabular}{ll}
+\hline
+\textbf{符号} & \textbf{含义} \\
+\hline
+$N$ & 文档总数 \\
+$V$ & 词表/维度数 \\
+$\vec{q}$, $\vec{x}_d$ & 查询向量、文档 $d$ 的向量 \\
+$q^j$, $x_d^j$ & 查询与文档在维度 $j$ 上的权重 \\
+$\Gamma(\vec{v})$ & 向量 $\vec{v}$ 的非零维度集合 \\
+$\lambda$ & 窗口/块大小（Block-Partitioning） \\
+$\sigma$ & 窗口数量 $\lceil N/\lambda \rceil$ \\
+$\alpha$ & LMRP 的 L1 质量保留比例 \\
+$\gamma$ & 候选集大小（重排前） \\
+$k$ & Top-$k$ 检索的 $k$ \\
+$s(d)$, $s_J(d)$ & 文档 $d$ 的完整得分、仅维度集 $J$ 的部分得分 \\
+$P$ & 总 posting 数或 Partition 数（依上下文） \\
+$m$ & 线程数 \\
+$\rho(p)$ & 前 $p\%$ 维度占总 posting 数的比例（Pareto 模型） \\
+$\lambda^*$ & 缓存 thrashing 临界块大小 \\
+$\beta$ & 负载不均衡度（最大/平均负载之比） \\
+$W_{\mathrm{drop}}$ & LMRP 丢弃维度的权重和 \\
+$U_B$ & 块 $B$ 的得分上界（BMP） \\
+$F$ & 增量合并频率（每 $F$ 个 Partition 合并一次） \\
+$T_1$, $T_\infty$ & 串行总工作量、关键路径长度 \\
+\hline
+\end{tabular}
+
+\section*{缩略语}
+\begin{tabular}{ll}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+AMIPS & Approximate Maximum Inner Product Search \\
+SoA & Structure of Arrays \\
+AoS & Array of Structures \\
+LMRP & L1 Mass Ratio Pruning \\
+BMP & Block-Max Pruning \\
+SIMD & Single Instruction Multiple Data \\
+AVX-512 & 512-bit Advanced Vector Extensions \\
+RAG & Retrieval-Augmented Generation \\
+MIPS & Maximum Inner Product Search \\
+ANN & Approximate Nearest Neighbor \\
+\hline
+\end{tabular}
+
+\chapter{数据集详细统计}\label{app:dataset}
+
+表~\ref{tab:dataset_stat} 给出各数据集的规模与稀疏度统计，便于复现与对比。
+SPLADE-FULL 与 NQ 为真实检索语料，RANDOM-5M 为合成数据；
+各数据集的 posting 长度分布呈长尾，与正文中的 Gini 系数分析一致。
+
+\begin{table}[htbp]
+\centering
+\caption{数据集规模与稀疏度统计}
+\label{tab:dataset_stat}
+\begin{tabular}{l|ccc|cc}
+\hline
+\textbf{数据集} & \textbf{文档数} & \textbf{维度数} & \textbf{总 posting 数} & \textbf{平均稀疏度} & \textbf{posting 长度 Gini} \\
+\hline
+SPLADE-FULL & 8.8M & 29,669 & $\sim$2.88亿 & $\sim$33/文档 & 0.80 \\
+NQ & 2.7M & 29,669 & $\sim$0.9亿 & $\sim$33/文档 & 0.79 \\
+RANDOM-5M & 5M & 10,000 & $\sim$0.5亿 & $\sim$10/文档 & 0.45 \\
+\hline
+\end{tabular}
+\end{table}
+
+\chapter{完整算法伪代码汇总}\label{app:algorithms}
+
+本附录汇总正文中出现的核心算法，便于查阅。
+
+\textbf{算法 A.1}（值存储倒排结构）见正文算法~\ref{alg:posting_struct}；
+\textbf{算法 A.2}（索引构建流程）见算法~\ref{alg:index_build}；
+\textbf{算法 A.3}（SIMD 累加内核）见算法~\ref{alg:simd_kernel}；
+\textbf{算法 A.4}（惰性清零）见算法~\ref{alg:lazy_zero}；
+\textbf{算法 A.5}（工作窃取双端队列操作）见算法~\ref{alg:deque_ops}；
+\textbf{算法 A.6}（DyLB-IVF 并行检索框架）见算法~\ref{alg:parallel_search}。
+
+上述算法分别对应第三、四、五章中的数据结构定义、索引构建、单线程累加、内存管理、调度与端到端流程。
+
+\chapter{补充实验结果}\label{app:extra_results}
+
+表~\ref{tab:extra_alpha_lambda} 给出不同 $\alpha$ 与 $\lambda$ 组合下的 QPS 与 Recall@50（SPLADE-FULL，单线程），
+供参数调优参考。推荐区间为 $\alpha \in [0.7, 0.8]$、$\lambda \in [50\text{K}, 200\text{K}]$。
+
+\begin{table}[htbp]
+\centering
+\caption{$\alpha$ 与 $\lambda$ 组合的 QPS / Recall@50（示意）}
+\label{tab:extra_alpha_lambda}
+\scriptsize
+\begin{tabular}{c|cccc}
+\hline
+$\alpha \setminus \lambda$ & 50K & 100K & 200K & 500K \\
+\hline
+0.8 & 200/99.2 & 210/99.2 & 198/99.1 & 175/99.0 \\
+0.7 & 218/99.1 & 228/99.1 & 215/99.0 & 188/98.8 \\
+0.6 & 272/92.3 & 285/92.3 & 268/92.0 & 240/91.5 \\
+\hline
+\end{tabular}
+\end{table}
+
+\chapter{核心 C++ 代码清单}\label{app:code}
+
+本节给出 SIMD 累加内核与 LMRP 剪枝关键路径的简化 C++ 实现，便于复现与移植。
+
+\section*{E.1 SIMD 累加内核（AVX-512）}
+对单窗口内某维度的 posting 段，将 \texttt{ids\_[j][start:end]} 与 \texttt{vals\_[j][start:end]} 以 16 个为一组进行 Gather + FMA 累加到 \texttt{acc\_}。
+以下为单次 16 维 FMA 的示意（省略边界处理与标量尾部）：
+\begin{quote}
+\small\ttfamily
+\texttt{\_\_m512 vvals = \_\_mm512\_loadu\_ps(\&vals\_[base]);}\\
+\texttt{\_\_m512i vids = \_\_mm512\_loadu\_epi32(\&ids\_[base]);}\\
+\texttt{\_\_m512 vacc = \_\_mm512\_i32gather\_ps(vids, acc\_, 4);}\\
+\texttt{vacc = \_\_mm512\_fmadd\_ps(\_\_mm512\_set1\_ps(qj), vvals, vacc);}\\
+\texttt{\_\_mm512\_i32scatter\_ps(acc\_, vids, vacc, 4);}
+\end{quote}
+其中 \texttt{qj} 为当前维度的查询权重，\texttt{acc\_} 为 64 字节对齐的局部累加数组；实际实现中需对不足 16 的尾部做标量循环。
+
+\section*{E.2 LMRP 剪枝（按 L1 质量选取 Top-$r$ 维度）}
+对查询向量非零维度按 $|q^j|$ 降序选取前 $r = \lceil \alpha \cdot |\Gamma(\vec{q})| \rceil$ 维，可使用 \texttt{std::nth\_element} 或自定义分区：
+\begin{quote}
+\small\ttfamily
+\texttt{auto cmp = [\&q](int j1, int j2)\{ return fabs(q[j1]) > fabs(q[j2]); \};}\\
+\texttt{int r = (int)ceil(alpha * nnz);}\\
+\texttt{std::nth\_element(dims.begin(), dims.begin() + r, dims.end(), cmp);}
+\end{quote}
+\texttt{dims} 为当前非零维度下标，\texttt{nnz = dims.size()}；此后仅对 \texttt{dims[0..r-1]} 进行窗口化扫描，实现 LMRP 剪枝。
+
+\chapter{详细实验数据表格}\label{app:full_tables}
+
+表~\ref{tab:app_qps_full} 给出 SPLADE-FULL 上不同线程数 $T$ 与 LMRP 比例 $\alpha$ 下的 QPS 全量数据（5 次运行中位数）；
+表~\ref{tab:app_recall_full} 给出对应 Recall@50。可用于绘制正文中的曲线或做进一步分析。
+
+\begin{table}[htbp]
+\centering
+\caption{QPS 全量数据（SPLADE-FULL，中位数）}
+\label{tab:app_qps_full}
+\scriptsize
+\begin{tabular}{c|cccccc}
+\hline
+$\alpha \setminus T$ & 1 & 2 & 4 & 8 & 10 & 16 \\
+\hline
+1.0 & 185 & 359 & 710 & 1363 & 1700 & 2498 \\
+0.9 & 198 & 384 & 760 & 1459 & 1820 & 2673 \\
+0.8 & 210 & 407 & 806 & 1547 & 1930 & 2835 \\
+0.7 & 228 & 442 & 875 & 1680 & 2095 & 3078 \\
+0.6 & 285 & 553 & 1094 & 2100 & 2619 & 3848 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Recall@50 全量数据（SPLADE-FULL）}
+\label{tab:app_recall_full}
+\scriptsize
+\begin{tabular}{c|cccccc}
+\hline
+$\alpha \setminus T$ & 1 & 2 & 4 & 8 & 10 & 16 \\
+\hline
+1.0 & 99.2 & 99.2 & 99.2 & 99.2 & 99.2 & 99.2 \\
+0.9 & 99.2 & 99.2 & 99.2 & 99.2 & 99.2 & 99.2 \\
+0.8 & 99.2 & 99.2 & 99.2 & 99.1 & 99.1 & 99.1 \\
+0.7 & 99.1 & 99.1 & 99.1 & 99.0 & 99.0 & 99.0 \\
+0.6 & 92.3 & 92.3 & 92.3 & 92.3 & 92.2 & 92.2 \\
+\hline
+\end{tabular}
+\end{table}
+
+\chapter{测试机器硬件拓扑}\label{app:hardware}
+
+实验环境为 x86\_64 Linux，主要配置如下（与 \texttt{lscpu} 输出一致）。
+
+\textbf{处理器：}Intel Xeon Platinum 8269CY，基频 2.5\,GHz，睿频 3.8\,GHz，48 核（24 核 $\times$ 2 路）。
+
+\textbf{缓存层次：}表~\ref{tab:cache_hierarchy} 给出各级缓存的容量、延迟与带宽。
+局部累加数组（$4\lambda$ 字节）需驻留 L1 或 L2 才能保证 Gather/Scatter 低延迟；
+倒排列表段则主要命中 L2 或 LLC。
+缓存行大小 64 字节，与 SoA 布局的 64 字节对齐一致。
+
+\begin{table}[htbp]
+\centering
+\caption{测试机器缓存层次}
+\label{tab:cache_hierarchy}
+\scriptsize
+\begin{tabular}{l|c|c|c}
+\hline
+\textbf{缓存级别} & \textbf{容量（每核/共享）} & \textbf{延迟（周期）} & \textbf{带宽} \\
+\hline
+L1d & 32\,KB / 核 & $\sim$4--5 & $\sim$2 loads/cycle \\
+L1i & 32\,KB / 核 & $\sim$4 & -- \\
+L2 & 1\,MB / 核 & $\sim$12--14 & $\sim$64 B/cycle \\
+LLC (L3) & 35.75\,MB / 路（共 71.5\,MB） & $\sim$40--50 & 依端口数 \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{内存：}DDR4-2933，双通道，总带宽约 90\,GB/s。
+当工作集超出 LLC 容量时（如 $\lambda > 200\text{K}$），cache miss 将落入 DRAM，
+延迟从 $\sim$50 周期跃升至 $\sim$200 周期，这是 Block-Partitioning 需匹配缓存容量的硬件根因。
+
+\textbf{测试配置：}关闭超线程，通过 \texttt{taskset} 绑定线程到物理核，
+以 10 线程为主报告；索引与工作集均置于本地内存以避免远端访问带来的延迟损失。
+上述拓扑为多核扩展性与缓存敏感性实验提供可复现的硬件基线。
+
+\chapter{参数调优指南}\label{app:tuning}
+
+本附录面向工程用户，给出 DyLB-IVF 三个核心参数的推荐调优流程。
+
+\section*{H.1 调优目标}
+调优的目标是在给定硬件与数据集上，找到 QPS 与 Recall@$k$ 的最优折中点。
+通常先固定 $k$ 与 Recall 下限（如 Recall@50 $\ge$ 98\%），再最大化 QPS。
+
+\section*{H.2 窗口大小 $\lambda$}
+$\lambda$ 决定局部累加数组的大小（$4\lambda$ 字节）。
+
+\textbf{步骤 1：}确定目标缓存层容量 $C$（如 L1d = 32\,KB 或 L2 = 1\,MB）。
+
+\textbf{步骤 2：}计算初始范围 $\lambda \in [C/(8), C/4]$（单位：float 数），
+例如 L2 = 1\,MB 对应 $\lambda \in [32\text{K}, 256\text{K}]$。
+
+\textbf{步骤 3：}在范围内取 4--5 个候选值，运行 benchmark 选取 QPS 最高者。
+
+\section*{H.3 LMRP 比例 $\alpha$}
+$\alpha$ 控制维度剪枝强度。
+
+\textbf{推荐起点：}$\alpha = 0.7$。
+
+\textbf{若 Recall 不足：}提高到 0.8 或 0.9。
+
+\textbf{若 QPS 仍需提升且 Recall 有余量：}尝试 0.6（需验证 Recall）。
+
+\textbf{极端场景：}$\alpha = 1.0$ 关闭 LMRP，适用于召回要求极高的应用。
+
+\section*{H.4 候选集大小 $\gamma$ 与合并频率 $F$}
+$\gamma$ 设为 $k$ 的 3--10 倍，过大会增加重排开销，过小可能损失 Recall。
+$F$（每 $F$ 个 Partition 合并一次）推荐 4--16，可通过 benchmark 的 U 型曲线确定最优值。
+
+\section*{H.5 调优决策流}
+推荐的调优顺序为：
+
+$\lambda$ $\to$ $\alpha$ $\to$ $\gamma$ $\to$ $F$
+
+先确定硬件匹配的 $\lambda$，再调节精度-效率权衡的 $\alpha$，
+最后微调 $\gamma$ 与 $F$。
+通常 3--5 轮 benchmark 即可收敛到稳定配置。

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  6 FEB 2026 22:28
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  28 FEB 2026 23:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1432,61 +1432,436 @@ Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
 Package: Style/artracom 2014/10/01 v0.1 LaTeX macros package
 \c@definition=\count399
 )
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks46
+\pgfutil@tempdima=\dimen348
+\pgfutil@tempdimb=\dimen349
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box83
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks47
+\pgfkeys@temptoks=\toks48
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.co
+de.tex
+\pgfkeys@tmptoks=\toks49
+))
+\pgf@x=\dimen350
+\pgf@y=\dimen351
+\pgf@xa=\dimen352
+\pgf@ya=\dimen353
+\pgf@xb=\dimen354
+\pgf@yb=\dimen355
+\pgf@xc=\dimen356
+\pgf@yc=\dimen357
+\pgf@xd=\dimen358
+\pgf@yd=\dimen359
+\w@pgf@writea=\write3
+\r@pgf@reada=\read4
+\c@pgf@counta=\count400
+\c@pgf@countb=\count401
+\c@pgf@countc=\count402
+\c@pgf@countd=\count403
+\t@pgf@toka=\toks50
+\t@pgf@tokb=\toks51
+\t@pgf@tokc=\toks52
+\pgf@sys@id@count=\count404
+ (c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-xetex.def
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-xetex.def
+File: pgfsys-xetex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-dvipdfmx.def
+File: pgfsys-dvipdfmx.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)
+\pgfsys@objnum=\count405
+)))
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count406
+\pgfsyssoftpath@bigbuffer@items=\count407
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen360
+\pgfmath@count=\count408
+\pgfmath@box=\box84
+\pgfmath@toks=\toks53
+\pgfmath@stack@operand=\toks54
+\pgfmath@stack@operation=\toks55
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.te
+x)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric
+.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.t
+ex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.co
+de.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.te
+x)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithm
+etics.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count409
+))
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen361
+\pgf@picmaxx=\dimen362
+\pgf@picminy=\dimen363
+\pgf@picmaxy=\dimen364
+\pgf@pathminx=\dimen365
+\pgf@pathmaxx=\dimen366
+\pgf@pathminy=\dimen367
+\pgf@pathmaxy=\dimen368
+\pgf@xx=\dimen369
+\pgf@xy=\dimen370
+\pgf@yx=\dimen371
+\pgf@yy=\dimen372
+\pgf@zx=\dimen373
+\pgf@zy=\dimen374
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.cod
+e.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen375
+\pgf@path@lasty=\dimen376
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.te
+x
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen377
+\pgf@shorten@start@additional=\dimen378
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box85
+\pgf@hbox=\box86
+\pgf@layerbox@main=\box87
+\pgf@picture@serial@count=\count410
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code
+.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen379
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.c
+ode.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen380
+\pgf@pt@y=\dimen381
+\pgf@pt@temp=\dimen382
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.co
+de.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen383
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen384
+\pgf@sys@shading@range@num=\count411
+\pgf@shadingcount=\count412
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box88
+) (c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code
+.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/texlive/2025/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (c:/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.te
+x
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box89
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.st
+y
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen385
+\pgf@nodesepend=\dimen386
+)
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.st
+y
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (c:/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(c:/texlive/2025/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen387
+\pgffor@skip=\dimen388
+\pgffor@stack=\toks56
+\pgffor@toks=\toks57
+))
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.co
+de.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count413
+\pgfplotmarksize=\dimen389
+)
+\tikz@lastx=\dimen390
+\tikz@lasty=\dimen391
+\tikz@lastxsaved=\dimen392
+\tikz@lastysaved=\dimen393
+\tikz@lastmovetox=\dimen394
+\tikz@lastmovetoy=\dimen395
+\tikzleveldistance=\dimen396
+\tikzsiblingdistance=\dimen397
+\tikz@figbox=\box90
+\tikz@figbox@bg=\box91
+\tikz@tempbox=\box92
+\tikz@tempbox@bg=\box93
+\tikztreelevel=\count414
+\tikznumberofchildren=\count415
+\tikznumberofcurrentchild=\count416
+\tikz@fig@count=\count417
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count418
+\pgfmatrixcurrentcolumn=\count419
+\pgf@matrix@numberofcolumns=\count420
+)
+\tikz@expandcount=\count421
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarydecorations.pathreplacing.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarydecorations.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.code.t
+ex
+\pgfdecoratedcompleteddistance=\dimen398
+\pgfdecoratedremainingdistance=\dimen399
+\pgfdecoratedinputsegmentcompleteddistance=\dimen400
+\pgfdecoratedinputsegmentremainingdistance=\dimen401
+\pgf@decorate@distancetomove=\dimen402
+\pgf@decorate@repeatstate=\count422
+\pgfdecorationsegmentamplitude=\dimen403
+\pgfdecorationsegmentlength=\dimen404
+)
+\tikz@lib@dec@box=\box94
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydec
+orations.pathreplacing.code.tex))
+(c:/texlive/2025/texmf-dist/tex/latex/pgfplots/pgfplots.sty
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
+Package: pgfplots 2025/08/14 v1.18.2 Data Visualization (1.18.2)
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+\t@pgfplots@toka=\toks58
+\t@pgfplots@tokb=\toks59
+\t@pgfplots@tokc=\toks60
+\pgfplots@tmpa=\dimen405
+\c@pgfplots@coordindex=\count423
+\c@pgfplots@scanlineindex=\count424
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code.te
+x))
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.tex)
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfs
+upp_loader.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfs
+upp_pgfutil-common-lists.tex))
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststru
+cture.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststru
+ctureext.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray.co
+de.tex
+\c@pgfplotsarray@tmp=\count425
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatrix.c
+ode.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshared.c
+ode.tex
+\c@pgfplotstable@counta=\count426
+\t@pgfplotstable@a=\toks61
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque.co
+de.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.code.
+tex))
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code.te
+x)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.surfsh
+ading.code.tex
+\c@pgfplotslibrarysurf@no=\count427
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfsha
+ding.pgfsys-xetex.def
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfsha
+ding.pgfsys-dvipdfmx.def
+\c@pgfplotslibrarysurf@streamlen=\count428
+))))
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex))
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.code.t
+ex
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.tex
+))) (c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex)
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.code.t
+ex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarydecorations.pathmorphing.code.tex
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydec
+orations.pathmorphing.code.tex))
+(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.conto
+urlua.code.tex)
+\pgfplots@numplots=\count429
+\pgfplots@xmin@reg=\dimen406
+\pgfplots@xmax@reg=\dimen407
+\pgfplots@ymin@reg=\dimen408
+\pgfplots@ymax@reg=\dimen409
+\pgfplots@zmin@reg=\dimen410
+\pgfplots@zmax@reg=\dimen411
+)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+braryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.code.
+tex
+File: pgflibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
 Package translations Info: No language package found. I am going to use `englis
-h' as default language. on input line 12.
+h' as default language. on input line 16.
  (Tmp/MyThesis/Thesis.aux)
 \openout1 = `Thesis.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 12.
+LaTeX Font Info:    Checking defaults for OML/ntxmi/m/it on input line 16.
 LaTeX Font Info:    Trying to load font information for OML+ntxmi on input line
- 12.
+ 16.
 
 (c:/texlive/2025/texmf-dist/tex/latex/newtx/omlntxmi.fd
 File: omlntxmi.fd 2015/08/25 Fontinst v1.933 font definitions for OML/ntxmi.
 )
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 16.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-12.
+16.
 
 (c:/texlive/2025/texmf-dist/tex/latex/newtx/untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 16.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 12.
+ 16.
 
 (c:/texlive/2025/texmf-dist/tex/latex/newtx/lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 16.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 12.
+e 16.
 
 (c:/texlive/2025/texmf-dist/tex/latex/newtx/lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Info: Command `\dddot' is already robust on input line 12.
-LaTeX Info: Command `\ddddot' is already robust on input line 12.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Info: Command `\dddot' is already robust on input line 16.
+LaTeX Info: Command `\ddddot' is already robust on input line 16.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
@@ -1494,7 +1869,7 @@ Package caption Info: listings package is loaded.
 Package caption Info: rotating package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package bicaption Info: Main language is not set on input line 12.
+Package bicaption Info: Main language is not set on input line 16.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -1530,11 +1905,11 @@ Package bicaption Info: Main language is not set on input line 12.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-\c@lstlisting=\count400
-Package hyperref Info: Link coloring ON on input line 12.
+\c@lstlisting=\count430
+Package hyperref Info: Link coloring ON on input line 16.
 (Tmp/MyThesis/Thesis.out) (Tmp/MyThesis/Thesis.out)
-\@outlinefile=\write3
-\openout3 = `Thesis.out'.
+\@outlinefile=\write4
+\openout4 = `Thesis.out'.
 
 
 (c:/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionar
@@ -1543,13 +1918,16 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 12.
+or `english'. on input line 16.
+
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 
 Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
 less.
 (fancyhdr)                Please consider using the `twoside' option on input l
-ine 40.
+ine 44.
 
 (./MyThesis/Frontpages.tex
 (c:/texlive/2025/texmf-dist/tex/generic/stringenc/se-ascii-print.def
@@ -1931,53 +2309,108 @@ Overfull \hbox (2.00807pt too wide) detected at line 10
  []
 
 
-Overfull \hbox (2.00807pt too wide) detected at line 17
+Overfull \hbox (2.00807pt too wide) detected at line 25
 \TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 2\TU/SimSun(1)/b/n/15.05
-624 章  
- []
-
-
-Overfull \hbox (2.00807pt too wide) detected at line 23
-\TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 3\TU/SimSun(1)/b/n/15.05
 624 章  
  []
 
 [4
 
 ]
-Overfull \hbox (2.00807pt too wide) detected at line 43
+Overfull \hbox (2.00807pt too wide) detected at line 41
+\TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 3\TU/SimSun(1)/b/n/15.05
+624 章  
+ []
+
+
+Overfull \hbox (2.00807pt too wide) detected at line 65
 \TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 4\TU/SimSun(1)/b/n/15.05
 624 章  
  []
 
-
-Overfull \hbox (2.00807pt too wide) detected at line 59
+[5]
+Overfull \hbox (2.00807pt too wide) detected at line 86
 \TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 5\TU/SimSun(1)/b/n/15.05
 624 章  
  []
 
-[5]
-Overfull \hbox (2.00807pt too wide) detected at line 67
+[6]
+Overfull \hbox (2.00807pt too wide) detected at line 102
 \TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 6\TU/SimSun(1)/b/n/15.05
 624 章  
  []
 
 
-Overfull \hbox (2.00807pt too wide) detected at line 85
+Overfull \hbox (3.01126pt too wide) detected at line 121
+\TU/entextsf/m/n/12.045 6.10 
+ []
+
+[7]
+Overfull \hbox (2.56427pt too wide) detected at line 128
+\TU/entextsf/m/n/12.045 6.11 
+ []
+
+
+Overfull \hbox (3.01126pt too wide) detected at line 129
+\TU/entextsf/m/n/12.045 6.12 
+ []
+
+
+Overfull \hbox (2.00807pt too wide) detected at line 137
 \TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 7\TU/SimSun(1)/b/n/15.05
 624 章  
  []
 
-[6])
-\tf@toc=\write4
-\openout4 = `Thesis.toc'.
 
- [7]
+Overfull \hbox (2.84193pt too wide) detected at line 144
+\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 A  
+ []
+
+
+Overfull \hbox (2.0112pt too wide) detected at line 145
+\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 B  
+ []
+
+
+Overfull \hbox (2.84193pt too wide) detected at line 146
+\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 C  
+ []
+
+
+Overfull \hbox (2.84193pt too wide) detected at line 147
+\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 D  
+ []
+
+
+Overfull \hbox (2.0112pt too wide) detected at line 148
+\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 E  
+ []
+
+
+Overfull \hbox (1.16576pt too wide) detected at line 149
+\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 F  
+ []
+
+
+Overfull \hbox (3.68002pt too wide) detected at line 150
+\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 G  
+ []
+
+[8]
+Overfull \hbox (3.68002pt too wide) detected at line 151
+\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 H  
+ []
+
+)
+\tf@toc=\write5
+\openout5 = `Thesis.toc'.
+
+ [9]
 
 Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
 less.
 (fancyhdr)                Please consider using the `twoside' option on input l
-ine 56.
+ine 60.
 
 (./MyThesis/Mainmatter.tex (./MyThesis/Chap_Intro.tex
 第\ \textrm {\textup {1}}\,章
@@ -1994,73 +2427,25 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 
 ]
-Overfull \hbox (3.05096pt too wide) in paragraph at lines 67--69
-[]\TU/SimSun(2)/m/n/12.045 提 出 缓 存 友 好 的 \TU/entextsf/m/n/12.045 Block-Partitio
-ning \TU/SimSun(2)/m/n/12.045 与 自 适 应 \TU/entextsf/m/n/12.045 L1 Mass Ratio Pru
-ning |\TU/SimSun(2)/m/n/12.045 （\TU/entextsf/m/n/12.045 LMRP\TU/SimSun(2)/m/n/1
-2.045 ） ，|
+Overfull \hbox (8.75089pt too wide) in paragraph at lines 69--83
+[]\TU/SimSun(2)/m/n/12.045 稀 疏 向 量 检 索 的 核 心 问 题 可 形 式 化 为 稀 疏 近 似 最 大 内 积 搜 索 
+ |（\TU/entextsf/m/n/12.045 Sparse-AMIPS\TU/SimSun(2)/m/n/12.045 ） ：|
  []
 
-) (./MyThesis/Chap_Related.tex [2] [3]
+[2] [3] [4] [5] [6] [7] [8]) (./MyThesis/Chap_Related.tex [9]
 第\ \textrm {\textup {2}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 8.
+(hyperref)                removing `\leavevmode@ifvmode' on input line 9.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
-(hyperref)                removed on input line 8.
+(hyperref)                removed on input line 9.
 
+[10
 
-Overfull \hbox (15.44539pt too wide) in paragraph at lines 11--19
-[]\TU/SimSun(2)/m/n/12.045 稀 疏 向 量 检 索 广 泛 应 用 于 \TU/entextsf/m/n/12.045 RAG\TU
-/SimSun(2)/m/n/12.045 、|  关 键 词 检 索 与 检 索 增 强 生 成 等 场 景。| \TU/entextsf/m/n/12.0
-45 SPLADE$[]$
- []
-
-[4
-
-]) (./MyThesis/Chap_SingleOpt.tex [5]
-第\ \textrm {\textup {3}}\,章
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 4.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.00792pt
-(hyperref)                removed on input line 4.
-
-[6
-
-] [7]
-Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 123.
- [8] [9] [10]) (./MyThesis/Chap_ParallelOpt.tex [11] [12]
-第\ \textrm {\textup {4}}\,章
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 4.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.00792pt
-(hyperref)                removed on input line 4.
-
-[13
-
-] [14] [15] [16]) (./MyThesis/Chap_Implementation.tex [17]
-第\ \textrm {\textup {5}}\,章
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 4.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 2.00792pt
-(hyperref)                removed on input line 4.
-
+] [11] [12] [13] [14] [15]
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "FangSong/BI" (it probably
@@ -2087,60 +2472,30 @@ Package fontspec Info:
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
 (fontspec)             <->"FangSong/OT:script=hani;language=dflt;"
 
-[18
-
-]
-Overfull \hbox (35.58455pt too wide) in paragraph at lines 99--106
-[]\TU/SimSun(2)/m/n/12.045 在 实 现 上，|  双 端 队 列 使 用 无 锁 的 \TU/entextsf/m/n/12.045
- Chase-Lev \TU/SimSun(2)/m/n/12.045 双 端 队 列 变 体，|  本 地 操 作  |（\TU/entextsf/m/n/
-12.045 push/pop_front\TU/SimSun(2)/m/n/12.045 ）|
- []
-
-[19]) (./MyThesis/Chap_Experiment.tex [20]
-第\ \textrm {\textup {6}}\,章
+ [16]) (./MyThesis/Chap_SingleOpt.tex [17]
+第\ \textrm {\textup {3}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 8.
+(hyperref)                removing `\leavevmode@ifvmode' on input line 4.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
-(hyperref)                removed on input line 8.
+(hyperref)                removed on input line 4.
 
-[21
+[18
 
-]
+] [19] [20] [21]
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
+put line 260.
+ [22] [23] [24] [25] [26]
+Overfull \hbox (4.83025pt too wide) in paragraph at lines 537--538
+[]\TU/entextsf/m/n/12.045 BEIR \TU/SimSun(2)/m/n/12.045 等 基 准 也 表 明 首 阶 段 检 索 与
+ 重 排 序 的 联 合 优 化 对 最 终 效 果 至 关 重 要$[]$。| 
+ []
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 126.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\alpha' on input line 126.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 126.
-
-[22]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 156.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\lambda' on input line 156.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 156.
-
-[23]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[24] [25] [26] [27]) (./MyThesis/Chap_Conclusion.tex [28] [29]
-第\ \textrm {\textup {7}}\,章
+[27]) (./MyThesis/Chap_ParallelOpt.tex [28] [29]
+第\ \textrm {\textup {4}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\leavevmode@ifvmode' on input line 4.
@@ -2152,26 +2507,265 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 [30
 
-])) [31]
+] [31] [32] [33] [34]
+Overfull \hbox (34.93304pt too wide) in paragraph at lines 353--358
+[]\TU/SimSun(1)/b/n/12.045 运 行 示 例  |（局 部 堆 到 全 局 堆 合 并） 。|  \TU/SimSun(2)/m/n/
+12.045 设 $\OML/ntxmi/m/it/12.045 k \U/ntxmia/m/it/12.045 = \OT1/lmr/m/n/12.045 
+2$\TU/SimSun(2)/m/n/12.045 ，|  线 程 \TU/entextsf/m/n/12.045 1 \TU/SimSun(2)/m/n/
+12.045 的 局 部 堆 为 $\LMS/ntxsy/m/n/12.045 f¹\OML/ntxmi/m/it/12.045 d[]; \OT1/lmr/
+m/n/12.045 1\OML/ntxmi/m/it/12.045 :\OT1/lmr/m/n/12.045 42\LMS/ntxsy/m/n/12.045
+ º\OML/ntxmi/m/it/12.045 ; \LMS/ntxsy/m/n/12.045 ¹\OML/ntxmi/m/it/12.045 d[]; \
+OT1/lmr/m/n/12.045 1\OML/ntxmi/m/it/12.045 :\OT1/lmr/m/n/12.045 33\LMS/ntxsy/m/
+n/12.045 ºg$
+ []
+
+[35] [36] [37]) (./MyThesis/Chap_Implementation.tex [38]
+第\ \textrm {\textup {5}}\,章
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\leavevmode@ifvmode' on input line 4.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.00792pt
+(hyperref)                removed on input line 4.
+
+
+Overfull \hbox (83.85963pt too wide) in paragraph at lines 57--58
+ [][] 
+ []
+
+[39
+
+] [40] [41] [42]
+Overfull \hbox (56.68523pt too wide) in paragraph at lines 233--239
+\TU/SimSun(2)/m/n/12.045 非 零 元；|  转 置 后 按 维 度 $\OML/ntxmi/m/it/12.045 j$ \TU/Si
+mSun(2)/m/n/12.045 收 集 \TU/entextsf/m/n/12.045 posting\TU/SimSun(2)/m/n/12.045 
+，|  例 如 $\OML/ntxmi/m/it/12.045 j \U/ntxmia/m/it/12.045 = \OT1/lmr/m/n/12.045 0
+$ \TU/SimSun(2)/m/n/12.045 得 到 $\LMS/ntxsy/m/n/12.045 ¹\OT1/lmr/m/n/12.045 0\OM
+L/ntxmi/m/it/12.045 ; \OT1/lmr/m/n/12.045 0\OML/ntxmi/m/it/12.045 :\OT1/lmr/m/n
+/12.045 8\LMS/ntxsy/m/n/12.045 º\OML/ntxmi/m/it/12.045 ; \LMS/ntxsy/m/n/12.045 
+¹\OT1/lmr/m/n/12.045 2\OML/ntxmi/m/it/12.045 ; \OT1/lmr/m/n/12.045 0\OML/ntxmi/
+m/it/12.045 :\OT1/lmr/m/n/12.045 2\LMS/ntxsy/m/n/12.045 º\OML/ntxmi/m/it/12.045
+ ; \LMS/ntxsy/m/n/12.045 ¹\OT1/lmr/m/n/12.045 3\OML/ntxmi/m/it/12.045 ; \OT1/lm
+r/m/n/12.045 0\OML/ntxmi/m/it/12.045 :\OT1/lmr/m/n/12.045 5\LMS/ntxsy/m/n/12.04
+5 º\OML/ntxmi/m/it/12.045 ; \LMS/ntxsy/m/n/12.045 ¹\OT1/lmr/m/n/12.045 5\OML/nt
+xmi/m/it/12.045 ; \OT1/lmr/m/n/12.045 0\OML/ntxmi/m/it/12.045 :\OT1/lmr/m/n/12.
+045 3\LMS/ntxsy/m/n/12.045 º\OML/ntxmi/m/it/12.045 ; \LMS/ntxsy/m/n/12.045 ¹\OT
+1/lmr/m/n/12.045 6\OML/ntxmi/m/it/12.045 ; \OT1/lmr/m/n/12.045 0\OML/ntxmi/m/it
+/12.045 :\OT1/lmr/m/n/12.045 6\LMS/ntxsy/m/n/12.045 º$\TU/SimSun(2)/m/n/12.045 
+，|
+ []
+
+
+Overfull \hbox (38.91438pt too wide) in paragraph at lines 233--239
+\TU/SimSun(2)/m/n/12.045 排 序 后 写 入 $[]\LMS/ntxsy/m/n/12.045 »\OT1/lmr/m/n/12.04
+5 0\LMS/ntxsy/m/n/12.045 ¼$ \TU/SimSun(2)/m/n/12.045 与 $[]\LMS/ntxsy/m/n/12.045
+ »\OT1/lmr/m/n/12.045 0\LMS/ntxsy/m/n/12.045 ¼$\TU/SimSun(2)/m/n/12.045 。|  窗 口
+ 偏 移 计 算 得 $[]\LMS/ntxsy/m/n/12.045 »\OT1/lmr/m/n/12.045 0\LMS/ntxsy/m/n/12.045
+ ¼»\OT1/lmr/m/n/12.045 0\LMS/ntxsy/m/n/12.045 ¼ \U/ntxmia/m/it/12.045 = \OT1/lm
+r/m/n/12.045 0$\TU/SimSun(2)/m/n/12.045 ，| $[]\LMS/ntxsy/m/n/12.045 »\OT1/lmr/m
+/n/12.045 0\LMS/ntxsy/m/n/12.045 ¼»\OT1/lmr/m/n/12.045 1\LMS/ntxsy/m/n/12.045 ¼
+ \U/ntxmia/m/it/12.045 =
+ []
+
+
+Overfull \hbox (3.47647pt too wide) in paragraph at lines 265--266
+ [][] 
+ []
+
+[43] [44] [45]
+Overfull \hbox (2.005pt too wide) in paragraph at lines 462--471
+[]\TU/SimSun(2)/m/n/12.045 本 地 操 作  |（\TU/entextrm/m/sc/12.045 PushBottom\TU/Si
+mSun(2)/m/n/12.045 、| \TU/entextrm/m/sc/12.045 PopBottom\TU/SimSun(2)/m/n/12.04
+5 ）|  不 需 要 原 子 操 作，|  仅 在 窃 取 操 作  |（\TU/entextrm/m/sc/12.045 Steal-
+ []
+
+[46]
+Overfull \hbox (26.79625pt too wide) in paragraph at lines 473--479
+\TU/SimSun(2)/m/n/12.045 确 保 观 察 到 拥 有 者 最 新 完 成 的 \TU/entextrm/m/sc/12.045 Pus
+hBottom\TU/SimSun(2)/m/n/12.045 ；| \TU/entextsf/m/n/12.045 CAS \TU/SimSun(2)/m/
+n/12.045 成 功 时 使 用 \TU/lmtt/m/n/12.045 memory_order_release\TU/SimSun(2)/m/n/12
+.045 ，|
+ []
+
+[47]) (./MyThesis/Chap_Experiment.tex [48]
+第\ \textrm {\textup {6}}\,章
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\leavevmode@ifvmode' on input line 8.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.00792pt
+(hyperref)                removed on input line 8.
+
+[49
+
+] [50]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 139.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\alpha' on input line 139.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 139.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 169.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\lambda' on input line 169.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 169.
+
+[51]
+Package pgfplots info on input line 198: Using 'lua backend=false' for axis: xm
+ode=log unsupported (yet).
+ [52]
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 9.03374pt on input line 269.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 269.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 269.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 9.03374pt on input line 269.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 269.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 269.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 269.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[53]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 369.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 369.
+
+[54] [55] [56] [57]
+Package pgfplots info on input line 595: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+Package pgfplots info on input line 615: Using 'lua backend=false' for axis: xm
+ode=log unsupported (yet).
+Package pgfplots info on input line 624: Using 'lua backend=false' for axis: xm
+ode=log unsupported (yet).
+ [58] [59] [60] [61] [62]) (./MyThesis/Chap_Conclusion.tex
+[63]
+第\ \textrm {\textup {7}}\,章
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\leavevmode@ifvmode' on input line 4.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                \kern 2.00792pt
+(hyperref)                removed on input line 4.
+
+[64
+
+] [65] [66] [67])) (./MyThesis/Appendix.tex [68]
+附录 A
+[69
+
+] [70]
+附录 B
+
+Overfull \hbox (25.77217pt too wide) in paragraph at lines 62--71
+ [][] 
+ []
+
+[71
+
+]
+附录 C
+[72
+
+]
+附录 D
+[73
+
+]
+附录 E
+
+Overfull \hbox (31.3369pt too wide) in paragraph at lines 112--114
+[]\TU/SimSun(2)/m/n/12.045 对 单 窗 口 内 某 维 度 的 \TU/entextrm/m/it/12.045 posting \
+TU/SimSun(2)/m/n/12.045 段，|  将 \TU/lmtt/m/n/12.045 ids_[j][start:end] \TU/SimSu
+n(2)/m/n/12.045 与 \TU/lmtt/m/n/12.045 vals_[j][start:end]
+ []
+
+
+Overfull \hbox (39.6669pt too wide) in paragraph at lines 125--126
+[]\TU/SimSun(2)/m/n/12.045 对 查 询 向 量 非 零 维 度 按 $\LMS/ntxsy/m/n/12.045 j\OML/ntx
+mi/m/it/12.045 q[]\LMS/ntxsy/m/n/12.045 j$ \TU/SimSun(2)/m/n/12.045 降 序 选 取 前 $
+\OML/ntxmi/m/it/12.045 r \U/ntxmia/m/it/12.045 = \LMS/ntxsy/m/n/12.045 d\OML/nt
+xmi/m/it/12.045 ^^K \LMS/ntxsy/m/n/12.045 ^^A j\U/ntxmia/m/it/12.045 ^^@\LMS/nt
+xsy/m/n/12.045 ¹[]ºje$ \TU/SimSun(2)/m/n/12.045 维，|  可 使 用 \TU/lmtt/m/n/12.045 
+std::nth_element
+ []
+
+
+Overfull \hbox (8.07173pt too wide) in paragraph at lines 128--131
+[]\TU/lmtt/m/n/10.53937 auto cmp = [&q](int j1, int j2){ return fabs(q[j1]) > f
+abs(q[j2]);
+ []
+
+
+Overfull \hbox (8.07172pt too wide) in paragraph at lines 128--131
+\TU/lmtt/m/n/10.53937 std::nth_element(dims.begin(), dims.begin() + r, dims.end
+(), cmp); 
+ []
+
+[74
+
+]
+附录 F
+[75
+
+]
+附录 G
+[76
+
+]
+附录 H
+) [77
+
+]
 
 Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
 less.
 (fancyhdr)                Please consider using the `twoside' option on input l
-ine 64.
+ine 74.
 
 (Tmp/MyThesis/Thesis.bbl
-Underfull \hbox (badness 1490) in paragraph at lines 30--34
+Underfull \hbox (badness 1448) in paragraph at lines 108--112
 []\TU/entextsf/m/n/10.53937 Quinn D, Nouri M, Patel N, et al.  Accelerating ret
 rieval-augmented generation[C]//
  []
 
-) (./MyThesis/Backmatter.tex [32
+[78
 
 
 
-]) [33
+] [79] [80] [81]) (./MyThesis/Backmatter.tex [82]) [83
 
-] (Tmp/MyThesis/Thesis.aux)
+]
+(Tmp/MyThesis/Thesis.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2022/08/05>
@@ -2181,15 +2775,15 @@ L3 programming layer <2022/08/05>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `Thesis.out' has not changed.
-(rerunfilecheck)             Checksum: 0DC6C2C1CE96AC9E1FB3EA5A14D9C893;11676.
+(rerunfilecheck)             Checksum: 0D9B58C39EBE5119F73AD095F1B75F50;22591.
  ) 
 Here is how much of TeX's memory you used:
- 30658 strings out of 468174
- 656476 string characters out of 5436828
- 1030916 words of memory out of 5000000
- 58821 multiletter control sequences out of 15000+600000
- 712984 words of font info for 213 fonts, out of 8000000 for 9000
+ 52516 strings out of 468174
+ 1268627 string characters out of 5436828
+ 1710366 words of memory out of 5000000
+ 80312 multiletter control sequences out of 15000+600000
+ 725654 words of font info for 237 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 107i,13n,131p,1234b,1003s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 107i,17n,131p,1740b,2400s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Tmp/MyThesis/Thesis.pdf (44 pages).
+Output written on Tmp/MyThesis/Thesis.pdf (96 pages).

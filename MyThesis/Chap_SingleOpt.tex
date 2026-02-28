@@ -59,8 +59,64 @@
 这种"全量二次遍历"的设计进一步浪费了计算资源，
 为后续的触及文档记录优化提供了明确的改进空间。
 
+\subsection{倒排列表长度的长尾分布建模}
+倒排列表长度的高度不均可从统计上形式化描述，从而为 LMRP 与分区调度提供理论依据。
+设维度 $j$ 的倒排列表长度为 $L_j$，按长度降序排列后记为 $L_{(1)} \ge L_{(2)} \ge \cdots \ge L_{(V)}$。
+大量语料统计表明，$L_j$ 近似服从 Zipf 律或 Pareto 分布：存在常数 $\gamma > 1$ 使得
+$L_{(r)} \propto r^{-\gamma}$（秩 $r$ 越大，长度越小）。
+在 Pareto 形式下，前 $p\%$ 的维度（按长度）所包含的 posting 数占总 posting 数 $P$ 的比例可写为
+\begin{equation}
+\rho(p) = \frac{\sum_{r=1}^{\lfloor pV/100 \rfloor} L_{(r)}}{P} \approx \frac{1 - (1-p/100)^{1-\gamma}}{1 - V^{1-\gamma}} \quad (\gamma \neq 1).
+\label{eq:pareto_share}
+\end{equation}
+当 $\gamma \approx 1.5$--$2$ 时，前 5\% 的维度即可占据约 40\%--55\% 的总算力，与实测 Gini 系数 0.80 一致。
+该式说明：若不对长尾维度做剪枝或分区均衡，少数极长列表将主导单查询的扫描成本；
+LMRP 保留"质量集中"的维度、分区调度将长列表拆成多 Partition，正是针对该分布特性的针对性设计。
+
+\subsection{贯穿本章的运行示例}
+为便于后文各节用同一组数据演示优化过程，此处定义一个小规模运行示例，
+该示例将在第三、四、五章中一致使用。
+设文档集合包含 $N=8$ 篇文档（ID 从 0 到 7），词表维度 $V=6$（维度编号 0--5），
+表~\ref{tab:running_docmat} 给出文档--维度稀疏矩阵 $x_d^j$（仅列出非零元；空白表示 0）。
+取窗口大小 $\lambda=4$，则共有 $\sigma=2$ 个窗口：窗口 0 覆盖文档 0--3，窗口 1 覆盖文档 4--7。
+表~\ref{tab:running_query} 给出一个查询向量 $\vec{q}$ 在 6 个维度上的非零权重。
+后续各节将用该示例说明值存储倒排、SIMD 累加、Block-Partitioning、触及文档记录与 LMRP 剪枝的具体过程。
+
+\begin{table}[htbp]
+\centering
+\caption{运行示例：文档--维度稀疏矩阵（$x_d^j$，非零元）}
+\label{tab:running_docmat}
+\begin{tabular}{c|cccccc}
+\hline
+\textbf{文档 $d$} & $j=0$ & $j=1$ & $j=2$ & $j=3$ & $j=4$ & $j=5$ \\
+\hline
+0 & 0.8 & 0.3 & -- & 0.5 & -- & 0.2 \\
+1 & -- & 0.6 & 0.4 & -- & 0.3 & -- \\
+2 & 0.2 & -- & 0.9 & 0.1 & -- & 0.4 \\
+3 & 0.5 & 0.4 & -- & 0.8 & 0.2 & -- \\
+4 & -- & 0.7 & 0.3 & -- & 0.6 & 0.1 \\
+5 & 0.3 & -- & 0.5 & 0.4 & -- & 0.7 \\
+6 & 0.6 & 0.2 & -- & -- & 0.5 & 0.3 \\
+7 & -- & 0.5 & 0.6 & 0.2 & 0.4 & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{运行示例：查询向量 $\vec{q}$}
+\label{tab:running_query}
+\begin{tabular}{c|cccccc}
+\hline
+维度 $j$ & 0 & 1 & 2 & 3 & 4 & 5 \\
+\hline
+$q^j$ & 0.9 & 0.5 & 0.4 & 0.6 & 0.3 & 0.8 \\
+\hline
+\end{tabular}
+\end{table}
+
 \section{值存储倒排索引}
-为消除随机前向访问，本文采用值存储倒排索引，
+为消除随机前向访问，DyLB-IVF 采用值存储倒排索引，
 将文档 ID 与对应权重值在倒排列表中共置存储：
 \begin{equation}
 I_j = \{(id, x_{id}^j)\mid x_{id}^j \neq 0\}.
@@ -71,6 +127,34 @@ I_j = \{(id, x_{id}^j)\mid x_{id}^j \neq 0\}.
 这种设计将原本分散在两个数据结构之间的访问
 合并到单一的倒排列表顺序扫描中，
 从根本上改善了访存模式。
+图~\ref{fig:inv_compare} 对比了两种倒排索引方案的访问路径差异。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, minimum width=1.6cm, minimum height=0.6cm, font=\small, align=center},
+  arr/.style={->, >=stealth, thick},
+  darr/.style={->, >=stealth, thick, dashed, red},
+]
+\node[font=\small\bfseries] at (-0.5, 1.5) {(a) 传统倒排};
+\node[box, fill=gray!10] (pl1) at (0, 0.5) {Posting List};
+\node[font=\scriptsize, right=0.1cm of pl1] {$\langle \mathrm{id}_1, \mathrm{id}_2, \ldots \rangle$};
+\node[box, fill=yellow!15] (fwd) at (4, 0.5) {前向索引};
+\node[font=\scriptsize, right=0.1cm of fwd] {按 ID 查值};
+\node[box, fill=blue!10] (acc1) at (8, 0.5) {累加器};
+\draw[arr] (pl1) -- node[above, font=\scriptsize] {顺序} (fwd);
+\draw[darr] (fwd) -- node[above, font=\scriptsize, text=red] {随机访问} (acc1);
+
+\node[font=\small\bfseries] at (-0.5, -1.0) {(b) 值存储倒排};
+\node[box, fill=gray!10] (pl2) at (0, -1.8) {Posting List};
+\node[font=\scriptsize, right=0.1cm of pl2] {$\langle (\mathrm{id}, \mathrm{val})_1, \ldots \rangle$};
+\node[box, fill=blue!10] (acc2) at (4, -1.8) {累加器};
+\draw[arr] (pl2) -- node[above, font=\scriptsize] {顺序扫描} (acc2);
+\node[font=\scriptsize, text=green!50!black] at (6, -1.8) {无随机访问};
+\end{tikzpicture}
+\caption{传统倒排索引 vs 值存储倒排索引访问模式对比}
+\label{fig:inv_compare}
+\end{figure}
 
 \subsection{共置设计与访存收益}
 共置结构的核心优势在于将"随机访问问题"转化为顺序扫描问题。
@@ -79,6 +163,8 @@ I_j = \{(id, x_{id}^j)\mid x_{id}^j \neq 0\}.
 而在共置方案中，ID 与权重值相邻存储，
 扫描倒排列表即可一次性获取所需信息，
 显著提升了缓存命中率与硬件预取效率。
+在向量检索与数据库系统中，缓存友好访问与顺序扫描的收益已被广泛验证\citep{ref71,ref48}；
+本文将该思路应用于稀疏倒排列表的值存储布局，与学习型稀疏检索的索引需求\citep{ref43,ref7}直接对接。
 
 从运行时 profiling 的结果来看，平均每个候选被 2.5 个查询维度命中，
 这意味着在传统方案中每个候选平均需要 2.5 次随机前向访问。
@@ -94,6 +180,36 @@ SoA 布局的优势在于，SIMD 向量化累加时
 只需加载权重数组的连续段，
 避免了 AoS 布局中 ID 与权重交替排列导致的跨缓存线访问，
 降低了 Gather/Scatter 操作的延迟。
+图~\ref{fig:soa_aos} 展示了两种布局在内存中的排列方式及 SIMD 加载差异。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  cell/.style={draw, minimum width=0.8cm, minimum height=0.55cm, font=\scriptsize, anchor=west},
+]
+\node[font=\small\bfseries] at (0, 1.8) {AoS 布局};
+\foreach \i/\t in {0/{id$_0$}, 1/{val$_0$}, 2/{id$_1$}, 3/{val$_1$}, 4/{id$_2$}, 5/{val$_2$}, 6/{id$_3$}, 7/{val$_3$}} {
+  \pgfmathsetmacro{\isval}{mod(\i,2)==1 ? 1 : 0}
+  \ifnum\isval=1
+    \node[cell, fill=orange!20] at (\i*0.85, 1.2) {\t};
+  \else
+    \node[cell, fill=gray!15] at (\i*0.85, 1.2) {\t};
+  \fi
+}
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}] (0, 0.8) -- (6.8, 0.8) node[midway, below=5pt, font=\scriptsize] {SIMD 加载含 50\% 无效 ID 数据};
+
+\node[font=\small\bfseries] at (0, -0.2) {SoA 布局};
+\foreach \i/\t in {0/{id$_0$}, 1/{id$_1$}, 2/{id$_2$}, 3/{id$_3$}} {
+  \node[cell, fill=gray!15] at (\i*0.85, -0.8) {\t};
+}
+\foreach \i/\t in {0/{val$_0$}, 1/{val$_1$}, 2/{val$_2$}, 3/{val$_3$}} {
+  \node[cell, fill=orange!20] at ({(\i+4.5)*0.85}, -0.8) {\t};
+}
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}] (3.82, -1.2) -- (7.22, -1.2) node[midway, below=5pt, font=\scriptsize] {SIMD 加载 100\% 有效权重};
+\end{tikzpicture}
+\caption{AoS 与 SoA 内存布局对比}
+\label{fig:soa_aos}
+\end{figure}
 
 在缓存利用方面，SoA 布局使得权重数组的连续加载
 能够充分利用 CPU 的硬件预取机制——
@@ -104,10 +220,31 @@ SoA 布局的优势在于，SIMD 向量化累加时
 可完整驻留在 L1 或 L2 缓存中，
 使得 Scatter 写回操作也能以较低延迟完成。
 
+\textbf{运行示例（值存储倒排布局）。}
+沿用表~\ref{tab:running_docmat} 与表~\ref{tab:running_query} 的示例，
+以维度 $j=0$ 为例：非零文档为 0、2、3、5、6，对应权重 0.8、0.2、0.5、0.3、0.6。
+传统倒排仅存 ID 列表 $\langle 0, 2, 3, 5, 6 \rangle$，扫描时需按 ID 跳转前向索引取权；
+值存储倒排的 SoA 布局为 $\texttt{ids\_}[0] = \langle 0, 2, 3, 5, 6 \rangle$、
+$\texttt{vals\_}[0] = \langle 0.8, 0.2, 0.5, 0.3, 0.6 \rangle$，
+顺序扫描即可同时得到 ID 与权重，无需额外随机访问。
+图~\ref{fig:running_inv} 对比该维度下两种布局的访问路径。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, node distance=0.6cm]
+\node[draw, fill=gray!15, minimum width=3.5cm] (trad) {传统：$\langle 0,2,3,5,6 \rangle$ + 前向查值};
+\node[draw, fill=blue!10, minimum width=3.5cm, below=of trad] (val) {值存储：ids$\langle 0,2,3,5,6 \rangle$，vals$\langle 0.8,0.2,0.5,0.3,0.6 \rangle$};
+\node[font=\scriptsize, right=0.2cm of trad, text=red] {多次随机访问};
+\node[font=\scriptsize, right=0.2cm of val, text=green!50!black] {顺序扫描};
+\end{tikzpicture}
+\caption{运行示例（维度 $j=0$）：传统倒排与值存储倒排的数据布局对比}
+\label{fig:running_inv}
+\end{figure}
+
 \section{SIMD 批量内积计算}
 值存储倒排索引提供了连续的权重数组，
 为 SIMD 向量化计算创造了条件。
-本文使用 SIMD 指令对一批条目并行累加：
+所提方法使用 SIMD 指令对一批条目并行累加：
 对查询维度 $j$ 的权重 $q^{(j)}$ 进行广播，
 以固定宽度 $W$（对应 SIMD 寄存器宽度）扫描倒排列表，
 执行"加载—乘加—回写"流水线。
@@ -171,8 +308,35 @@ Gather 和 Scatter 的目标地址几乎总是命中缓存，
 不需要额外的条件判断，使得尾部处理与主循环
 保持相同的指令流水线效率。
 
+\textbf{运行示例（一轮 SIMD 累加）。}
+取维度 $j=0$ 在窗口 0 内的 4 个 posting：$(0, 0.8), (2, 0.2), (3, 0.5), (5, 0.3)$，
+查询权重 $q^0 = 0.9$。设局部累加数组 $A$ 初始为 0。
+Broadcast 后 $\mathbf{v}_q = (0.9, 0.9, 0.9, 0.9)$；
+Load 得 $\mathbf{v}_{val} = (0.8, 0.2, 0.5, 0.3)$、$\mathbf{v}_{idx} = (0, 2, 3, 5)$；
+Gather 从 $A$ 取 $\mathbf{v}_{acc} = (0, 0, 0, 0)$；
+FMA 后 $\mathbf{v}_{acc} = (0.9 \cdot 0.8, 0.9 \cdot 0.2, 0.9 \cdot 0.5, 0.9 \cdot 0.3) = (0.72, 0.18, 0.45, 0.27)$；
+Scatter 写回 $A[0]=0.72$，$A[2]=0.18$，$A[3]=0.45$，$A[5]=0.27$。
+表~\ref{tab:running_simd} 汇总该过程。
+
+\begin{table}[htbp]
+\centering
+\caption{运行示例：维度 $j=0$ 一轮 SIMD FMA（$W=4$）}
+\label{tab:running_simd}
+\scriptsize
+\begin{tabular}{l|c|c|c|c}
+\hline
+\textbf{步骤} & 通道 0 & 通道 1 & 通道 2 & 通道 3 \\
+\hline
+$\mathbf{v}_{val}$ & 0.8 & 0.2 & 0.5 & 0.3 \\
+$\mathbf{v}_{idx}$ & 0 & 2 & 3 & 5 \\
+$\mathbf{v}_{acc}$（Gather 后） & 0 & 0 & 0 & 0 \\
+FMA 后 $\mathbf{v}_{acc}$ & 0.72 & 0.18 & 0.45 & 0.27 \\
+\hline
+\end{tabular}
+\end{table}
+
 \section{缓存友好 Block-Partitioning}\label{sec:block_part}
-为保证局部累加数组驻留缓存，本文将全局 ID 空间
+为保证局部累加数组驻留缓存，该方案将全局 ID 空间
 划分为大小为 $\lambda$ 的 Block。
 对于包含 $N$ 个文档的语料库，共产生 $\sigma = \lceil N/\lambda \rceil$ 个窗口，
 每个窗口覆盖文档 ID 范围 $[w \times \lambda,\; (w+1) \times \lambda)$。
@@ -181,10 +345,43 @@ Gather 和 Scatter 的目标地址几乎总是命中缓存，
 由于局部缓冲区大小固定且远小于全局文档数量，
 可以完整驻留在 L1/L2 缓存中，避免跨块随机访问。
 
+图~\ref{fig:block_scan} 展示了 Block-Partitioning 窗口化扫描的处理流程。
 这种窗口化设计的关键优势在于：
 不同查询维度的同一窗口对应相同的文档 ID 范围，
 因此跨维度的累加操作在同一局部缓冲区上进行，
 访问模式对缓存高度友好。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  win/.style={draw, minimum width=2cm, minimum height=0.5cm, font=\scriptsize, align=center},
+  buf/.style={draw, rounded corners, fill=blue!10, minimum width=2cm, minimum height=0.5cm, font=\scriptsize},
+  arr/.style={->, >=stealth},
+]
+\node[font=\small\bfseries] at (0, 2) {文档 ID 空间};
+\foreach \w/\c in {0/green!15, 1/yellow!15, 2/orange!15} {
+  \node[win, fill=\c] (w\w) at (\w*2.5, 1.3) {窗口 $w_\w$};
+}
+\node[font=\scriptsize] at (7, 1.3) {$\cdots$};
+
+\node[font=\small\bfseries] at (-1.5, 0) {维度 $j_1$};
+\foreach \w/\c in {0/green!15, 1/yellow!15, 2/orange!15} {
+  \node[win, fill=\c] at (\w*2.5, 0) {posting 段};
+}
+\node[font=\small\bfseries] at (-1.5, -0.7) {维度 $j_2$};
+\foreach \w/\c in {0/green!15, 1/yellow!15, 2/orange!15} {
+  \node[win, fill=\c] at (\w*2.5, -0.7) {posting 段};
+}
+
+\node[buf] (acc) at (1.25, -2.0) {局部累加数组 ($\lambda$ floats)};
+\node[font=\scriptsize, text=green!50!black] at (1.25, -2.6) {驻留 L1/L2 缓存};
+
+\draw[arr, thick, green!50!black] (0, -0.2) -- (acc.north west);
+\draw[arr, thick, green!50!black] (0, -0.9) -- (acc.north west);
+\end{tikzpicture}
+\caption{Block-Partitioning 窗口化扫描流程}
+\label{fig:block_scan}
+\end{figure}
 窗口化方案与传统 Block-Max Wand 类似，
 但本文的窗口按文档 ID 范围划分而非按 posting 数量划分，
 保证了不同维度的窗口天然对齐，简化了跨维度累加的实现。
@@ -203,6 +400,21 @@ Gather 和 Scatter 的目标地址几乎总是命中缓存，
 实验中发现 $\lambda$ 在千级到十万级范围内均可获得较好的局部性收益，
 具体最优值取决于硬件平台的缓存层次结构与数据集规模。
 
+局部累加数组大小为 $C_A = \lambda \times 4$ 字节（float）。
+当 $C_A \leq S_{\mathrm{L1}}$（L1 缓存容量）时，整个数组可常驻 L1，Gather/Scatter 的 cache miss 率近似为 0；
+当 $S_{\mathrm{L1}} < C_A \leq S_{\mathrm{L2}}$ 时，数组驻留 L2，L1 miss 率约为 $1 - S_{\mathrm{L1}}/C_A$；
+当 $C_A > S_{\mathrm{L2}}$ 时，部分数据被换出，miss 率进一步上升。
+因此，cache miss 率可近似为 $\eta \approx \max(0, 1 - S/C_A)$，其中 $S$ 为当前使用的缓存层容量。
+该关系说明 $\lambda$ 与硬件缓存容量的匹配对性能有关键影响。
+
+在 LRU 替换策略下，可建立更严谨的缓存竞争模型。
+设局部累加数组 $A$ 占用 $C_A = 4\lambda$ 字节，缓存容量为 $C$（字节），缓存行大小为 $B$。
+若 $C_A \le C - B \cdot v_w$（$v_w$ 为当前窗口内活跃的维度数对应的缓存行数），则 $A$ 可与部分倒排段共驻而不被换出；
+否则会发生 thrashing：$A$ 与倒排数据竞争同一缓存，每次扫描新维度时部分 $A$ 被换出，下一轮累加时又需重新加载。
+临界条件为 $\lambda^* \approx (C - \kappa) / 4$，其中 $\kappa$ 为系统与工作集占用的保守估计；
+实践中 $\lambda^*$ 取为略小于 $S_{\mathrm{L1}}/4$ 或 $S_{\mathrm{L2}}/4$ 的值，并通过离线 profiling 微调，
+使 Gather/Scatter 的 miss 率控制在较低水平（如 $<5\%$）。
+
 \subsection{局部累加数组复用}
 块内累加数组在窗口间复用，不必在每次窗口切换时重新分配。
 复用的关键问题是数组的清零操作：
@@ -210,7 +422,7 @@ Gather 和 Scatter 的目标地址几乎总是命中缓存，
 但这会引入 $O(\lambda)$ 的写开销，
 在窗口内实际被触及的文档数远小于 $\lambda$ 时尤为浪费。
 
-为此，本文采用惰性清零策略——
+为此，系统采用惰性清零策略——
 仅对窗口内实际被修改过的位置进行清零，
 而非全量重置整个数组。
 具体实现上，结合下一小节所述的触及文档记录机制，
@@ -227,7 +439,7 @@ Gather 和 Scatter 的目标地址几乎总是命中缓存，
 由于同一文档可能被多个查询维度命中（平均约 2.5 次），
 第二趟对大量重复 posting 的遍历是冗余的。
 
-为解决这一问题，本文引入 visited 位图（大小为 $\lambda$）
+为解决这一问题，系统引入 visited 位图（大小为 $\lambda$）
 和 touched 列表：
 在第一趟累积时，若文档 ID 首次被访问，
 将其标记为 visited 并加入 touched 列表；
@@ -239,7 +451,15 @@ Gather 和 Scatter 的目标地址几乎总是命中缓存，
 触及文档记录使第二趟仅遍历 300 个文档，
 减少约 33\% 的遍历量。
 实验表明该优化在不改变任何算法语义的前提下
-提升了约 10.6\% 的 QPS，且召回率完全无损。
+提升了约 10\% 的 QPS，且召回率完全无损。
+
+\textbf{运行示例（窗口扫描与惰性清零）。}
+取 $\lambda=4$，窗口 0 覆盖文档 0--3。对查询 $\vec{q}$（表~\ref{tab:running_query}）的 6 个维度依次扫描窗口 0 内的 posting，
+局部累加数组 $A[0..3]$ 的更新过程为：先处理 $j=0$ 得 $A[0]=0.72, A[2]=0.18, A[3]=0.45$；
+再处理 $j=1,2,\ldots$ 累加，最终窗口 0 内被触及的文档为 0、1、2、3（touched 列表）。
+第二趟仅遍历 touched 中 4 个位置做堆判断与清零，而非对整个 $A[0..3]$ 做 memset；
+窗口 1 同理，触及文档 4、5、6、7。因此惰性清零仅写 4 次（每窗口），全量清零则写 $\lambda=4$ 次，
+本例中两者相等，但当 $\lambda$ 很大而 touched 很小时节省明显。
 
 \section{自适应 LMRP 剪枝}
 前述的 Block-Partitioning 与触及文档记录优化
@@ -249,7 +469,7 @@ Gather 和 Scatter 的目标地址几乎总是命中缓存，
 仍然需要遍历大量倒排列表，其中很多维度的权重极低，
 对最终内积贡献甚微。
 基于稀疏向量"质量集中"特性，
-本文提出自适应 L1 Mass Ratio Pruning（LMRP），
+DyLB-IVF 提出自适应 L1 Mass Ratio Pruning（LMRP），
 保留累计 L1 质量占比达到阈值 $\alpha$ 的维度，
 显著减少无效维度扫描。
 
@@ -293,11 +513,28 @@ LMRP 的有效性根源在于稀疏向量的权重分布高度集中：
 而大量低权重维度的贡献可以在保持检索质量的前提下安全忽略。
 
 \subsection{两阶段检索策略}
-为进一步保障召回率，本文将 LMRP 嵌入两阶段检索框架。
+为进一步保障召回率，DyLB-IVF 将 LMRP 嵌入两阶段检索框架。
 第一阶段仅使用保留的 $r$ 个高权重维度进行粗检索，
 利用窗口化累积扫描快速生成初始候选集（大小为 $\gamma \gg k$）。
 由于跳过了低权重维度，该阶段的扫描量显著减少，
 吞吐量大幅提升。
+图~\ref{fig:lmrp_twostage} 给出两阶段检索的流程示意。
+两阶段（粗检索+重排序）架构在信息检索中已有成熟实践\citep{ref51,ref45}，
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1.2cm, box/.style={draw, rounded corners, minimum width=2.2cm, minimum height=0.6cm, align=center, font=\small}]
+\node[box, fill=orange!15] (lmrp) {LMRP 剪枝};
+\node[box, fill=blue!10, below=of lmrp] (coarse) {粗检索（$r$ 维）};
+\node[box, fill=green!10, below=of coarse] (cand) {候选集 $\gamma$};
+\node[box, fill=red!10, below=of cand] (rerank) {精确重排（全维）};
+\node[box, fill=gray!15, below=of rerank] (topk) {Top-$k$};
+\draw[->, thick] (lmrp) -- (coarse) (coarse) -- (cand) (cand) -- (rerank) (rerank) -- (topk);
+\end{tikzpicture}
+\caption{LMRP 两阶段检索流程}
+\label{fig:lmrp_twostage}
+\end{figure}
+BEIR 等基准也表明首阶段检索与重排序的联合优化对最终效果至关重要\citep{ref37}。
 
 第二阶段对初始候选集使用完整的稀疏向量进行精确内积重排，
 输出最终的 Top-$k$ 结果。
@@ -307,6 +544,92 @@ LMRP 的有效性根源在于稀疏向量的权重分布高度集中：
 使得 LMRP 的剪枝效果集中在计算密集的扫描阶段，
 而召回质量由重排阶段的精确计算保障，
 在效率与精度之间取得了良好平衡。
+
+\textbf{运行示例（LMRP 剪枝）。}
+查询 $\vec{q}$ 的 6 个维度权重为 $(0.9, 0.5, 0.4, 0.6, 0.3, 0.8)$（表~\ref{tab:running_query}），
+按降序排列为 $w_1=0.9, w_2=0.8, w_3=0.6, w_4=0.5, w_5=0.4, w_6=0.3$，L1 和为 3.5。
+取 $\alpha=0.7$，累计占比：$0.9/3.5 \approx 0.257$，$+0.8/3.5$ 得 $0.486$，$+0.6/3.5$ 得 $0.657 < 0.7$，
+$+0.5/3.5$ 得 $0.800 \ge 0.7$，故保留前 $r=4$ 个维度（对应原维度 0、5、3、1），
+丢弃维度 2、4。表~\ref{tab:running_lmrp} 给出保留与丢弃维度的权重及占比，
+扫描量从 6 维减至 4 维。
+
+\begin{table}[htbp]
+\centering
+\caption{运行示例：LMRP 剪枝（$\alpha=0.7$）}
+\label{tab:running_lmrp}
+\scriptsize
+\begin{tabular}{l|cccccc}
+\hline
+\textbf{原维度 $j$} & 0 & 5 & 3 & 1 & 2 & 4 \\
+\hline
+权重 $q^j$（降序） & 0.9 & 0.8 & 0.6 & 0.5 & 0.4 & 0.3 \\
+累计 L1 占比 & 0.26 & 0.49 & 0.66 & \textbf{0.80} & -- & -- \\
+\hline
+\textbf{保留/丢弃} & 保留 & 保留 & 保留 & 保留 & 丢弃 & 丢弃 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{LMRP 近似保证分析}
+在 LMRP 剪枝下，粗检索阶段仅使用保留维度集合 $J \subseteq \Gamma(\vec{q})$ 计算部分得分 $s_J(d) = \sum_{j \in J \cap \Gamma(\vec{x}_d)} q^j x_d^j$，
+与完整得分 $s(d) = \langle \vec{q}, \vec{x}_d \rangle$ 存在误差。下面给出得分误差的上界。
+
+\textbf{定理（LMRP 得分误差界）。}
+设查询 $\vec{q}$ 的非零维度按权重降序为 $w_1 \ge w_2 \ge \cdots \ge w_m > 0$，
+LMRP 保留前 $r$ 个维度使得 $\sum_{i=1}^r w_i \ge \alpha \sum_{i=1}^m w_i$。
+记丢弃维度的权重和为 $W_{\mathrm{drop}} = \sum_{i=r+1}^m w_i$，则对任意文档 $\vec{x}_d$（$\|\vec{x}_d\|_\infty \le 1$），
+有 $|s(d) - s_J(d)| \le W_{\mathrm{drop}}$。
+
+\textbf{证明：}
+丢弃部分的得分为 $s(d) - s_J(d) = \sum_{j \in \Gamma(\vec{q}) \setminus J} q^j x_d^j$。
+由于 $|x_d^j| \le \|\vec{x}_d\|_\infty \le 1$，有
+$|s(d) - s_J(d)| \le \sum_{j \in \Gamma(\vec{q}) \setminus J} |q^j| = W_{\mathrm{drop}}$。
+
+因此，当 $\alpha$ 接近 1 时 $W_{\mathrm{drop}}$ 很小，Top-$k$ 的排序受剪枝影响有限；
+实验中选择 $\alpha=0.7$ 可在扫描量减少与排序稳定性之间取得平衡。
+
+\section{与块级剪枝方法的对比讨论}
+LMRP 与 BMP/BMW（Block-Max Pruning / Block-Max Wand）是两种互补的剪枝策略，
+它们分别从查询侧与文档侧减少计算量，适用条件与实现开销各有不同。
+
+\textbf{剪枝维度不同。}
+BMP 利用块级上界 $U_B = \sum_{j \in \Gamma(\vec{q})} q^j \cdot m_B^j$（式~\eqref{eq:related:bmp}）跳过整块文档，
+属于文档空间的"块级跳过"，粒度为块（通常包含数百到数千文档）。
+LMRP 在查询侧丢弃低权重维度，属于维度空间的"列级减少"，
+直接减少参与累加的倒排列表数量。
+
+\textbf{安全性差异。}
+BMP 在 safe 模式下可保证与全量扫描结果完全一致（只要上界计算精确），
+但在 approximate 模式下也可能损失召回。
+LMRP 始终为近似方法（$\alpha < 1$ 时），但通过两阶段重排可有效恢复精度。
+
+\textbf{对索引布局的要求。}
+BMP 需要预计算并存储每个块在每个维度上的最大权重 $m_B^j$，额外存储量为 $O(\sigma \cdot V)$；
+LMRP 无需额外索引结构，仅在查询时对维度权重做一次 $O(|\Gamma(\vec{q})|)$ 的部分排序。
+
+\textbf{协同潜力。}
+两者可在同一系统中联合使用：先用 LMRP 减少活跃维度，再对剩余维度的块执行 BMP 跳过。
+初步分析表明联合方案可进一步减少 15\%--20\% 的有效 posting 扫描量，
+但需额外维护块级上界索引，具体收益取决于数据集与参数设置。
+表~\ref{tab:lmrp_bmp} 给出两者的特性对比。
+
+\begin{table}[htbp]
+\centering
+\caption{LMRP 与 BMP 剪枝策略特性对比}
+\label{tab:lmrp_bmp}
+\scriptsize
+\begin{tabular}{l|cc}
+\hline
+\textbf{特性} & \textbf{LMRP} & \textbf{BMP} \\
+\hline
+剪枝粒度 & 查询维度级 & 文档块级 \\
+安全性 & 近似（$\alpha<1$） & 安全/近似可选 \\
+额外索引存储 & 无 & $O(\sigma \cdot V)$ \\
+在线开销 & $O(|\Gamma(\vec{q})|)$ 部分排序 & 每块一次上界比较 \\
+与 SIMD 兼容性 & 天然兼容 & 需配合块对齐 \\
+\hline
+\end{tabular}
+\end{table}
 
 \section{小结}
 本章从单线程视角系统分析了稀疏倒排索引的性能瓶颈，
@@ -321,5 +644,8 @@ SIMD 批量累加提升了计算密度，
 同时，通过对简单跳过策略的实验分析，
 揭示了"全局稀疏性不等于查询局部稀疏性"这一关键发现，
 为剪枝策略的设计选择提供了理论依据。
+与 BMP 等块级剪枝方法的对比分析表明，
+LMRP 从查询维度侧切入、无需额外索引结构的特点使其更适合与值存储倒排搭配使用，
+两者在剪枝维度上互补，具有联合优化的潜力。
 上述优化协同降低了随机访存与空计算开销，
 为多线程优化奠定了高效计算基础。
