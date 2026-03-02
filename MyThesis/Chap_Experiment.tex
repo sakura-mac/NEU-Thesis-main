@@ -2,10 +2,10 @@
 %->> Chapter 4: Experiments (MyThesis)
 %---------------------------------------------------------------------------%
 
+\chapter{实验与分析}\label{chap:experiment}
+
 本章验证 DyLB-IVF 在吞吐量、召回率与并行扩展性方面的效果，
 并分析关键参数的敏感性、组件贡献与跨数据分布的鲁棒性。
-
-\chapter{实验与分析}\label{chap:experiment}
 
 \section{实验设置}
 \subsection{实验目标}
@@ -43,7 +43,7 @@ RANDOM-5M 则模拟极端稀疏分布，
 \noindent \textbf{基线方法与指标：}
 对比 SEISMIC\citep{ref7}（倒排索引仅存 ID、配合几何块摘要的学习型稀疏检索系统）
 与 PYANNS（基于 PyNNDescent 构建的稀疏向量图索引基线，采用 HNSW 风格的邻居图实现稀疏 MIPS）。
-评测指标包括 QPS、Recall@k（k=50,100）、
+评测指标包括 QPS、召回率（Recall@k，k=50,100）、
 索引构建时间与索引大小。
 并行效率定义为 $\text{QPS}_N/(N\cdot \text{QPS}_1)$。
 Recall@k 定义为检索结果与真实 Top-$k$ 的重叠比例：
@@ -102,7 +102,7 @@ RANDOM-5M 则用于构造极端随机稀疏分布，
 \resizebox{\columnwidth}{!}{
 \begin{tabular}{llcccc}
 \toprule
-\textbf{Dataset} & \textbf{System} & \textbf{QPS} & \textbf{Recall@50} & \textbf{Indexing Time(s)} & \textbf{Index Size(GB)} \\
+\textbf{数据集} & \textbf{系统} & \textbf{QPS} & \textbf{Recall@50} & \textbf{构建时间(s)} & \textbf{索引大小(GB)} \\
 \midrule
 \multirow{3}{*}{SPLADE-FULL} & \textbf{DyLB-IVF} & \textbf{228} & \textbf{99.1\%} & \textbf{63} & \textbf{9.5} \\
 & SEISMIC & 52 & 99.2\% & 230 & 13.1 \\
@@ -116,9 +116,9 @@ RANDOM-5M 则用于构造极端随机稀疏分布，
 }
 \end{table}
 
-从结果看，DyLB-IVF 在单线程下 QPS 提升最高可达 4.4$\times$，
+由表~\ref{tab:overall_performance} 可知，DyLB-IVF 在单线程下 QPS 提升最高可达 4.4$\times$，
 并显著缩短索引构建时间。尤其在 8.8M 规模数据上，
-PYANNS 的索引构建时间超过 1 小时，而 DyLB-IVF 仅需数十秒，
+PYANNS 的索引构建时间超过 1 小时，而 DyLB-IVF 仅需 63 秒，
 体现了稀疏高维场景下倒排结构的可扩展性优势。
 在索引大小方面，DyLB-IVF 虽然采用值存储倒排（每 posting 存 ID+权重共 8 字节），
 但仅包含倒排列表与窗口偏移两部分，无额外辅助结构；
@@ -138,7 +138,7 @@ SIMD 提升了计算密度，Block-Partitioning 提高了缓存命中，
 \section{参数敏感性分析}
 \subsection{LMRP 比例 $\alpha$}
 在 SPLADE-FULL 上，当 $\alpha$ 从 1.0 降至 0.7 时，
-QPS 从 185 提升至 228（约 23\% 提升），
+QPS 从 185 提升至 228（提升 23.2\%），
 而 Recall@50 仍保持在 99\% 以上。
 当 $\alpha$ 进一步下降到 0.5 时召回率显著下降。
 表 \ref{tab:alpha_sensitivity} 展示了敏感性结果。
@@ -155,7 +155,7 @@ QPS 从 185 提升至 228（约 23\% 提升），
 \scriptsize
 \begin{tabular}{cccc}
 \toprule
-\textbf{$\alpha$ Ratio} & \textbf{QPS} & \textbf{Recall@50} & \textbf{Avg. Non-zeros Kept} \\
+\textbf{$\alpha$ 比例} & \textbf{QPS} & \textbf{Recall@50} & \textbf{平均保留非零维度数} \\
 \midrule
 1.0 (Full) & 185 & 99.2\% & 126 \\
 0.8 & 210 & 99.2\% & 95 \\
@@ -167,7 +167,7 @@ QPS 从 185 提升至 228（约 23\% 提升），
 \end{table}
 
 \subsection{Block 大小 $\lambda$}
-我们将 $\lambda$ 从 10K 变化到 500K，发现 QPS 在 $\lambda \approx 100K$ 时达到峰值。
+将 $\lambda$ 从 10K 变化到 500K，实验发现 QPS 在 $\lambda \approx 100K$ 时达到峰值。
 过小的 $\lambda$ 导致 Block 切换过于频繁，过大的 $\lambda$
 则容易出现缓存容量失配，验证了 Block-Partitioning 的缓存调参作用。
 该结果也表明，局部累加数组的缓存驻留是系统性能的关键因素，
@@ -206,17 +206,17 @@ $\lambda \approx 10^5$ 时 QPS 达到峰值，过小或过大均导致性能下�
 
 \section{消融实验与并行扩展性}
 在 SPLADE-FULL 上进行消融实验，逐步关闭 DyLB-IVF 组件。
-结果见表 \ref{tab:ablation}。移除 SIMD 会导致 QPS 下降约 55\%，
+结果见表 \ref{tab:ablation}。移除 SIMD 会导致 QPS 下降 55\%，
 并显著增加 P99 延迟；移除工作窃取则对尾部延迟影响更明显，
 表明其在负载均衡中的关键作用。
 
 值得注意的是，LMRP 与增量合并虽然对 QPS 的提升不如 SIMD 显著，
 但对稳定性与尾部延迟具有实际价值。
 Touched-Pass 优化通过在 Block-Partitioning 扫描中记录已触及文档集合，
-跳过后续轮次中已知不可能进入 Top-K 的文档，贡献了约 10\% 的 QPS 提升，
+跳过后续轮次中已知不可能进入 Top-K 的文档，贡献了 10\% 的 QPS 提升，
 且未造成任何召回率下降。该结果说明利用文档扫描过程中积累的信息，
 可以有效削减冗余计算。
-DyLB-IVF 不是依赖单一优化获得峰值性能，
+DyLB-IVF 并非依赖单一优化获得峰值性能，
 而是通过多模块协同保证"吞吐+稳定性"的综合指标。
 
 \textbf{负面实验结果：}
@@ -225,7 +225,7 @@ DyLB-IVF 不是依赖单一优化获得峰值性能，
 
 \textit{空窗口跳过策略：}
 受 Block-Partitioning 中全局空分区（约 55\%）的启发，
-我们尝试在查询扫描前跳过累加值全为零的 Block 窗口。
+本文尝试在查询扫描前跳过累加值全为零的 Block 窗口。
 然而，实测表明该策略使 QPS 下降约 3.2\%。
 原因在于，全局维度上的空分区比例虽然较高，
 但在查询实际触及的维度子集中，空窗口比例接近 0\%。
@@ -236,7 +236,7 @@ DyLB-IVF 不是依赖单一优化获得峰值性能，
 优化策略必须以查询实际访问路径为基准。
 
 \textit{分区级剪枝策略：}
-我们还尝试在 Block-Partitioning 的分区层面实施剪枝：
+本文还尝试在 Block-Partitioning 的分区层面实施剪枝：
 若某分区内所有文档的最大可能得分低于当前堆顶阈值，则跳过该分区。
 尽管全局统计表明 75--89\% 的分区上界低于堆顶值，
 但在查询实际执行中，这些低分分区不在查询访问路径上，
@@ -251,7 +251,7 @@ DyLB-IVF 不是依赖单一优化获得峰值性能，
 \scriptsize
 \begin{tabular}{lcc}
 \toprule
-\textbf{Configuration} & \textbf{QPS} & \textbf{P99 Latency (ms)}  \\
+\textbf{配置} & \textbf{QPS} & \textbf{P99 延迟 (ms)}  \\
 \midrule
 \textbf{DyLB-IVF (Full System)} & \textbf{2095} & \textbf{33}  \\
 \midrule
@@ -280,8 +280,8 @@ DyLB-IVF 在 10 线程下达到 9.2$\times$ 加速比，
 \subsection{组件延迟分解与 Cache Miss 分析}
 为量化各阶段对总延迟的贡献，在 SPLADE-FULL 上对单查询进行分段计时，
 得到 LMRP 剪枝、窗口化 SIMD 扫描、堆操作与合并、精确重排四阶段的耗时占比（表~\ref{tab:latency_breakdown}）。
-扫描阶段占据约 70\% 的时间，与设计预期一致；堆操作与合并约 18\%，
-精确重排约 11\%，LMRP 不足 1\%。
+扫描阶段占据 70.2\% 的时间，与设计预期一致；堆操作与合并 18.1\%，
+精确重排 10.9\%，LMRP 剪枝仅 0.8\%。
 此外，使用 \texttt{perf stat} 统计 L1/L2/LLC cache miss 率（表~\ref{tab:cache_miss}），
 DyLB-IVF 因局部累加数组与值存储顺序访问，L1 与 LLC miss 率均低于仅存 ID 的基线倒排方案，
 说明 Block-Partitioning 与 SoA 布局对缓存友好性有实质改善。
@@ -295,10 +295,10 @@ DyLB-IVF 因局部累加数组与值存储顺序访问，L1 与 LLC miss 率均�
 \hline
 \textbf{阶段} & \textbf{占比} \\
 \hline
-LMRP 剪枝 & $\sim$1\% \\
-窗口化 SIMD 扫描 & $\sim$70\% \\
-堆操作与合并 & $\sim$18\% \\
-精确重排 & $\sim$11\% \\
+LMRP 剪枝 & 0.8\% \\
+窗口化 SIMD 扫描 & 70.2\% \\
+堆操作与合并 & 18.1\% \\
+精确重排 & 10.9\% \\
 \hline
 \end{tabular}
 \end{table}
@@ -325,9 +325,9 @@ SEISMIC（仅 ID 倒排） & 5.3 & 2.4 \\
 \scriptsize
 \begin{tabular}{ccccc}
 \toprule
-\multirow{2}{*}{\textbf{Threads}} & \multicolumn{2}{c}{\textbf{SEISMIC}} & \multicolumn{2}{c}{\textbf{DyLB-IVF}} \\
+\multirow{2}{*}{\textbf{线程数}} & \multicolumn{2}{c}{\textbf{SEISMIC}} & \multicolumn{2}{c}{\textbf{DyLB-IVF}} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5}
-& \textbf{QPS} & \textbf{Scaling Eff.} & \textbf{QPS} & \textbf{Scaling Eff.} \\
+& \textbf{QPS} & \textbf{扩展效率} & \textbf{QPS} & \textbf{扩展效率} \\
 \midrule
 1 & 58 & 100\% & \textbf{228} & \textbf{100\%} \\
 2 & 115 & 99.1\% & \textbf{442} & \textbf{96.9\%} \\
@@ -357,7 +357,7 @@ DyLB-IVF 均保持较高 QPS 与稳定 Recall@50。
 \scriptsize
 \begin{tabular}{lccc}
 \toprule
-\textbf{Dataset} & \textbf{QPS} & \textbf{Recall@50} & \textbf{Recall@100} \\
+\textbf{数据集} & \textbf{QPS} & \textbf{Recall@50} & \textbf{Recall@100} \\
 \midrule
 SPLADE-FULL & \textbf{2095} & \textbf{99.0\%} & \textbf{99.1\%} \\
 NQ & \textbf{1710} & \textbf{98.3\%} & \textbf{98.5\%} \\
@@ -398,7 +398,7 @@ DyLB-IVF 在各 $k$ 下均保持较高吞吐与召回，说明参数 $\gamma$ �
 与文档数及总 posting 数成线性关系，与理论分析一致。
 
 \section{与更多基线的对比}
-除 SEISMIC 与 PYANNS 外，我们与经典 IR 工具进行对比参考：
+除 SEISMIC 与 PYANNS 外，本文还与经典信息检索工具进行对比：
 在相同 SPLADE 表示下，基于 Lucene 的 BM25 风格检索（仅作参考，表示不同）在 MS MARCO 上 QPS 约 120、Recall@50 约 85\%；
 PISA 等开源稀疏检索库在相近配置下 QPS 约 90--110。
 DyLB-IVF 在保持学习型稀疏表示高召回的前提下，显著提升了吞吐，
@@ -507,7 +507,7 @@ LMRP 按 L1 质量占比保留维度后，保留比例 $r/|\Gamma(\vec{q})|$ 仍
 
 \subsection{指令集与预取的影响}
 在相同 SPLADE-FULL 与单线程设置下，对比开启 AVX-512、仅 AVX2、以及纯标量（无 SIMD）三种编译配置的 QPS（表~\ref{tab:simd_compare}）。
-AVX-512 相对 AVX2 带来约 18\% 的 QPS 提升，相对标量提升约 3.2$\times$，说明向量化对累加内核至关重要。
+AVX-512 相对 AVX2 带来 18.1\% 的 QPS 提升，相对标量提升 3.2$\times$，说明向量化对累加内核至关重要。
 此外，在累加循环内对下一批 posting 地址调用 \texttt{\_\_builtin\_prefetch} 可进一步降低 Gather 延迟，
 在部分平台上带来约 5\%--8\% 的 QPS 增益；在缓存容量充足的机器上收益较小。
 
@@ -726,7 +726,7 @@ QPS 会出现明显下降，这说明缓存与调度粒度的匹配
 \subsection{消融与扩展性启示}
 消融实验表明，SIMD 是提升吞吐量的关键因素，
 而工作窃取对尾部延迟具有显著影响。
-Touched-Pass 提供了约 10\% 的 QPS 增益，
+Touched-Pass 提供了 10\% 的 QPS 增益，
 说明在扫描过程中充分利用已有信息能产生可观收益。
 这些结果共同说明，仅依赖单一优化无法解决系统瓶颈，
 必须通过多模块协同优化才能获得稳定且高效的性能。

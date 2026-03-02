@@ -31,7 +31,7 @@
 \contentsline {subsection}{\numberline {2.2.1}学习型稀疏检索与倒排结构}{13}{subsection.2.2.1}%
 \contentsline {subsection}{\numberline {2.2.2}Seismic 与块级索引}{13}{subsection.2.2.2}%
 \contentsline {subsection}{\numberline {2.2.3}块级剪枝与动态早停}{14}{subsection.2.2.3}%
-\contentsline {section}{\numberline {2.3}剪枝与近似策略}{14}{section.2.3}%
+\contentsline {section}{\numberline {2.3}剪枝与近似策略}{15}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}块级与维度级剪枝}{15}{subsection.2.3.1}%
 \contentsline {subsection}{\numberline {2.3.2}签名与筛选方法}{15}{subsection.2.3.2}%
 \contentsline {section}{\numberline {2.4}并行调度与负载均衡}{16}{section.2.4}%
@@ -110,27 +110,27 @@
 \contentsline {subsection}{\numberline {6.3.2}Block 大小 $\lambda $}{51}{subsection.6.3.2}%
 \contentsline {section}{\numberline {6.4}消融实验与并行扩展性}{52}{section.6.4}%
 \contentsline {subsection}{\numberline {6.4.1}组件延迟分解与 Cache Miss 分析}{53}{subsection.6.4.1}%
-\contentsline {section}{\numberline {6.5}跨数据分布鲁棒性}{54}{section.6.5}%
-\contentsline {section}{\numberline {6.6}不同 $k$ 值的性能分析}{54}{section.6.6}%
+\contentsline {section}{\numberline {6.5}跨数据分布鲁棒性}{55}{section.6.5}%
+\contentsline {section}{\numberline {6.6}不同 $k$ 值的性能分析}{55}{section.6.6}%
 \contentsline {section}{\numberline {6.7}索引构建性能分析}{55}{section.6.7}%
 \contentsline {section}{\numberline {6.8}与更多基线的对比}{55}{section.6.8}%
-\contentsline {section}{\numberline {6.9}实际检索案例分析}{55}{section.6.9}%
-\contentsline {subsection}{\numberline {6.9.1}多维度查询案例展示}{55}{subsection.6.9.1}%
+\contentsline {section}{\numberline {6.9}实际检索案例分析}{56}{section.6.9}%
+\contentsline {subsection}{\numberline {6.9.1}多维度查询案例展示}{56}{subsection.6.9.1}%
 \contentsline {subsection}{\numberline {6.9.2}长尾查询并行调度 Trace 分析}{56}{subsection.6.9.2}%
-\contentsline {subsection}{\numberline {6.9.3}极端情况（Bad Case）分析}{56}{subsection.6.9.3}%
+\contentsline {subsection}{\numberline {6.9.3}极端情况（Bad Case）分析}{57}{subsection.6.9.3}%
 \contentsline {section}{\numberline {6.10}系统调优与扩展实验}{57}{section.6.10}%
 \contentsline {subsection}{\numberline {6.10.1}指令集与预取的影响}{57}{subsection.6.10.1}%
-\contentsline {subsection}{\numberline {6.10.2}内存分配器对比}{57}{subsection.6.10.2}%
-\contentsline {subsection}{\numberline {6.10.3}增量合并频率的 U 型权衡}{57}{subsection.6.10.3}%
+\contentsline {subsection}{\numberline {6.10.2}内存分配器对比}{58}{subsection.6.10.2}%
+\contentsline {subsection}{\numberline {6.10.3}增量合并频率的 U 型权衡}{58}{subsection.6.10.3}%
 \contentsline {subsection}{\numberline {6.10.4}长时运行稳定性}{58}{subsection.6.10.4}%
 \contentsline {subsection}{\numberline {6.10.5}SIMD 配置对比图}{58}{subsection.6.10.5}%
-\contentsline {subsection}{\numberline {6.10.6}合并频率 U 型权衡曲线}{58}{subsection.6.10.6}%
+\contentsline {subsection}{\numberline {6.10.6}合并频率 U 型权衡曲线}{59}{subsection.6.10.6}%
 \contentsline {section}{\numberline {6.11}与其他检索系统的定性对比}{59}{section.6.11}%
-\contentsline {section}{\numberline {6.12}总结与讨论}{59}{section.6.12}%
-\contentsline {subsection}{\numberline {6.12.1}统计与可重复性}{59}{subsection.6.12.1}%
-\contentsline {subsection}{\numberline {6.12.2}整体性能与机理分析}{59}{subsection.6.12.2}%
+\contentsline {section}{\numberline {6.12}总结与讨论}{60}{section.6.12}%
+\contentsline {subsection}{\numberline {6.12.1}统计与可重复性}{60}{subsection.6.12.1}%
+\contentsline {subsection}{\numberline {6.12.2}整体性能与机理分析}{60}{subsection.6.12.2}%
 \contentsline {subsection}{\numberline {6.12.3}参数与成本权衡}{60}{subsection.6.12.3}%
-\contentsline {subsection}{\numberline {6.12.4}消融与扩展性启示}{60}{subsection.6.12.4}%
+\contentsline {subsection}{\numberline {6.12.4}消融与扩展性启示}{61}{subsection.6.12.4}%
 \contentsline {subsection}{\numberline {6.12.5}鲁棒性与部署意义}{61}{subsection.6.12.5}%
 \contentsline {subsection}{\numberline {6.12.6}局限与未来工作}{62}{subsection.6.12.6}%
 \contentsline {subsection}{\numberline {6.12.7}小结}{63}{subsection.6.12.7}%

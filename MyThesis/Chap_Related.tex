@@ -2,11 +2,11 @@
 %->> Chapter 2: Related Work (MyThesis)
 %---------------------------------------------------------------------------%
 
+\chapter{相关工作}\label{chap:related}
+
 本章从稀疏向量检索、倒排索引优化、剪枝策略与并行调度四个方面回顾相关研究，
 总结现有方法的不足，并为本文方法的提出提供背景。
 各节内容与第一章 1.2 节所述研究现状概述相呼应，此处按主题展开具体代表工作及与本文的对比。
-
-\chapter{相关工作}\label{chap:related}
 
 \section{稀疏向量检索与 Sparse-AMIPS}
 
@@ -83,7 +83,7 @@ $\langle \vec{q}, \vec{x} \rangle = 1 - \|\vec{q} - \vec{x}\|^2/2$，
 因此最大化内积等价于最小化 $\|\vec{q} - \vec{x}\|^2$，从而可复用 ANN 索引与图结构。
 Chen 等\citep{ref18} 将 MIPS 等价为查询缩放近邻并提出 PSP 图结构，在 VLDB 上验证了图索引路线的效率；
 Tiwari 等\citep{ref15} 则从算法层面针对高维 MIPS 提出随机采样方法（BanditMIPS）。
-图索引方面，HNSW（Hierarchical Navigable Small World）\citep{ref60} 是当前应用最广泛的 ANN 索引。
+图索引方面，HNSW（Hierarchical Navigable Small World）\citep{ref3} 是当前应用最广泛的 ANN 索引。
 HNSW 通过构建多层图结构，从顶层稀疏图逐层搜索到底层稠密图，
 每层搜索的邻居数由参数 $ef$ 控制，贪心搜索的时间复杂度约为 $O(ef \cdot \log N)$。
 乘积量化\citep{ref40} 将高维向量分段编码为码本索引，联合量化\citep{ref53} 进一步优化编码效率，
@@ -115,8 +115,8 @@ RankRAG\citep{ref17} 统一上下文排序与生成以提升质量；
 Zamani 等\citep{ref30} 提出 Stochastic RAG，将检索过程建模为可微随机采样并实现端到端优化；
 Self-RAG\citep{ref25}、Sparse RAG\citep{ref19}、xRAG\citep{ref22} 等分别从自适应检索、稀疏上下文选择与极简 token 压缩角度改进 RAG。
 在检索预训练方面，REALM\citep{ref55} 将检索器与语言模型联合预训练，开创了检索增强预训练范式；
-上下文过滤与解码控制\citep{ref75} 以及条件 token 生成\citep{ref77} 等技术改进了检索结果在生成阶段的利用效率；
-动态 KV 缓存\citep{ref70} 则从推理效率角度优化 Transformer 在检索增强场景中的计算开销。
+上下文过滤与解码控制\citep{ref75} 以及零样本段落重排\citep{ref77} 等技术改进了检索结果在生成阶段的利用效率；
+高效推理内存管理\citep{ref70} 则从系统层面优化大语言模型在检索增强场景中的推理效率。
 
 DyLB-IVF 聚焦检索引擎内部的高吞吐与多核扩展，不涉及多向量压缩或 RAG 端到端架构设计；
 在首阶段检索采用单向量稀疏 + 倒排的前提下，与上述系统层、模型层工作形成不同层次的互补。
@@ -134,7 +134,7 @@ RAG 相关研究\citep{ref2,ref4,ref5,ref6} 表明，检索模块的延迟对整
 导致随机访存与缓存抖动，难以发挥 SIMD 的优势；
 信息检索教材\citep{ref42} 与概率相关性框架\citep{ref39} 对倒排索引与词项权重的经典设计有系统阐述；
 BM25 多字段扩展\citep{ref67} 进一步揭示了经典倒排结构在结构化检索中的灵活性与局限性。
-学习型稀疏检索（DeepImpact\citep{ref43}、SPLADE\citep{ref1}、uniCOIL\citep{ref47}）均依赖倒排结构，
+学习型稀疏检索（DeepImpact\citep{ref43}、SPLADE\citep{ref1}、uniCOIL\citep{ref66,ref47}）均依赖倒排结构，
 其 posting 列表的布局与扫描策略直接决定吞吐与延迟。
 文档 $d$ 的得分可写为对共有维度的加权和：
 \begin{equation}
@@ -174,7 +174,7 @@ Seismic\citep{ref7} 针对学习型稀疏表示提出几何分块与摘要向量
 
 \subsection{块级剪枝与动态早停}
 
-Mallia 等\citep{ref13} 与 Carlson 等\citep{ref8} 针对学习型稀疏检索提出块级动态剪枝（Block-Max Pruning, BMP），
+Mallia 等\citep{ref13} 针对学习型稀疏检索提出块级动态剪枝（Block-Max Pruning, BMP），Lassance 等\citep{ref8} 则从效率角度对 SPLADE 模型进行了系统研究。BMP
 将文档空间划分为连续块并按需处理，通过块级摘要与早停策略在安全与近似检索下均能提升效率。
 其核心思想是为每个块 $B$ 维护一个分数上界 $U_B$，满足
 \begin{equation}
@@ -207,10 +207,10 @@ BMP 侧重块级过滤与早停，与索引布局的配合（如局部累加数�
 
 Formal 等\citep{ref28} 在 TOIS 上系统讨论了稀疏神经检索的效率与效果权衡，
 为 SPLADE 类方法的剪枝与近似提供了理论背景。
-BMP\citep{ref8,ref13} 的块级剪枝通过块摘要与早停减少无效扫描，即利用式~\eqref{eq:related:bmp} 的块上界进行剪枝；
+BMP\citep{ref13} 的块级剪枝通过块摘要与早停减少无效扫描，即利用式~\eqref{eq:related:bmp} 的块上界进行剪枝；
 Qiao 等\citep{ref24} 针对 SPLADE 提出可学习混合阈值表示稀疏化，在 MS MARCO 与 BEIR 上兼顾效率与效果。
 此外，分数聚合方法\citep{ref64} 从多阶段得分融合角度为倒排剪枝后的候选排序提供了理论依据，
-Shen 等\citep{ref73} 在零样本词汇检索场景下分析了稀疏表示与传统 BM25 的效率差异。
+Lu 等\citep{ref73} 在零样本词汇检索场景下分析了稀疏表示与传统 BM25 的效率差异。
 块级剪枝需与索引布局配合才能充分发挥缓存与 SIMD 的收益；
 维度级剪枝则从查询侧减少参与累加的维度数（即缩小式~\eqref{eq:related:accum} 中求和所遍历的 $j$ 的集合），
 与块划分、值存储倒排相结合可进一步降低扫描量与访存。
@@ -264,11 +264,11 @@ SOSIA\citep{ref9} 通过块级筛选或 Min-Hash 签名降低不必要的扫描�
 
 工作窃取调度是一种经典的并行负载均衡机制。
 Chase 与 Lev\citep{ref41} 提出的无锁双端队列（work-stealing deque）是 Cilk 等并行运行时的基础，
-后续在弱内存模型下的正确性与效率得到进一步研究\citep{ref72}。
+后续在弱内存模型下的正确性与效率得到进一步研究\citep{ref72}，为 x86、ARM 等架构上的高效实现提供了理论保证。
 通过无锁双端队列，工作线程从本地队列取任务执行，空闲时从其他队列"窃取"任务，
 从而动态平衡负载；在图遍历、并行排序等领域已得到广泛验证。
 
-在理论层面，Blumofe 与 Leiserson 证明了在 DAG 调度模型下，
+在理论层面，Blumofe 与 Leiserson\citep{ref81} 证明了在 DAG 调度模型下，
 采用随机工作窃取的 $m$ 个线程的期望完成时间为 $T_P = O(T_1/m + T_\infty)$，
 其中 $T_1$ 为总工作量、$T_\infty$ 为关键路径长度。
 该结论表明只要任务并行度足够（$T_1/T_\infty \gg m$），线性加速比可近似达到。

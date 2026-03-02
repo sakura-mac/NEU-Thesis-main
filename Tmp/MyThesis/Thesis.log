@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  28 FEB 2026 23:51
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  1 MAR 2026 00:09
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2436,12 +2436,12 @@ Overfull \hbox (8.75089pt too wide) in paragraph at lines 69--83
 第\ \textrm {\textup {2}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 9.
+(hyperref)                removing `\leavevmode@ifvmode' on input line 5.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
-(hyperref)                removed on input line 9.
+(hyperref)                removed on input line 5.
 
 [10
 
@@ -2593,16 +2593,20 @@ n/12.045 成 功 时 使 用 \TU/lmtt/m/n/12.045 memory_order_release\TU/SimSun(
 第\ \textrm {\textup {6}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 8.
+(hyperref)                removing `\leavevmode@ifvmode' on input line 5.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
-(hyperref)                removed on input line 8.
+(hyperref)                removed on input line 5.
 
 [49
 
-] [50]
+]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[50]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 139.
@@ -2649,7 +2653,7 @@ LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[53]
+[53] [54]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 369.
@@ -2658,7 +2662,9 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 369.
 
-[54] [55] [56] [57]
+[55
+
+] [56] [57]
 Package pgfplots info on input line 595: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
 Package pgfplots info on input line 615: Using 'lua backend=false' for axis: xm
@@ -2780,7 +2786,7 @@ Package rerunfilecheck Info: File `Thesis.out' has not changed.
 Here is how much of TeX's memory you used:
  52516 strings out of 468174
  1268627 string characters out of 5436828
- 1710366 words of memory out of 5000000
+ 1712364 words of memory out of 5000000
  80312 multiletter control sequences out of 15000+600000
  725654 words of font info for 237 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191

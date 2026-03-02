@@ -63,9 +63,9 @@ SPLADE-FULL 与 NQ 为真实检索语料，RANDOM-5M 为合成数据；
 \hline
 \textbf{数据集} & \textbf{文档数} & \textbf{维度数} & \textbf{总 posting 数} & \textbf{平均稀疏度} & \textbf{posting 长度 Gini} \\
 \hline
-SPLADE-FULL & 8.8M & 29,669 & $\sim$2.88亿 & $\sim$33/文档 & 0.80 \\
-NQ & 2.7M & 29,669 & $\sim$0.9亿 & $\sim$33/文档 & 0.79 \\
-RANDOM-5M & 5M & 10,000 & $\sim$0.5亿 & $\sim$10/文档 & 0.45 \\
+SPLADE-FULL & 8.8M & 29,669 & 2.88亿 & 33/文档 & 0.80 \\
+NQ & 2.7M & 29,669 & 0.9亿 & 33/文档 & 0.79 \\
+RANDOM-5M & 5M & 10,000 & 0.5亿 & 10/文档 & 0.45 \\
 \hline
 \end{tabular}
 \end{table}
@@ -192,10 +192,10 @@ $\alpha \setminus T$ & 1 & 2 & 4 & 8 & 10 & 16 \\
 \hline
 \textbf{缓存级别} & \textbf{容量（每核/共享）} & \textbf{延迟（周期）} & \textbf{带宽} \\
 \hline
-L1d & 32\,KB / 核 & $\sim$4--5 & $\sim$2 loads/cycle \\
-L1i & 32\,KB / 核 & $\sim$4 & -- \\
-L2 & 1\,MB / 核 & $\sim$12--14 & $\sim$64 B/cycle \\
-LLC (L3) & 35.75\,MB / 路（共 71.5\,MB） & $\sim$40--50 & 依端口数 \\
+L1d & 32\,KB / 核 & 4--5 & 2 loads/cycle \\
+L1i & 32\,KB / 核 & 4 & -- \\
+L2 & 1\,MB / 核 & 12--14 & 64 B/cycle \\
+LLC (L3) & 35.75\,MB / 路（共 71.5\,MB） & 40--50 & 依端口数 \\
 \hline
 \end{tabular}
 \end{table}

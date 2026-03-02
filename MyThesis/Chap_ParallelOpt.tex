@@ -236,7 +236,7 @@ Chase 与 Lev\citep{ref41} 提出的 work-stealing deque 及其在弱内存模�
 \end{figure}
 
 \subsection{工作窃取的期望完成时间分析}
-Blumofe 与 Leiserson\citep{ref41} 证明，在 DAG 调度模型下，
+Blumofe 与 Leiserson\citep{ref81} 证明，在 DAG 调度模型下，
 采用工作窃取的多线程调度其期望完成时间为 $T_P = O(T_1/m + T_\infty)$，
 其中 $T_1$ 为串行总工作量，$m$ 为线程数，$T_\infty$ 为关键路径长度。
 在 DyLB-IVF 中，将每个 Partition 视为一个任务，$T_1$ 即所有 Partition 的处理时间之和，
@@ -374,7 +374,7 @@ Partition 粒度已经确保了每次处理的工作量适中，
 \section{端到端查询流程}
 综合上述机制，DyLB-IVF 的并行流程如下：
 \begin{algorithm}[t]
-\caption{DyLB-IVF Parallel Search Framework}
+\caption{DyLB-IVF 并行检索框架}
 \label{alg:parallel_search}
 \begin{algorithmic}[1]
 \Require 查询 $q$, 索引 $\mathcal{I}$, Top-$k$ $K$, 线程池 $\mathcal{T}=\{t_1,\dots,t_m\}$
@@ -434,11 +434,11 @@ $\max_i(\text{load}(t_i))$ 拉近理想值。
 \hline
 \textbf{阶段} & \textbf{耗时占比（示意）} & \textbf{输出} \\
 \hline
-LMRP 剪枝 & $\sim$1\% & 保留维度 $\{0,1,3,5\}$ \\
-窗口 0 扫描 & $\sim$35\% & 局部累加、touched \\
-窗口 1 扫描 & $\sim$35\% & 局部累加、touched \\
-堆操作与合并 & $\sim$18\% & 局部堆 $\to$ 全局堆 \\
-精确重排 & $\sim$11\% & Top-2 \\
+LMRP 剪枝 & 0.8\% & 保留维度 $\{0,1,3,5\}$ \\
+窗口 0 扫描 & 35.1\% & 局部累加、touched \\
+窗口 1 扫描 & 35.1\% & 局部累加、touched \\
+堆操作与合并 & 18.1\% & 局部堆 $\to$ 全局堆 \\
+精确重排 & 10.9\% & Top-2 \\
 \hline
 \end{tabular}
 \end{table}

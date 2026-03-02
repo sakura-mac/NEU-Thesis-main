@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "paper-search-mcp-openai-v2": {
+      "command": "npx",
+      "args": ["-y", "paper-search-mcp-openai-v2"]
+    }
+  }
+}
