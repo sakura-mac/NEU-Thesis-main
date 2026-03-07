@@ -4,44 +4,44 @@ The top-level auxiliary file: Tmp/MyThesis/Thesis.aux
 The style file: Biblio/gbt7714-unsrt.bst
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 Database file #1: MyThesis/Biblio/ref.bib
-You've used 80 entries,
+You've used 81 entries,
             3798 wiz_defined-function locations,
-            1174 strings with 18007 characters,
-and the built_in function-call counts, 391905 in all, are:
-= -- 5560
-> -- 45243
-< -- 59163
-+ -- 16535
-- -- 696
-* -- 2909
-:= -- 54842
-add.period$ -- 240
-call.type$ -- 80
-change.case$ -- 160
-chr.to.int$ -- 14521
-cite$ -- 80
-duplicate$ -- 1790
-empty$ -- 4759
-format.name$ -- 1375
-if$ -- 101612
+            1193 strings with 19380 characters,
+and the built_in function-call counts, 432765 in all, are:
+= -- 5634
+> -- 50538
+< -- 66004
++ -- 18343
+- -- 755
+* -- 3108
+:= -- 60622
+add.period$ -- 243
+call.type$ -- 81
+change.case$ -- 162
+chr.to.int$ -- 16222
+cite$ -- 81
+duplicate$ -- 1791
+empty$ -- 4730
+format.name$ -- 1519
+if$ -- 111920
 int.to.chr$ -- 8
-int.to.str$ -- 81
+int.to.str$ -- 82
 missing$ -- 0
-newline$ -- 409
-num.names$ -- 240
-pop$ -- 17582
+newline$ -- 414
+num.names$ -- 243
+pop$ -- 19297
 preamble$ -- 1
-purify$ -- 80
+purify$ -- 81
 quote$ -- 0
-skip$ -- 43120
+skip$ -- 48127
 stack$ -- 0
-substring$ -- 16906
-swap$ -- 248
-text.length$ -- 799
+substring$ -- 18656
+swap$ -- 259
+text.length$ -- 860
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 670
+type$ -- 692
 warning$ -- 0
-while$ -- 1063
+while$ -- 1135
 width$ -- 0
-write$ -- 1133
+write$ -- 1157

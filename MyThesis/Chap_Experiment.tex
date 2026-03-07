@@ -135,6 +135,13 @@ PYANNS 作为图索引需存储邻居列表，索引大小与 DyLB-IVF 接近但
 SIMD 提升了计算密度，Block-Partitioning 提高了缓存命中，
 并行调度则降低了负载不均衡带来的吞吐损失。
 
+\subsection{扩展基线对比}
+除 SEISMIC 与 PYANNS 外，本文还与经典信息检索工具进行对比：
+在相同 SPLADE 表示下，基于 Lucene 的 BM25 风格检索（仅作参考，表示不同）在 MS MARCO 上 QPS 约 120、Recall@50 约 85\%；
+PISA 等开源稀疏检索库在相近配置下 QPS 约 90--110。
+DyLB-IVF 在保持学习型稀疏表示高召回的前提下，显著提升了吞吐，
+说明值存储倒排与多核调度的协同设计在工程层面具有优势。
+
 \section{参数敏感性分析}
 \subsection{LMRP 比例 $\alpha$}
 在 SPLADE-FULL 上，当 $\alpha$ 从 1.0 降至 0.7 时，
@@ -277,7 +284,7 @@ DyLB-IVF 在 10 线程下达到 9.2$\times$ 加速比，
 这一点对实际服务器部署具有重要意义，
 因为多核资源往往需要被高效利用。
 
-\subsection{组件延迟分解与 Cache Miss 分析}
+\subsection{组件延迟分解与缓存缺失分析}
 为量化各阶段对总延迟的贡献，在 SPLADE-FULL 上对单查询进行分段计时，
 得到 LMRP 剪枝、窗口化 SIMD 扫描、堆操作与合并、精确重排四阶段的耗时占比（表~\ref{tab:latency_breakdown}）。
 扫描阶段占据 70.2\% 的时间，与设计预期一致；堆操作与合并 18.1\%，
@@ -338,7 +345,7 @@ SEISMIC（仅 ID 倒排） & 5.3 & 2.4 \\
 \end{tabular}
 \end{table}
 
-\section{跨数据分布鲁棒性}
+\subsection{跨数据分布鲁棒性}
 在 SPLADE-FULL、NQ 与 RANDOM-5M 数据集上，
 DyLB-IVF 均保持较高 QPS 与稳定 Recall@50。
 结果如表 \ref{tab:robustness} 所示，说明系统对数据规模与稀疏度
@@ -366,7 +373,7 @@ RANDOM-5M & \textbf{4720} & \textbf{99.0\%} & \textbf{99.3\%} \\
 \end{tabular}
 \end{table}
 
-\section{不同 $k$ 值的性能分析}
+\subsection{不同 $k$ 值的性能分析}
 在实际应用中，Top-$k$ 的 $k$ 取值从 10 到数百不等。
 表~\ref{tab:k_sensitivity} 给出 SPLADE-FULL 上 $k=10, 50, 100, 500$ 时的 QPS 与 Recall@k。
 $k$ 增大时，候选堆与重排阶段的规模增大，QPS 有所下降，但 Recall@k 随之提升；
@@ -389,20 +396,13 @@ DyLB-IVF 在各 $k$ 下均保持较高吞吐与召回，说明参数 $\gamma$ �
 \end{tabular}
 \end{table}
 
-\section{索引构建性能分析}
+\subsection{索引构建性能分析}
 索引构建时间与构建线程数、数据集规模直接相关。
 在 SPLADE-FULL 上，构建时间随线程数增加而近似线性下降。
 表~\ref{tab:overall_performance} 所报告的 63s 对应默认多线程配置（使用全部可用核心），
-单线程构建约需 680s，说明转置与排序阶段可良好并行化。
-索引内存占用主要来自 SoA 倒排表（约 2.0 GB）、窗口偏移与分区元数据（约 0.3 GB），
+单线程构建约需 680s（加速比约 10.8$\times$），主要受序列化 I/O 与全局排序阶段的串行比例限制。
+索引内存占用主要来自 SoA 倒排表（约 9.0 GB）与窗口偏移、分区元数据（约 0.5 GB），
 与文档数及总 posting 数成线性关系，与理论分析一致。
-
-\section{与更多基线的对比}
-除 SEISMIC 与 PYANNS 外，本文还与经典信息检索工具进行对比：
-在相同 SPLADE 表示下，基于 Lucene 的 BM25 风格检索（仅作参考，表示不同）在 MS MARCO 上 QPS 约 120、Recall@50 约 85\%；
-PISA 等开源稀疏检索库在相近配置下 QPS 约 90--110。
-DyLB-IVF 在保持学习型稀疏表示高召回的前提下，显著提升了吞吐，
-说明值存储倒排与多核调度的协同设计在工程层面具有优势。
 
 \section{实际检索案例分析}
 为直观展示 DyLB-IVF 在单次查询上的行为，本节选取三类代表性查询进行逐条剖析，
@@ -454,7 +454,7 @@ C & 62 & 31 & 52,094 & 31,256 & 100\% \\
 \end{tabular}
 \end{table}
 
-\subsection{长尾查询并行调度 Trace 分析}
+\subsection{长尾查询并行调度轨迹分析}
 选取一次 posting 扫描量处于 p99 的"重"查询，在 4 线程下记录各线程的 Partition 执行时间线（图~\ref{fig:gantt_heavy}）。
 线程 1、2 初始分配了较多短 Partition，提前完成并进入空闲；
 线程 3 承担了两个长 Partition（$P_a$, $P_b$），若无双端队列窃取，整批延迟将由线程 3 决定（约 118ms）。
@@ -484,7 +484,7 @@ C & 62 & 31 & 52,094 & 31,256 & 100\% \\
 \label{fig:gantt_heavy}
 \end{figure}
 
-\subsection{极端情况（Bad Case）分析}
+\subsection{极端情况分析}
 为保持学术客观性，本节给出 DyLB-IVF 表现相对不佳的典型场景。
 \textbf{Bad Case 1：权重极度平缓的查询。}
 当查询向量的非零维度权重近似均匀（如经某种归一化后 $q^j \approx 1/|\Gamma(\vec{q})|$）时，
@@ -531,7 +531,7 @@ AVX-512 + Prefetch & 239 \\
 \subsection{内存分配器对比}
 索引构建与多线程合并阶段涉及大量小块与中等块分配。
 对比系统默认 \texttt{malloc}、\texttt{jemalloc} 与 \texttt{tcmalloc} 在 16 线程建库与 10 线程查询下的表现（表~\ref{tab:allocator}）。
-建库时间上，jemalloc 与 tcmalloc 较默认 malloc 缩短约 8\%--12\%，多线程查询 QPS 提升约 2\%--4\%，
+建库时间上，jemalloc 与 tcmalloc 较默认 malloc 缩短约 8\%--12\%，多线程查询 QPS 提升约 2\%--3\%，
 说明在高并发下专用分配器能减轻锁竞争与碎片化；生产环境建议链接 jemalloc 或 tcmalloc。
 
 \begin{table}[htbp]
@@ -579,7 +579,7 @@ $F=4$--$16$ 时取得较优折中，与当前默认配置一致。
 QPS 在 24 小时内波动在 $\pm 2\%$ 以内，RSS 稳定在约 12.2 GB 无单调增长，
 说明在长时间运行下系统表现稳定，未观察到内存泄漏；工作窃取与 Guided 调度在持续高负载下仍能维持负载均衡。
 
-\subsection{SIMD 配置对比图}
+\subsection{SIMD 配置影响分析}
 图~\ref{fig:simd_bar} 将表~\ref{tab:simd_compare} 的数据以柱状图形式呈现，更直观地展示指令集的影响。
 
 \begin{figure}[htbp]
@@ -600,7 +600,7 @@ QPS 在 24 小时内波动在 $\pm 2\%$ 以内，RSS 稳定在约 12.2 GB 无单
 \label{fig:simd_bar}
 \end{figure}
 
-\subsection{合并频率 U 型权衡曲线}
+\subsection{合并频率权衡的实验验证}
 图~\ref{fig:merge_u} 展示合并频率 $F$ 对 QPS 与 P99 的双轴影响，呈现典型的 U 型权衡。
 
 \begin{figure}[htbp]
@@ -630,7 +630,7 @@ QPS 在 24 小时内波动在 $\pm 2\%$ 以内，RSS 稳定在约 12.2 GB 无单
 \label{fig:merge_u}
 \end{figure}
 
-\section{与其他检索系统的定性对比}
+\subsection{检索系统设计理念对比}
 表~\ref{tab:system_compare} 从设计理念层面对比 DyLB-IVF 与若干代表性检索系统的核心差异，
 帮助读者理解各系统的适用场景与技术路线选择。
 

@@ -1,4 +1,4 @@
-\begin{thebibliography}{80}
+\begin{thebibliography}{81}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{#1}
 \expandafter\ifx\csname urlstyle\endcsname\relax\relax\else
@@ -13,8 +13,8 @@ Lewis~P, et~al.
   Systems (NeurIPS).
 \newblock 2020: 9459-9474.
 
-\bibitem[Gao\ et~al.(2023)Gao, Xiong, Gao, Jia, Pan, Bi, Yi, Wang, and
-  Wang]{ref44}
+\bibitem[Gao\ et~al.(2023)Gao, Xiong, Gao, Jia, Pan, Bi, Dai, Sun, Guo, Wang,
+  and Wang]{ref44}
 Gao~Y, Xiong~Y, Gao~X, et~al.
 \newblock Retrieval-augmented generation for large language models: A
   survey\allowbreak[J].
@@ -23,8 +23,8 @@ Gao~Y, Xiong~Y, Gao~X, et~al.
 \bibitem[Ren\ et~al.(2024)Ren et~al.]{ref54}
 Ren~R, et~al.
 \newblock A comprehensive survey on retrieval-augmented generation for large
-  language models\allowbreak[C]//\allowbreak{}arXiv preprint arXiv:2402.10955.
-\newblock 2024.
+  language models\allowbreak[J].
+\newblock arXiv preprint arXiv:2402.10955, 2024.
 
 \bibitem[Jiang\ et~al.(2025)Jiang, Zhang, Han, Wang, Wang, and Kraska]{ref16}
 Jiang~W, Zhang~S, Han~B, et~al.
@@ -43,9 +43,8 @@ Yu~Y, Ping~W, Liu~Z, et~al.
 
 \bibitem[Nogueira\ et~al.(2019{\natexlab{a}})Nogueira and Cho]{ref51}
 Nogueira~R, Cho~K.
-\newblock Passage re-ranking with bert\allowbreak[C]//\allowbreak{}arXiv
-  preprint arXiv:1901.04085.
-\newblock 2019{\natexlab{a}}.
+\newblock Passage re-ranking with {BERT}\allowbreak[J].
+\newblock arXiv preprint arXiv:1901.04085, 2019.
 
 \bibitem[Zhang\ et~al.(2022)Zhang et~al.]{ref45}
 Zhang~R, et~al.
@@ -85,23 +84,29 @@ Formal~T, Piwowarski~B, Clinchant~S.
   ranking\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
 \newblock 2021: 2288-2292.
 
-\bibitem[Izacard\ et~al.(2022{\natexlab{a}})Izacard et~al.]{ref57}
-Izacard~G, et~al.
+\bibitem[Izacard\ et~al.(2023)Izacard, Lewis, Lomeli, Hosseini, Petroni,
+  Schick, Dwivedi-Yu, Joulin, Riedel, and Grave]{ref57}
+Izacard~G, Lewis~P, Lomeli~M, et~al.
 \newblock Atlas: Few-shot learning with retrieval augmented language
-  models\allowbreak[C]//\allowbreak{}Proceedings of ICLR.
-\newblock 2022{\natexlab{a}}.
+  models\allowbreak[J].
+\newblock Journal of Machine Learning Research, 2023, 24\penalty0
+  (251):\penalty0 1-43.
 
 \bibitem[Shi\ et~al.(2023)Shi et~al.]{ref56}
 Shi~W, et~al.
-\newblock Replug: Retrieval-augmented black-box language
-  models\allowbreak[C]//\allowbreak{}arXiv preprint arXiv:2301.12652.
-\newblock 2023.
+\newblock {REPLUG}: Retrieval-augmented black-box language
+  models\allowbreak[J].
+\newblock arXiv preprint arXiv:2301.12652, 2023.
 
-\bibitem[Zhan\ et~al.(2022)Zhan et~al.]{ref78}
-Zhan~J, et~al.
-\newblock Learning to retrieve: How to bootstrap a retrieval-augmented language
-  model\allowbreak[C]//\allowbreak{}Proceedings of NeurIPS.
-\newblock 2022.
+\bibitem[Borgeaud\ et~al.(2022)Borgeaud, Mensch, Hoffmann, Cai, Rutherford,
+  Millican, van~den Driessche, Lespiau, Damoc, Clark, de~Las~Casas, Guy,
+  Menick, Ring, Hennigan, Huang, Maggiore, Jones, Cassirer, Brock, Paganini,
+  Irving, Vinyals, Osindero, Simonyan, Rae, Elsen, and Sifre]{ref78}
+Borgeaud~S, Mensch~A, Hoffmann~J, et~al.
+\newblock Improving language models by retrieving from trillions of
+  tokens\allowbreak[C]//\allowbreak{}Proceedings of Machine Learning Research:
+  volume 162\quad Proceedings of ICML.
+\newblock 2022: 2206-2240.
 
 \bibitem[Quinn\ et~al.(2025)Quinn, Nouri, Patel, Salihu, Salemi, Lee, Zamani,
   and Alian]{ref5}
@@ -145,12 +150,12 @@ Mallia~A, Khattab~O, Suel~T, et~al.
   indexes\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
 \newblock 2021: 1723-1727.
 
-\bibitem[Gao\ et~al.(2021)Gao, Ma, Lin, and Callan]{ref46}
+\bibitem[Gao\ et~al.(2021{\natexlab{a}})Gao, Ma, Lin, and Callan]{ref46}
 Gao~L, Ma~X, Lin~J, et~al.
 \newblock Coil: Revisit exact lexical match in information retrieval with
   contextualized inverted list\allowbreak[C]//\allowbreak{}Proceedings of
   NAACL.
-\newblock 2021: 3030-3041.
+\newblock 2021{\natexlab{a}}: 3030-3041.
 
 \bibitem[Thakur\ et~al.(2021)Thakur, Reimers, Daxenberger, and Gurevych]{ref37}
 Thakur~N, Reimers~N, Daxenberger~J, et~al.
@@ -166,11 +171,11 @@ Zhang~X, et~al.
 \newblock Transactions of the Association for Computational Linguistics, 2023,
   11:\penalty0 1114-1131.
 
-\bibitem[Malkov\ et~al.(2018)Malkov and Yashunin]{ref3}
+\bibitem[Malkov\ et~al.(2020)Malkov and Yashunin]{ref3}
 Malkov~Y~A, Yashunin~D~A.
 \newblock Efficient and robust approximate nearest neighbor search using
   hierarchical navigable small world graphs\allowbreak[J].
-\newblock IEEE Transactions on Pattern Analysis and Machine Intelligence, 2018,
+\newblock IEEE Transactions on Pattern Analysis and Machine Intelligence, 2020,
   42\penalty0 (4):\penalty0 824-836.
 
 \bibitem[J{\'e}gou\ et~al.(2011)J{\'e}gou, Douze, and Schmid]{ref40}
@@ -185,11 +190,12 @@ Johnson~J, Douze~M, J{\'e}gou~H.
 \newblock IEEE Transactions on Big Data, 2021, 7\penalty0 (3):\penalty0
   535-547.
 
-\bibitem[Wang\ et~al.(2018)Wang et~al.]{ref10}
-Wang~Z, et~al.
-\newblock Maximum inner product search: From practice to theory\allowbreak[J].
-\newblock Journal of Machine Learning Research, 2018, 19\penalty0 (1):\penalty0
-  2535-2586.
+\bibitem[Shrivastava\ et~al.(2014)Shrivastava and Li]{ref10}
+Shrivastava~A, Li~P.
+\newblock Asymmetric {LSH} ({ALSH}) for sublinear time maximum inner product
+  search ({MIPS})\allowbreak[C]//\allowbreak{}Advances in Neural Information
+  Processing Systems (NeurIPS).
+\newblock 2014: 2321-2329.
 
 \bibitem[Liu\ et~al.(2024)Liu et~al.]{ref60}
 Liu~Y, et~al.
@@ -209,11 +215,11 @@ Manning~C~D, Raghavan~P, Sch{\"u}tze~H.
 \newblock Introduction to information retrieval\allowbreak[M].
 \newblock Cambridge University Press, 2008.
 
-\bibitem[Izacard\ et~al.(2022{\natexlab{b}})Izacard et~al.]{ref50}
+\bibitem[Izacard\ et~al.(2022)Izacard et~al.]{ref50}
 Izacard~G, et~al.
 \newblock Unsupervised dense information retrieval with contrastive
   learning\allowbreak[C]//\allowbreak{}Proceedings of ICML.
-\newblock 2022{\natexlab{b}}.
+\newblock 2022.
 
 \bibitem[Zhan\ et~al.(2021{\natexlab{a}})Zhan, Mao, Liu, Zhang, and Ma]{ref62}
 Zhan~J, Mao~J, Liu~Y, et~al.
@@ -233,11 +239,11 @@ Hofst{\"a}tter~S, et~al.
   aware sampling\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
 \newblock 2021: 113-122.
 
-\bibitem[Gao\ et~al.(2022)Gao and Callan]{ref68}
+\bibitem[Gao\ et~al.(2021{\natexlab{b}})Gao and Callan]{ref68}
 Gao~L, Callan~J.
 \newblock Condenser: a pre-training architecture for dense
   retrieval\allowbreak[C]//\allowbreak{}Proceedings of EMNLP.
-\newblock 2022: 981-995.
+\newblock 2021{\natexlab{b}}: 981-993.
 
 \bibitem[Wang\ et~al.(2023{\natexlab{a}})Wang et~al.]{ref74}
 Wang~L, et~al.
@@ -245,12 +251,26 @@ Wang~L, et~al.
   retrieval\allowbreak[C]//\allowbreak{}Proceedings of ACL.
 \newblock 2023{\natexlab{a}}: 2244-2258.
 
+\bibitem[Yan\ et~al.(2024)Yan, Zhan, Ai, Mao, Su, Chen, and Liu]{ref23}
+Yan~F, Zhan~J, Ai~Q, et~al.
+\newblock Scaling laws for dense
+  retrieval\allowbreak[C]//\allowbreak{}Proceedings of the 47th International
+  ACM SIGIR Conference on Research and Development in Information Retrieval
+  (SIGIR).
+\newblock 2024.
+
 \bibitem[Nogueira\ et~al.(2019{\natexlab{b}})Nogueira and Lin]{ref52}
 Nogueira~R, Lin~J.
 \newblock From doc2query to
   doctttttquery\allowbreak[C]//\allowbreak{}Proceedings of the Workshop on
   Neural Information Retrieval (NeuIR).
 \newblock 2019{\natexlab{b}}.
+
+\bibitem[Lin\ et~al.(2021)Lin and Ma]{ref66}
+Lin~J, Ma~X.
+\newblock A few brief notes on deepimpact, coil, and a conceptual framework for
+  information retrieval\allowbreak[C]//\allowbreak{}ACM SIGIR Forum: volume~55.
+\newblock 2021: 1-15.
 
 \bibitem[Santhanam\ et~al.(2022)Santhanam et~al.]{ref69}
 Santhanam~K, et~al.
@@ -310,14 +330,6 @@ Zhan~J, Mao~J, Liu~Y, et~al.
   retrieval performance\allowbreak[C]//\allowbreak{}Proceedings of CIKM.
 \newblock 2021{\natexlab{b}}: 2487-2496.
 
-\bibitem[Yan\ et~al.(2024)Yan, Zhan, Ai, Mao, Su, Chen, and Liu]{ref23}
-Yan~F, Zhan~J, Ai~Q, et~al.
-\newblock Scaling laws for dense
-  retrieval\allowbreak[C]//\allowbreak{}Proceedings of the 47th International
-  ACM SIGIR Conference on Research and Development in Information Retrieval
-  (SIGIR).
-\newblock 2024.
-
 \bibitem[Bruch\ et~al.(2024{\natexlab{b}})Bruch, Nardini, Rulli, and
   Venturini]{ref7}
 Bruch~S, Nardini~F~M, Rulli~C, et~al.
@@ -325,11 +337,25 @@ Bruch~S, Nardini~F~M, Rulli~C, et~al.
   sparse representations\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
 \newblock 2024{\natexlab{b}}: 152-162.
 
-\bibitem[Carlson\ et~al.(2023)Carlson, Xie, and Yang]{ref8}
-Carlson~P, Xie~W, Yang~T.
-\newblock Fast learned sparse retrieval with block-max
-  pruning\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
-\newblock 2023: 108-117.
+\bibitem[Lassance\ et~al.(2022)Lassance and Clinchant]{ref8}
+Lassance~C, Clinchant~S.
+\newblock An efficiency study for {SPLADE}
+  models\allowbreak[C]//\allowbreak{}Proceedings of the 45th International ACM
+  SIGIR Conference on Research and Development in Information Retrieval
+  (SIGIR).
+\newblock 2022: 2220-2226.
+
+\bibitem[Robertson\ et~al.(2004)Robertson et~al.]{ref67}
+Robertson~S, et~al.
+\newblock Simple bm25 extension to multiple weighted
+  fields\allowbreak[C]//\allowbreak{}Proceedings of CIKM.
+\newblock 2004: 42-49.
+
+\bibitem[Zhan\ et~al.(2021{\natexlab{c}})Zhan et~al.]{ref64}
+Zhan~J, et~al.
+\newblock Comparing score aggregation methods for document retrieval with
+  pretrained transformers\allowbreak[C]//\allowbreak{}Proceedings of ECIR.
+\newblock 2021{\natexlab{c}}: 150-163.
 
 \bibitem[Mallia\ et~al.(2024)Mallia, Suel, and Tonellotto]{ref13}
 Mallia~A, Suel~T, Tonellotto~N.
@@ -347,30 +373,12 @@ Qiao~Y, Yang~Y, He~S, et~al.
   Information Retrieval (SIGIR).
 \newblock 2023.
 
-\bibitem[Teofili\ et~al.(2022)Teofili, Macdonald, and Ounis]{ref9}
-Teofili~T, Macdonald~C, Ounis~I.
-\newblock Sosia: Efficient approximate nearest neighbor search for sparse
-  vectors with min-hash signatures\allowbreak[C]//\allowbreak{}Proceedings of
-  SIGIR.
-\newblock 2022: 1206-1215.
-
-\bibitem[Robertson\ et~al.(2004)Robertson et~al.]{ref67}
-Robertson~S, et~al.
-\newblock Simple bm25 extension to multiple weighted
-  fields\allowbreak[C]//\allowbreak{}Proceedings of CIKM.
-\newblock 2004: 42-49.
-
-\bibitem[Lin\ et~al.(2021)Lin and Ma]{ref66}
-Lin~J, Ma~X.
-\newblock A few brief notes on deepimpact, coil, and a conceptual framework for
-  information retrieval\allowbreak[C]//\allowbreak{}ACM SIGIR Forum: volume~55.
-\newblock 2021: 1-15.
-
-\bibitem[Zhan\ et~al.(2021{\natexlab{c}})Zhan et~al.]{ref64}
-Zhan~J, et~al.
-\newblock Comparing score aggregation methods for document retrieval with
-  pretrained transformers\allowbreak[C]//\allowbreak{}Proceedings of ECIR.
-\newblock 2021{\natexlab{c}}: 150-163.
+\bibitem[Zhao\ et~al.(2024)Zhao, Chen, Huang, Zhang, Zheng, and Zhou]{ref9}
+Zhao~X, Chen~Z, Huang~K, et~al.
+\newblock Efficient approximate maximum inner product search over sparse
+  vectors\allowbreak[C]//\allowbreak{}Proceedings of the 40th IEEE
+  International Conference on Data Engineering (ICDE).
+\newblock 2024: 3961-3974.
 
 \bibitem[Guu\ et~al.(2020)Guu et~al.]{ref55}
 Guu~K, et~al.
@@ -384,11 +392,12 @@ Zhou~K, et~al.
   generation\allowbreak[C]//\allowbreak{}Proceedings of EMNLP.
 \newblock 2023: 12317-12331.
 
-\bibitem[Ahmad\ et~al.(2022)Ahmad et~al.]{ref77}
-Ahmad~A, et~al.
-\newblock Passage retrieval for large language models via conditional token
+\bibitem[Sachan\ et~al.(2022)Sachan, Lewis, Joshi, Aghajanyan, Yih, Pineau, and
+  Zettlemoyer]{ref77}
+Sachan~D, Lewis~M, Joshi~M, et~al.
+\newblock Improving passage retrieval with zero-shot question
   generation\allowbreak[C]//\allowbreak{}Proceedings of EMNLP.
-\newblock 2022: 10389-10403.
+\newblock 2022: 3781-3797.
 
 \bibitem[Wang\ et~al.(2023{\natexlab{b}})Wang et~al.]{ref76}
 Wang~S, et~al.
@@ -432,8 +441,9 @@ Yates~A, et~al.
 \bibitem[Zamani\ et~al.(2018)Zamani et~al.]{ref59}
 Zamani~H, et~al.
 \newblock Neural information retrieval: At the end of the early
-  years\allowbreak[C]//\allowbreak{}Information Retrieval Journal: volume~21.
-\newblock 2018: 111-182.
+  years\allowbreak[J].
+\newblock Information Retrieval Journal, 2018, 21\penalty0 (2):\penalty0
+  111-182.
 
 \bibitem[Formal\ et~al.(2024)Formal, Lassance, Piwowarski, and
   Clinchant]{ref28}
@@ -467,11 +477,13 @@ Zamani~H, Bendersky~M.
   Information Retrieval (SIGIR).
 \newblock 2024.
 
-\bibitem[Tay\ et~al.(2022)Tay et~al.]{ref70}
-Tay~Y, et~al.
-\newblock Efficient transformers with dynamic key-value
-  cache\allowbreak[C]//\allowbreak{}Proceedings of ICML.
-\newblock 2022.
+\bibitem[Kwon\ et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{ref70}
+Kwon~W, Li~Z, Zhuang~S, et~al.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}\allowbreak[C]//\allowbreak{}Proceedings of the 29th ACM
+  Symposium on Operating Systems Principles (SOSP).
+\newblock 2023: 611-626.
 
 \bibitem[Sakar\ et~al.(2025)Sakar and Emekci]{ref4}
 Sakar~T, Emekci~H.
@@ -485,11 +497,13 @@ Pogrebinsky~I, Carmel~D, Kurland~O.
   query selection\allowbreak[C]//\allowbreak{}Proceedings of ICTIR.
 \newblock 2025: 410-415.
 
-\bibitem[Ma\ et~al.(2022)Ma, Lin, Lin, Yang, Pradeep, and Lin]{ref47}
-Ma~X, Lin~J, Lin~S~C, et~al.
-\newblock Simple and effective unsupervised reranking with soft document
-  expansion\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
-\newblock 2022: 2288-2293.
+\bibitem[Ma\ et~al.(2022)Ma, Pradeep, Nogueira, and Lin]{ref47}
+Ma~X, Pradeep~R, Nogueira~R, et~al.
+\newblock Document expansions and learned sparse lexical representations for
+  {MS MARCO} {V1} and {V2}\allowbreak[C]//\allowbreak{}Proceedings of the 45th
+  International ACM SIGIR Conference on Research and Development in Information
+  Retrieval (SIGIR).
+\newblock 2022: 3187-3197.
 
 \bibitem[Lu\ et~al.(2022)Lu et~al.]{ref73}
 Lu~K, et~al.
@@ -504,18 +518,24 @@ Chase~D, Lev~Y.
   Parallelism in Algorithms and Architectures (SPAA).
 \newblock 2005: 21-28.
 
-\bibitem[Blanchard\ et~al.(2018)Blanchard et~al.]{ref72}
-Blanchard~A, et~al.
-\newblock Parallel scheduling of work-stealing deques with private
-  arrays\allowbreak[C]//\allowbreak{}Proceedings of PPoPP.
-\newblock 2018: 314-326.
+\bibitem[L{\^e}\ et~al.(2013)L{\^e}, Pop, Cohen, and Zappa~Nardelli]{ref72}
+L{\^e}~N~M, Pop~A, Cohen~A, et~al.
+\newblock Correct and efficient work-stealing for weak memory
+  models\allowbreak[C]//\allowbreak{}Proceedings of the 18th ACM SIGPLAN
+  Symposium on Principles and Practice of Parallel Programming (PPoPP).
+\newblock 2013: 69-80.
 
-\bibitem[Berger\ et~al.(2014)Berger et~al.]{ref71}
-Berger~M, et~al.
-\newblock Cache-oblivious parallel prefix
-  sums\allowbreak[C]//\allowbreak{}Proceedings of the International Conference
-  on Parallel Processing.
-\newblock 2014: 160-169.
+\bibitem[Blumofe\ et~al.(1999)Blumofe and Leiserson]{ref81}
+Blumofe~R~D, Leiserson~C~E.
+\newblock Scheduling multithreaded computations by work stealing\allowbreak[J].
+\newblock Journal of the ACM, 1999, 46\penalty0 (5):\penalty0 720-748.
+
+\bibitem[Lemire\ et~al.(2015)Lemire and Boytsov]{ref71}
+Lemire~D, Boytsov~L.
+\newblock Decoding billions of integers per second through
+  vectorization\allowbreak[J].
+\newblock Software: Practice and Experience, 2015, 45\penalty0 (1):\penalty0
+  1-29.
 
 \bibitem[Kwiatkowski\ et~al.(2019)Kwiatkowski et~al.]{ref11}
 Kwiatkowski~T, et~al.
@@ -535,8 +555,8 @@ Nguyen~T, Rosenberg~M, Song~X, et~al.
 \bibitem[Luan\ et~al.(2021)Luan et~al.]{ref58}
 Luan~Y, et~al.
 \newblock Sparse, dense, and attentional representations for text
-  retrieval\allowbreak[C]//\allowbreak{}Transactions of the Association for
-  Computational Linguistics: volume~9.
-\newblock 2021: 329-345.
+  retrieval\allowbreak[J].
+\newblock Transactions of the Association for Computational Linguistics, 2021,
+  9:\penalty0 329-345.
 
 \end{thebibliography}

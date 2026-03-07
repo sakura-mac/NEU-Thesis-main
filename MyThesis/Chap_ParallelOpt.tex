@@ -145,10 +145,10 @@ Partition 粒度的选择需要权衡——
 \hline
 \textbf{Partition} & \textbf{覆盖范围} & \textbf{估计负载（posting 数）} \\
 \hline
-$P_{0,0}$ & 窗口 0 前半 & 12 \\
-$P_{0,1}$ & 窗口 0 后半 & 10 \\
-$P_{1,0}$ & 窗口 1 前半 & 11 \\
-$P_{1,1}$ & 窗口 1 后半 & 13 \\
+$P_{0,0}$ & 窗口 0，文档 0--1 & 7 \\
+$P_{0,1}$ & 窗口 0，文档 2--3 & 8 \\
+$P_{1,0}$ & 窗口 1，文档 4--5 & 8 \\
+$P_{1,1}$ & 窗口 1，文档 6--7 & 8 \\
 \hline
 \end{tabular}
 \end{table}
@@ -208,9 +208,9 @@ Chase 与 Lev\citep{ref41} 提出的 work-stealing deque 及其在弱内存模�
 避免了"热点"线程被多个空闲线程同时争抢的问题。
 
 \textbf{运行示例（窃取时间线）。}
-设 3 个线程、4 个 Partition（$P_{0,0}, P_{0,1}, P_{1,0}, P_{1,1}$），
-初始分配：线程 1 取 $P_{0,0}, P_{0,1}$，线程 2 取 $P_{1,0}, P_{1,1}$，线程 3 为空。
-若 $P_{0,0}$ 执行较快、$P_{1,0}$ 执行较慢，则线程 1 先完成 $P_{0,0}$ 与 $P_{0,1}$ 后本地队列为空，
+设 2 个线程、4 个 Partition（$P_{0,0}, P_{0,1}, P_{1,0}, P_{1,1}$），
+初始分配：线程 1 取 $P_{0,0}, P_{0,1}$，线程 2 取 $P_{1,0}, P_{1,1}$。
+若 $P_{0,0}, P_{0,1}$ 执行较快而 $P_{1,0}$ 较慢，则线程 1 先完成本地任务后队列为空，
 此时从线程 2 队尾窃取 $P_{1,1}$，避免线程 1 空闲；线程 2 继续处理 $P_{1,0}$。
 图~\ref{fig:running_timeline} 给出该场景的简化时间线。
 
@@ -218,20 +218,18 @@ Chase 与 Lev\citep{ref41} 提出的 work-stealing deque 及其在弱内存模�
 \centering
 \begin{tikzpicture}[x=0.9cm, y=0.6cm, font=\scriptsize]
 \draw[->] (0,0) -- (10,0) node[right] {时间};
-\draw (0,0) -- (0,3.5);
-\node[left] at (0, 2.5) {线程1};
-\node[left] at (0, 1.5) {线程2};
-\node[left] at (0, 0.5) {线程3};
-\draw[fill=blue!20] (0,2.2) rectangle (2,2.8) node[midway] {$P_{0,0}$};
-\draw[fill=blue!20] (2,2.2) rectangle (4,2.8) node[midway] {$P_{0,1}$};
-\draw[fill=green!30] (4.5,2.2) rectangle (7,2.8) node[midway] {$P_{1,1}$ 窃取};
-\draw[fill=blue!20] (0,1.2) rectangle (3.5,1.8) node[midway] {$P_{1,0}$};
-\draw[fill=blue!20] (3.5,1.2) rectangle (5,1.8) node[midway] {$P_{1,1}$};
-\node[font=\tiny] at (5.5, 1.5) {被窃取};
-\draw[fill=gray!20] (0,0.2) rectangle (4.5,0.8) node[midway] {空闲};
-\draw[fill=green!20] (4.5,0.2) rectangle (7,0.8) node[midway] {处理};
+\draw (0,0) -- (0,2.5);
+\node[left] at (0, 1.8) {线程1};
+\node[left] at (0, 0.6) {线程2};
+\draw[fill=blue!20] (0,1.5) rectangle (2,2.1) node[midway] {$P_{0,0}$};
+\draw[fill=blue!20] (2,1.5) rectangle (3.5,2.1) node[midway] {$P_{0,1}$};
+\draw[fill=green!30] (4,1.5) rectangle (6,2.1) node[midway] {窃取 $P_{1,1}$};
+\draw[fill=blue!20] (0,0.3) rectangle (4.5,0.9) node[midway] {$P_{1,0}$（较慢）};
+\draw[fill=blue!20] (4.5,0.3) rectangle (6,0.9) node[midway] {$P_{1,1}$};
+\draw[red, thick, dashed] (4.5,0.9) -- (4.5,1.5);
+\node[font=\tiny, text=red] at (4.5, 1.2) {被窃取};
 \end{tikzpicture}
-\caption{运行示例：3 线程、4 分区下的工作窃取时间线}
+\caption{运行示例：2 线程、4 分区下的工作窃取时间线}
 \label{fig:running_timeline}
 \end{figure}
 
@@ -351,10 +349,11 @@ Dynamic 每查询分配一次，调度开销最大。
 为后续窗口的候选剪枝提供更严格的阈值。
 
 \textbf{运行示例（局部堆到全局堆合并）。}
-设 $k=2$，线程 1 的局部堆为 $\{(d_3, 1.42), (d_0, 1.33)\}$（堆顶 1.33），
-线程 2 的局部堆为 $\{(d_5, 1.38), (d_2, 1.15)\}$（堆顶 1.15）。
-合并时一次性加锁，将 4 个候选并入全局堆，保留 Top-2：$d_3(1.42)$, $d_5(1.38)$，
-全局堆顶更新为 1.38；随后各线程清空局部堆，后续 Partition 产生的候选需超过 1.38 才可能进入全局堆。
+设 $k=2$，使用 LMRP 保留维度 $\{0,1,3,5\}$ 计算部分得分。
+线程 1 处理窗口 0（文档 0--3），局部堆为 $\{(d_0, 1.33), (d_3, 1.13)\}$（堆顶 1.13）；
+线程 2 处理窗口 1（文档 4--7），局部堆为 $\{(d_5, 1.07), (d_6, 0.78)\}$（堆顶 0.78）。
+合并时一次性加锁，将 4 个候选并入全局堆，保留 Top-2：$d_0(1.33)$, $d_3(1.13)$，
+全局堆顶更新为 1.13；随后各线程清空局部堆，后续 Partition 产生的候选需超过 1.13 才可能进入全局堆。
 
 \subsection{合并频率与延迟权衡}
 合并频率的选择需要在两个目标之间取得平衡：
@@ -423,7 +422,7 @@ $\max_i(\text{load}(t_i))$ 拉近理想值。
 \textbf{运行示例（端到端 trace）。}
 对表~\ref{tab:running_query} 的查询，从 LMRP 剪枝到 Top-2 输出的各阶段可概括为表~\ref{tab:running_trace}。
 粗检索阶段仅扫描保留的 4 个维度，窗口 0/1 扫描后经局部堆与全局合并得到候选集，
-重排阶段对候选计算完整内积并输出 Top-2（如 $d_3$, $d_5$）。
+重排阶段对候选计算完整内积并输出 Top-2：$d_0(1.33)$、$d_5(1.27)$。
 
 \begin{table}[htbp]
 \centering

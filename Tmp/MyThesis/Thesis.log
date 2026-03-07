@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  1 MAR 2026 00:09
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  2 MAR 2026 22:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2340,22 +2340,7 @@ Overfull \hbox (2.00807pt too wide) detected at line 102
 624 章  
  []
 
-
-Overfull \hbox (3.01126pt too wide) detected at line 121
-\TU/entextsf/m/n/12.045 6.10 
- []
-
 [7]
-Overfull \hbox (2.56427pt too wide) detected at line 128
-\TU/entextsf/m/n/12.045 6.11 
- []
-
-
-Overfull \hbox (3.01126pt too wide) detected at line 129
-\TU/entextsf/m/n/12.045 6.12 
- []
-
-
 Overfull \hbox (2.00807pt too wide) detected at line 137
 \TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 7\TU/SimSun(1)/b/n/15.05
 624 章  
@@ -2432,7 +2417,7 @@ Overfull \hbox (8.75089pt too wide) in paragraph at lines 69--83
  |（\TU/entextsf/m/n/12.045 Sparse-AMIPS\TU/SimSun(2)/m/n/12.045 ） ：|
  []
 
-[2] [3] [4] [5] [6] [7] [8]) (./MyThesis/Chap_Related.tex [9]
+[2] [3] [4] [5] [6] [7] [8] [9]) (./MyThesis/Chap_Related.tex [10]
 第\ \textrm {\textup {2}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2443,9 +2428,9 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
 (hyperref)                removed on input line 5.
 
-[10
+[11
 
-] [11] [12] [13] [14] [15]
+] [12] [13] [14] [15] [16]
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "FangSong/BI" (it probably
@@ -2472,7 +2457,7 @@ Package fontspec Info:
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
 (fontspec)             <->"FangSong/OT:script=hani;language=dflt;"
 
- [16]) (./MyThesis/Chap_SingleOpt.tex [17]
+ [17]) (./MyThesis/Chap_SingleOpt.tex [18]
 第\ \textrm {\textup {3}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2483,18 +2468,18 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
 (hyperref)                removed on input line 4.
 
-[18
+[19
 
-] [19] [20] [21]
+] [20] [21] [22]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 260.
- [22] [23] [24] [25] [26]
-Overfull \hbox (4.83025pt too wide) in paragraph at lines 537--538
+ [23] [24] [25] [26] [27]
+Overfull \hbox (4.83025pt too wide) in paragraph at lines 538--539
 []\TU/entextsf/m/n/12.045 BEIR \TU/SimSun(2)/m/n/12.045 等 基 准 也 表 明 首 阶 段 检 索 与
  重 排 序 的 联 合 优 化 对 最 终 效 果 至 关 重 要$[]$。| 
  []
 
-[27]) (./MyThesis/Chap_ParallelOpt.tex [28] [29]
+[28] [29]) (./MyThesis/Chap_ParallelOpt.tex [30]
 第\ \textrm {\textup {4}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2505,21 +2490,10 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
 (hyperref)                removed on input line 4.
 
-[30
+[31
 
-] [31] [32] [33] [34]
-Overfull \hbox (34.93304pt too wide) in paragraph at lines 353--358
-[]\TU/SimSun(1)/b/n/12.045 运 行 示 例  |（局 部 堆 到 全 局 堆 合 并） 。|  \TU/SimSun(2)/m/n/
-12.045 设 $\OML/ntxmi/m/it/12.045 k \U/ntxmia/m/it/12.045 = \OT1/lmr/m/n/12.045 
-2$\TU/SimSun(2)/m/n/12.045 ，|  线 程 \TU/entextsf/m/n/12.045 1 \TU/SimSun(2)/m/n/
-12.045 的 局 部 堆 为 $\LMS/ntxsy/m/n/12.045 f¹\OML/ntxmi/m/it/12.045 d[]; \OT1/lmr/
-m/n/12.045 1\OML/ntxmi/m/it/12.045 :\OT1/lmr/m/n/12.045 42\LMS/ntxsy/m/n/12.045
- º\OML/ntxmi/m/it/12.045 ; \LMS/ntxsy/m/n/12.045 ¹\OML/ntxmi/m/it/12.045 d[]; \
-OT1/lmr/m/n/12.045 1\OML/ntxmi/m/it/12.045 :\OT1/lmr/m/n/12.045 33\LMS/ntxsy/m/
-n/12.045 ºg$
- []
-
-[35] [36] [37]) (./MyThesis/Chap_Implementation.tex [38]
+] [32] [33] [34] [35] [36] [37] [38]) (./MyThesis/Chap_Implementation.tex
+[39]
 第\ \textrm {\textup {5}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2535,9 +2509,9 @@ Overfull \hbox (83.85963pt too wide) in paragraph at lines 57--58
  [][] 
  []
 
-[39
+[40
 
-] [40] [41] [42]
+] [41] [42] [43]
 Overfull \hbox (56.68523pt too wide) in paragraph at lines 233--239
 \TU/SimSun(2)/m/n/12.045 非 零 元；|  转 置 后 按 维 度 $\OML/ntxmi/m/it/12.045 j$ \TU/Si
 mSun(2)/m/n/12.045 收 集 \TU/entextsf/m/n/12.045 posting\TU/SimSun(2)/m/n/12.045 
@@ -2574,14 +2548,14 @@ Overfull \hbox (3.47647pt too wide) in paragraph at lines 265--266
  [][] 
  []
 
-[43] [44] [45]
+[44] [45] [46]
 Overfull \hbox (2.005pt too wide) in paragraph at lines 462--471
 []\TU/SimSun(2)/m/n/12.045 本 地 操 作  |（\TU/entextrm/m/sc/12.045 PushBottom\TU/Si
 mSun(2)/m/n/12.045 、| \TU/entextrm/m/sc/12.045 PopBottom\TU/SimSun(2)/m/n/12.04
 5 ）|  不 需 要 原 子 操 作，|  仅 在 窃 取 操 作  |（\TU/entextrm/m/sc/12.045 Steal-
  []
 
-[46]
+[47]
 Overfull \hbox (26.79625pt too wide) in paragraph at lines 473--479
 \TU/SimSun(2)/m/n/12.045 确 保 观 察 到 拥 有 者 最 新 完 成 的 \TU/entextrm/m/sc/12.045 Pus
 hBottom\TU/SimSun(2)/m/n/12.045 ；| \TU/entextsf/m/n/12.045 CAS \TU/SimSun(2)/m/
@@ -2589,7 +2563,7 @@ n/12.045 成 功 时 使 用 \TU/lmtt/m/n/12.045 memory_order_release\TU/SimSun(
 .045 ，|
  []
 
-[47]) (./MyThesis/Chap_Experiment.tex [48]
+[48]) (./MyThesis/Chap_Experiment.tex [49]
 第\ \textrm {\textup {6}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2600,79 +2574,79 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
 (hyperref)                removed on input line 5.
 
-[49
+[50
 
 ]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[50]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 139.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\alpha' on input line 139.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 139.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 169.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\lambda' on input line 169.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 169.
-
 [51]
-Package pgfplots info on input line 198: Using 'lua backend=false' for axis: xm
-ode=log unsupported (yet).
- [52]
-LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 9.03374pt on input line 269.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 269.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 269.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 9.03374pt on input line 269.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 269.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 269.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 269.
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 146.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\alpha' on input line 146.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 146.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[53] [54]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 369.
+(hyperref)                removing `math shift' on input line 176.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 369.
+(hyperref)                removing `\lambda' on input line 176.
 
-[55
 
-] [56] [57]
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 176.
+
+[52]
+Package pgfplots info on input line 205: Using 'lua backend=false' for axis: xm
+ode=log unsupported (yet).
+ [53]
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 9.03374pt on input line 276.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 276.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 276.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 9.03374pt on input line 276.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 276.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 276.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 276.
+ [54]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 376.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 376.
+
+[55] [56] [57] [58]
 Package pgfplots info on input line 595: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
 Package pgfplots info on input line 615: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
 Package pgfplots info on input line 624: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
- [58] [59] [60] [61] [62]) (./MyThesis/Chap_Conclusion.tex
-[63]
+ [59] [60] [61] [62] [63]) (./MyThesis/Chap_Conclusion.tex
+[64]
 第\ \textrm {\textup {7}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2683,28 +2657,28 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
 (hyperref)                removed on input line 4.
 
-[64
+[65
 
-] [65] [66] [67])) (./MyThesis/Appendix.tex [68]
+] [66] [67] [68])) (./MyThesis/Appendix.tex [69]
 附录 A
-[69
+[70
 
-] [70]
+] [71]
 附录 B
 
 Overfull \hbox (25.77217pt too wide) in paragraph at lines 62--71
  [][] 
  []
 
-[71
-
-]
-附录 C
 [72
 
 ]
-附录 D
+附录 C
 [73
+
+]
+附录 D
+[74
 
 ]
 附录 E
@@ -2737,19 +2711,19 @@ Overfull \hbox (8.07172pt too wide) in paragraph at lines 128--131
 (), cmp); 
  []
 
-[74
-
-]
-附录 F
 [75
 
 ]
-附录 G
+附录 F
 [76
 
 ]
+附录 G
+[77
+
+]
 附录 H
-) [77
+) [78
 
 ]
 
@@ -2759,16 +2733,16 @@ less.
 ine 74.
 
 (Tmp/MyThesis/Thesis.bbl
-Underfull \hbox (badness 1448) in paragraph at lines 108--112
+Underfull \hbox (badness 1448) in paragraph at lines 113--117
 []\TU/entextsf/m/n/10.53937 Quinn D, Nouri M, Patel N, et al.  Accelerating ret
 rieval-augmented generation[C]//
  []
 
-[78
+[79
 
 
 
-] [79] [80] [81]) (./MyThesis/Backmatter.tex [82]) [83
+] [80] [81] [82]) (./MyThesis/Backmatter.tex [83]) [84
 
 ]
 (Tmp/MyThesis/Thesis.aux)
@@ -2781,15 +2755,15 @@ L3 programming layer <2022/08/05>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `Thesis.out' has not changed.
-(rerunfilecheck)             Checksum: 0D9B58C39EBE5119F73AD095F1B75F50;22591.
+(rerunfilecheck)             Checksum: 5BC66C4FB69B45E97E93D594A8CAFBF9;22417.
  ) 
 Here is how much of TeX's memory you used:
- 52516 strings out of 468174
- 1268627 string characters out of 5436828
- 1712364 words of memory out of 5000000
- 80312 multiletter control sequences out of 15000+600000
+ 52458 strings out of 468174
+ 1264710 string characters out of 5436828
+ 1710366 words of memory out of 5000000
+ 80254 multiletter control sequences out of 15000+600000
  725654 words of font info for 237 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  107i,17n,131p,1740b,2400s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Tmp/MyThesis/Thesis.pdf (96 pages).
+Output written on Tmp/MyThesis/Thesis.pdf (97 pages).
