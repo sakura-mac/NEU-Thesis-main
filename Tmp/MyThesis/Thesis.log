@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  10 MAR 2026 18:17
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  12 MAR 2026 17:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -2587,127 +2587,118 @@ Package pgfplots info on input line 220: Using 'lua backend=false' for axis: ym
 ode=log unsupported (yet).
 Package pgfplots info on input line 250: Using 'lua backend=false' for axis: ym
 ode=log unsupported (yet).
-Package pgfplots info on input line 299: Using 'lua backend=false' for axis: x 
-coord trafo unsupported.
-LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 6.52437pt on input line 302.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 6.52437pt on input line 302.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 6.52437pt on input line 302.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 6.52437pt on input line 302.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 6.52437pt on input line 302.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 6.52437pt on input line 302.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 6.52437pt on input line 302.
-Package pgfplots info on input line 319: Using 'lua backend=false' for axis: x 
-coord trafo unsupported.
 [60] [61] [62]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 405.
+(hyperref)                removing `math shift' on input line 417.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\alpha' on input line 405.
+(hyperref)                removing `\alpha' on input line 417.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 405.
+(hyperref)                removing `math shift' on input line 417.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 458.
+(hyperref)                removing `math shift' on input line 467.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\lambda' on input line 458.
+(hyperref)                removing `\lambda' on input line 467.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 458.
+(hyperref)                removing `math shift' on input line 467.
 
 [63]
-Package pgfplots info on input line 487: Using 'lua backend=false' for axis: xm
+Package pgfplots info on input line 497: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 496.
+(hyperref)                removing `math shift' on input line 506.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\alpha' on input line 496.
+(hyperref)                removing `\alpha' on input line 506.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 496.
+(hyperref)                removing `math shift' on input line 506.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 496.
+(hyperref)                removing `math shift' on input line 506.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\lambda' on input line 496.
+(hyperref)                removing `\lambda' on input line 506.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 496.
+(hyperref)                removing `math shift' on input line 506.
 
-Package pgfplots info on input line 526: Using 'lua backend=false' for axis: xm
+Package pgfplots info on input line 536: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
-Package pgfplots info on input line 554: Using 'lua backend=false' for axis: xm
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 6.52437pt on input line 543.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 543.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 543.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.52437pt on input line 543.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 543.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 543.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 543.
+Package pgfplots info on input line 564: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
 [64] [65]
 LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 9.03374pt on input line 629.
+(Font)              scaled to size 9.03374pt on input line 639.
 LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 629.
+(Font)              scaled to size 9.03374pt on input line 639.
 LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 629.
+(Font)              scaled to size 9.03374pt on input line 639.
 LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 9.03374pt on input line 629.
+(Font)              scaled to size 9.03374pt on input line 639.
 LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 629.
+(Font)              scaled to size 9.03374pt on input line 639.
 LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 629.
+(Font)              scaled to size 9.03374pt on input line 639.
 LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 629.
+(Font)              scaled to size 9.03374pt on input line 639.
  [66]
-Package pgfplots info on input line 697: Using 'lua backend=false' for axis: x 
-coord trafo unsupported.
-Package pgfplots info on input line 723: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 707: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
  [67]
-Package pgfplots info on input line 762: Using 'lua backend=false' for axis: x 
-coord trafo unsupported.
+Overfull \hbox (1.1328pt too wide) in paragraph at lines 818--819
+ [][] 
+ []
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 775.
+(hyperref)                removing `math shift' on input line 823.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 775.
+(hyperref)                removing `math shift' on input line 823.
 
-[68] [69] [70]
-Package pgfplots info on input line 946: Using 'lua backend=false' for axis: x 
+[68] [69]
+Package pgfplots info on input line 993: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-Package pgfplots info on input line 979: Using 'lua backend=false' for axis: x 
-coord trafo unsupported.
-Package pgfplots info on input line 1000: Using 'lua backend=false' for axis: x
- coord trafo unsupported.
- [71]
-Package pgfplots info on input line 1026: Using 'lua backend=false' for axis: x
+ [70]
+Package pgfplots info on input line 1081: Using 'lua backend=false' for axis: x
 mode=log unsupported (yet).
-Package pgfplots info on input line 1036: Using 'lua backend=false' for axis: x
+Package pgfplots info on input line 1091: Using 'lua backend=false' for axis: x
 mode=log unsupported (yet).
- [72] [73] [74] [75] [76]) (./MyThesis/Chap_Conclusion.tex
-[77]
+ [71] [72] [73] [74] [75]) (./MyThesis/Chap_Conclusion.tex
+[76]
 第\ \textrm {\textup {7}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2718,9 +2709,9 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
 (hyperref)                removed on input line 4.
 
-[78
+[77
 
-] [79] [80] [81])) [82]
+] [78] [79] [80])) [81]
 
 Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
 less.
@@ -2733,13 +2724,13 @@ Underfull \hbox (badness 1448) in paragraph at lines 107--111
 rieval-augmented generation[C]//
  []
 
-[83
+[82
 
 
 
-] [84] [85] [86]) (./MyThesis/Backmatter.tex [87] [88
+] [83] [84] [85]) (./MyThesis/Backmatter.tex [86] [87
 
-]) [89
+]) [88
 
 ]
 (Tmp/MyThesis/Thesis.aux)
@@ -2755,12 +2746,12 @@ Package rerunfilecheck Info: File `Thesis.out' has not changed.
 (rerunfilecheck)             Checksum: CC97A7922CAB444B2E26AD7D6E430119;22967.
  ) 
 Here is how much of TeX's memory you used:
- 52833 strings out of 468174
- 1271037 string characters out of 5436828
- 1748515 words of memory out of 5000000
- 80629 multiletter control sequences out of 15000+600000
+ 52810 strings out of 468174
+ 1270383 string characters out of 5436828
+ 1742352 words of memory out of 5000000
+ 80606 multiletter control sequences out of 15000+600000
  732113 words of font info for 247 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 107i,18n,131p,1740b,2391s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 107i,18n,131p,1234b,2371s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Tmp/MyThesis/Thesis.pdf (102 pages).
+Output written on Tmp/MyThesis/Thesis.pdf (101 pages).
