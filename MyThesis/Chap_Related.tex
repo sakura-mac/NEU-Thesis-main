@@ -42,7 +42,7 @@ BM25 的词项得分可写为
 ANCE\citep{ref38} 引入异步难负样本更新，使训练过程中负样本分布更接近推理时的真实分布，
 在 Natural Questions 与 TriviaQA 上较 DPR 的 Top-20 召回分别提升 2--3 个百分点；
 Contriever\citep{ref50} 通过无监督对比预训练避免对标注数据的依赖，在零样本迁移场景下表现突出。
-在训练方法层面，难负样本采样\citep{ref62,ref80} 与知识蒸馏\citep{ref63} 显著提升了稠密检索器质量；
+在训练方法层面，难负样本采样\citep{ref62} 与知识蒸馏\citep{ref63} 显著提升了稠密检索器质量；
 Condenser\citep{ref68} 通过瓶颈预训练使 CLS 向量更好地聚集信息，
 SimLM\citep{ref74} 则以替换语言模型目标联合预训练检索器。
 Yan 等\citep{ref23} 在 SIGIR 上系统研究了稠密检索的规模规律，为检索模型与数据规模设计提供了重要参考。
@@ -67,7 +67,7 @@ COIL\citep{ref46} 在 token 级别保留多维向量表示，通过精确匹配�
 SLIM\citep{ref29} 将多向量映射到稀疏词表空间并借助倒排索引实现与 ColBERT 相当的效率。
 Doc2Query\citep{ref52} 从查询生成角度丰富文档表示以提升检索召回，
 Lin 等\citep{ref66} 从概念框架角度对 DeepImpact 与 COIL 的设计空间进行了系统分析。
-神经 IR 综述\citep{ref59} 与 RAG 综述\citep{ref44,ref54} 对稠密与稀疏检索的发展脉络有系统梳理。
+神经 IR 综述\citep{ref59} 与 RAG 综述\citep{ref44} 对稠密与稀疏检索的发展脉络有系统梳理。
 
 上述工作多侧重表示学习与检索效果；DyLB-IVF 不改变稀疏表示本身，而是针对"单向量稀疏 + 倒排"这一既定路线，
 在索引布局、块划分、剪枝与多核调度上进行系统优化。该路线聚焦引擎内部效率而非表示学习，与稠密检索、多向量方向分处不同层次。
@@ -115,12 +115,12 @@ RankRAG\citep{ref17} 统一上下文排序与生成以提升质量；
 Zamani 等\citep{ref30} 提出 Stochastic RAG，将检索过程建模为可微随机采样并实现端到端优化；
 Self-RAG\citep{ref25}、Sparse RAG\citep{ref19}、xRAG\citep{ref22} 等分别从自适应检索、稀疏上下文选择与极简 token 压缩角度改进 RAG。
 在检索预训练方面，REALM\citep{ref55} 将检索器与语言模型联合预训练，开创了检索增强预训练范式；
-上下文过滤与解码控制\citep{ref75} 以及零样本段落重排\citep{ref77} 等技术改进了检索结果在生成阶段的利用效率；
+稀疏上下文选择与上下文压缩\citep{ref19,ref22} 以及零样本段落重排\citep{ref77} 等技术改进了检索结果在生成阶段的利用效率；
 高效推理内存管理\citep{ref70} 则从系统层面优化大语言模型在检索增强场景中的推理效率。
 
 DyLB-IVF 聚焦检索引擎内部的高吞吐与多核扩展，不涉及多向量压缩或 RAG 端到端架构设计；
 在首阶段检索采用单向量稀疏 + 倒排的前提下，与上述系统层、模型层工作形成不同层次的互补。
-RAG 相关研究\citep{ref2,ref4,ref5,ref6} 表明，检索模块的延迟对整体生成速度有显著影响，
+RAG 相关研究\citep{ref2,ref5,ref6} 表明，检索模块的延迟对整体生成速度有显著影响，
 因此提升稀疏检索的吞吐量与稳定性也是提升 RAG 系统整体性能的关键因素。
 
 \section{倒排索引优化与稀疏检索系统}
@@ -157,9 +157,9 @@ DyLB-IVF 采用的窗口化扫描本质上是 TAAT 的分块变体：
 使扫描倒排列表时可直接完成累加，并支持 SIMD 批量计算，
 在数据布局层面从根本上缓解"ID+前向查值"带来的访存瓶颈。
 
-\subsection{Seismic 与块级索引}
+\subsection{SEISMIC 与块级索引}
 
-Seismic\citep{ref7} 针对学习型稀疏表示提出几何分块与摘要向量，
+SEISMIC\citep{ref7} 针对学习型稀疏表示提出几何分块与摘要向量，
 在 SIGIR 上实现了学习型稀疏表示的近似检索加速，在 MS MARCO 等数据集上取得了亚毫秒级查询延迟。
 其核心思想是将每个维度的 posting 列表按向量几何特性划分为若干块，
 为每个块计算一个低维摘要向量（centroid），
@@ -168,7 +168,7 @@ Seismic\citep{ref7} 针对学习型稀疏表示提出几何分块与摘要向量
 其块级摘要可用于早停与剪枝，但索引仍采用仅存储 ID 的倒排列表，
 在高维稀疏情况下访问模式高度不规则，前向访问权重值带来的随机访存问题尚未从结构上消除。
 
-本文在块划分思想上与 Seismic 有相似之处，但进一步采用值存储倒排与 Block-Partitioning，
+本文在块划分思想上与 SEISMIC 有相似之处，但进一步采用值存储倒排与 Block-Partitioning，
 使块内扫描可完全在局部完成累加，无需额外前向查值，并与 LMRP 维度剪枝、工作窃取调度相结合，
 形成从数据布局到调度机制的一体化方案。
 
@@ -209,8 +209,7 @@ Formal 等\citep{ref28} 在 TOIS 上系统讨论了稀疏神经检索的效率�
 为 SPLADE 类方法的剪枝与近似提供了理论背景。
 BMP\citep{ref13} 的块级剪枝通过块摘要与早停减少无效扫描，即利用式~\eqref{eq:related:bmp} 的块上界进行剪枝；
 Qiao 等\citep{ref24} 针对 SPLADE 提出可学习混合阈值表示稀疏化，在 MS MARCO 与 BEIR 上兼顾效率与效果。
-此外，分数聚合方法\citep{ref64} 从多阶段得分融合角度为倒排剪枝后的候选排序提供了理论依据，
-Lu 等\citep{ref73} 在零样本词汇检索场景下分析了稀疏表示与传统 BM25 的效率差异。
+此外，分数聚合方法\citep{ref64} 从多阶段得分融合角度为倒排剪枝后的候选排序提供了参考。
 块级剪枝需与索引布局配合才能充分发挥缓存与 SIMD 的收益；
 维度级剪枝则从查询侧减少参与累加的维度数（即缩小式~\eqref{eq:related:accum} 中求和所遍历的 $j$ 的集合），
 与块划分、值存储倒排相结合可进一步降低扫描量与访存。
@@ -237,7 +236,7 @@ $J$ 的选取直接影响召回与效率的权衡。
 Wand / MaxScore & 文档级 & 安全 & 利用词项上界跳过低分文档 \\
 BMW / BMP & 块级 & 安全/近似 & 块内最大权重上界 $U_B$ \\
 SPLADE 稀疏化 & 训练期维度 & -- & L1/FLOPS 正则化控制非零数 \\
-Seismic 签名 & 块级 & 近似 & 几何摘要向量筛选 \\
+SEISMIC 签名 & 块级 & 近似 & 几何摘要向量筛选 \\
 \textbf{LMRP（本文）} & \textbf{查询维度级} & \textbf{近似} & \textbf{L1 质量比例保留 Top-$r$ 维} \\
 \hline
 \end{tabular}
@@ -293,7 +292,7 @@ HAKES\citep{ref20} 与 VSAG\citep{ref21} 分别在 VLDB 上提出高吞吐向量
 Mageirakos 等\citep{ref26} 提出 CrackIVF 等自适应分区索引，按查询负载渐进构建以缩短初始化时间。
 在端到端检索工程方面，Capreolus\citep{ref65} 提供了覆盖索引构建、检索与评测的一体化工具包，
 为不同检索方案的公平基准对比提供了工程支持。
-Self-Instruct\citep{ref76} 与 listwise 排序学习\citep{ref79} 从大模型指令对齐与多候选排序角度
+Self-Instruct\citep{ref76} 与多阶段排序优化\citep{ref45} 从大模型指令对齐与候选排序角度
 推动了检索与排序质量的提升，其对首阶段检索候选集质量的依赖也间接要求检索引擎保持高效与稳定。
 上述工作侧重稠密向量与图索引，在数据结构与访问模式上与稀疏倒排有本质区别。
 
@@ -321,7 +320,7 @@ Self-Instruct\citep{ref76} 与 listwise 排序学习\citep{ref79} 从大模型�
 稠密检索 & DPR, ANCE & 向量/图 & -- & -- & -- & 不可解释，构建慢 \\
 多向量/迟交互 & ColBERT, XTR & 多向量 & -- & \checkmark & -- & 存储开销大 \\
 学习型稀疏 & SPLADE, DeepImpact & 传统倒排 & -- & -- & -- & 未优化引擎效率 \\
-块级剪枝 & BMP, Seismic & 块倒排 & \checkmark & \checkmark & -- & 未考虑多核调度 \\
+块级剪枝 & BMP, SEISMIC & 块倒排 & \checkmark & \checkmark & -- & 未考虑多核调度 \\
 签名筛选 & SOSIA & 倒排+签名 & \checkmark & -- & -- & 额外签名索引 \\
 图索引/MIPS & HNSW, FARGO & 图/IVF & -- & -- & -- & 稠密索引路线 \\
 向量库系统 & HAKES, VSAG & 图 ANN & -- & -- & \checkmark & 面向稠密向量 \\
@@ -330,8 +329,5 @@ Self-Instruct\citep{ref76} 与 listwise 排序学习\citep{ref79} 从大模型�
 \end{tabular}
 \end{table}
 
-综上，现有研究在稀疏检索的局部优化、剪枝策略或并行调度方面取得了一定进展，
-但尚缺乏一个统一系统同时解决"冗余访存、空计算、负载不均衡"三类瓶颈。
-本文提出的 DyLB-IVF 通过值存储倒排、Block-Partitioning、LMRP 与工作窃取调度协同优化，
-在数据布局、算子优化与调度机制三方面形成一体化方案，旨在弥补这一空白。
-上述各节所述具体工作与第一章 1.2 节的概述相呼应，为本文方法的设计与实验对比提供了基础。
+综上，现有研究多在单一层面进行优化，尚缺乏一个统一系统同时应对上述三类瓶颈。
+本文后续章节将分别从单线程优化（第三章）与多线程调度（第四章）两方面展开 DyLB-IVF 的设计。

@@ -1,0 +1,157 @@
+\ttl@change@i {\@ne }{chapter}{1.55cm}{\vspace {-1.2ex}\bf \large }{\contentslabel {3em}}{\hspace *{-3em}}{ \mytitlerule \chapterPageNumber \contentspage }\relax 
+\ttl@change@v {chapter}{}{}{}\relax 
+\ttl@change@i {\@ne }{section}{1.4cm}{\vspace {-0.8ex}\songti \normalsize }{\contentslabel {1.5em}}{}{\titlerule *[0.3pc]{\raisebox {0.5ex}{.}}\contentspage }\relax 
+\ttl@change@v {section}{}{}{}\relax 
+\ttl@change@i {\@ne }{subsection}{2.6cm}{\vspace {-1.2ex}\songti }{\contentslabel {2.5em}}{}{\titlerule *[0.3pc]{\raisebox {0.5ex}{.}}\contentspage }\relax 
+\ttl@change@v {subsection}{}{}{}\relax 
+\contentsline {chapter}{独创性声明}{I}{chapter*.1}%
+\contentsline {chapter}{摘\hskip 1em\relax 要}{II}{chapter*.2}%
+\contentsline {chapter}{Abstract}{III}{chapter*.3}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {1}}\,章\hspace {.3em}}绪论}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}研究背景}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}RAG 与检索增强生成}{1}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.1.2}稀疏向量检索与 Sparse-AMIPS}{2}{subsection.1.1.2}%
+\contentsline {subsection}{\numberline {1.1.3}倒排索引与系统瓶颈}{3}{subsection.1.1.3}%
+\contentsline {section}{\numberline {1.2}国内外研究现状}{5}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}稀疏与稠密检索及 MIPS 方法}{5}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}倒排索引优化与剪枝策略}{6}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}RAG 与并行检索系统}{6}{subsection.1.2.3}%
+\contentsline {section}{\numberline {1.3}研究目的和意义}{7}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}研究目的}{7}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}研究意义}{8}{subsection.1.3.2}%
+\contentsline {section}{\numberline {1.4}研究内容}{9}{section.1.4}%
+\contentsline {section}{\numberline {1.5}本文贡献}{9}{section.1.5}%
+\contentsline {section}{\numberline {1.6}论文组织结构}{10}{section.1.6}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {2}}\,章\hspace {.3em}}相关工作}{11}{chapter.2}%
+\contentsline {section}{\numberline {2.1}稀疏向量检索与 Sparse-AMIPS}{11}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}稠密与学习型稀疏检索}{11}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}MIPS 与图索引方法}{12}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}多向量检索与 RAG 系统}{13}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2.2}倒排索引优化与稀疏检索系统}{14}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}学习型稀疏检索与倒排结构}{14}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}SEISMIC 与块级索引}{15}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}块级剪枝与动态早停}{15}{subsection.2.2.3}%
+\contentsline {section}{\numberline {2.3}剪枝与近似策略}{16}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}块级与维度级剪枝}{16}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}签名与筛选方法}{16}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}并行调度与负载均衡}{17}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}工作窃取与双端队列}{17}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}向量检索系统与图索引}{18}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5}小结}{18}{section.2.5}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {3}}\,章\hspace {.3em}}单线程优化：索引布局与计算内核}{19}{chapter.3}%
+\contentsline {section}{\numberline {3.1}问题分析：访存与空计算瓶颈}{19}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}随机访存开销}{19}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}空计算与堆操作浪费}{19}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}倒排列表长度的长尾分布建模}{20}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.1.4}贯穿本章的运行示例}{20}{subsection.3.1.4}%
+\contentsline {section}{\numberline {3.2}值存储倒排索引}{21}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}共置设计与访存收益}{22}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}SoA 布局与缓存分析}{22}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3.3}SIMD 批量内积计算}{23}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}向量化累加内核}{23}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Gather/Scatter 访问优化}{23}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}批量累加流程示例}{23}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}缓存友好 Block-Partitioning}{24}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}块大小与缓存容量匹配}{25}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}局部累加数组复用}{26}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}已触达文档集合优化}{26}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}自适应 LMRP 剪枝}{27}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}简单跳过策略的局限性}{27}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}L1 质量阈值}{27}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}两阶段检索策略}{28}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}LMRP 近似保证分析}{29}{subsection.3.5.4}%
+\contentsline {section}{\numberline {3.6}与块级剪枝方法的对比讨论}{29}{section.3.6}%
+\contentsline {section}{\numberline {3.7}小结}{30}{section.3.7}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {4}}\,章\hspace {.3em}}多线程优化：调度与结果合并}{31}{chapter.4}%
+\contentsline {section}{\numberline {4.1}问题分析：负载不均衡与同步开销}{31}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}任务长度偏斜}{31}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}全局合并竞争}{31}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}细粒度分区}{32}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}两级划分设计}{32}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}分区元数据与负载估计}{32}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}工作窃取调度}{33}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}双端队列与窃取协议}{33}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}工作窃取的期望完成时间分析}{34}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}窃取争用与 CAS 冲突上界}{34}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}与 Guided 调度的协同}{35}{subsection.4.3.4}%
+\contentsline {section}{\numberline {4.4}增量式结果合并}{35}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}局部堆与批量合并}{36}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}合并频率与延迟权衡}{36}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}端到端查询流程}{37}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}复杂度与参数讨论}{37}{subsection.4.5.1}%
+\contentsline {section}{\numberline {4.6}窃取策略对比与调度开销分析}{38}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}不同窃取目标选择策略}{38}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}调度开销的量化分析}{39}{subsection.4.6.2}%
+\contentsline {section}{\numberline {4.7}小结}{39}{section.4.7}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {5}}\,章\hspace {.3em}}系统实现与工程细节}{40}{chapter.5}%
+\contentsline {section}{\numberline {5.1}主要符号与缩略语}{40}{section.5.1}%
+\contentsline {section}{\numberline {5.2}总体架构}{40}{section.5.2}%
+\contentsline {section}{\numberline {5.3}关键数据结构定义}{41}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}值存储倒排列表}{41}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}分区元数据}{42}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}核心结构体与对齐}{43}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}索引构建流程}{43}{section.5.4}%
+\contentsline {section}{\numberline {5.5}查询执行引擎}{45}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}关键路径代码片段}{46}{subsection.5.5.1}%
+\contentsline {section}{\numberline {5.6}内存管理与局部结构}{47}{section.5.6}%
+\contentsline {section}{\numberline {5.7}并行调度实现}{49}{section.5.7}%
+\contentsline {subsection}{\numberline {5.7.1}查询间 Guided 调度}{49}{subsection.5.7.1}%
+\contentsline {subsection}{\numberline {5.7.2}查询内工作窃取}{49}{subsection.5.7.2}%
+\contentsline {subsection}{\numberline {5.7.3}并发安全与内存序}{49}{subsection.5.7.3}%
+\contentsline {section}{\numberline {5.8}离线索引持久化与加载}{51}{section.5.8}%
+\contentsline {section}{\numberline {5.9}参数设置与调优建议}{51}{section.5.9}%
+\contentsline {subsection}{\numberline {5.9.1}调优流程与工程建议}{51}{subsection.5.9.1}%
+\contentsline {section}{\numberline {5.10}实现开销与部署分析}{54}{section.5.10}%
+\contentsline {subsection}{\numberline {5.10.1}内存开销分解}{54}{subsection.5.10.1}%
+\contentsline {subsection}{\numberline {5.10.2}部署路径与上线成本}{55}{subsection.5.10.2}%
+\contentsline {subsection}{\numberline {5.10.3}工程可扩展性的意义}{55}{subsection.5.10.3}%
+\contentsline {section}{\numberline {5.11}小结}{56}{section.5.11}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {6}}\,章\hspace {.3em}}实验与分析}{57}{chapter.6}%
+\contentsline {section}{\numberline {6.1}实验设置}{57}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}实验目标}{57}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}实验环境与数据集}{57}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}实验设计合理性}{59}{subsection.6.1.3}%
+\contentsline {section}{\numberline {6.2}整体性能结果}{59}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}综合部署成本评估}{61}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.2.2}扩展基线对比}{62}{subsection.6.2.2}%
+\contentsline {section}{\numberline {6.3}参数敏感性分析}{63}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}LMRP 比例 $\alpha $}{63}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Block 大小 $\lambda $}{63}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}$\alpha $ 与 $\lambda $ 的联合影响}{63}{subsection.6.3.3}%
+\contentsline {section}{\numberline {6.4}消融实验与并行扩展性}{64}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}组件延迟分解与缓存缺失分析}{65}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}跨数据分布鲁棒性}{66}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}不同 $k$ 值的性能分析}{66}{subsection.6.4.3}%
+\contentsline {subsection}{\numberline {6.4.4}索引构建性能分析}{66}{subsection.6.4.4}%
+\contentsline {section}{\numberline {6.5}实际检索案例分析}{68}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}多维度查询案例展示}{68}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}长尾查询并行调度轨迹分析}{68}{subsection.6.5.2}%
+\contentsline {subsection}{\numberline {6.5.3}极端情况分析}{69}{subsection.6.5.3}%
+\contentsline {section}{\numberline {6.6}系统调优与扩展实验}{69}{section.6.6}%
+\contentsline {subsection}{\numberline {6.6.1}指令集与预取的影响}{69}{subsection.6.6.1}%
+\contentsline {subsection}{\numberline {6.6.2}内存分配器对比}{70}{subsection.6.6.2}%
+\contentsline {subsection}{\numberline {6.6.3}增量合并频率的 U 型权衡}{70}{subsection.6.6.3}%
+\contentsline {subsection}{\numberline {6.6.4}长时运行稳定性}{70}{subsection.6.6.4}%
+\contentsline {subsection}{\numberline {6.6.5}SIMD 配置影响分析}{70}{subsection.6.6.5}%
+\contentsline {subsection}{\numberline {6.6.6}合并频率权衡的实验验证}{71}{subsection.6.6.6}%
+\contentsline {subsection}{\numberline {6.6.7}检索系统设计理念对比}{71}{subsection.6.6.7}%
+\contentsline {section}{\numberline {6.7}总结与讨论}{72}{section.6.7}%
+\contentsline {subsection}{\numberline {6.7.1}统计与可重复性}{72}{subsection.6.7.1}%
+\contentsline {subsection}{\numberline {6.7.2}全量数据表}{72}{subsection.6.7.2}%
+\contentsline {subsection}{\numberline {6.7.3}整体性能与机理分析}{73}{subsection.6.7.3}%
+\contentsline {subsection}{\numberline {6.7.4}参数与成本权衡}{73}{subsection.6.7.4}%
+\contentsline {subsection}{\numberline {6.7.5}消融与扩展性启示}{74}{subsection.6.7.5}%
+\contentsline {subsection}{\numberline {6.7.6}鲁棒性与部署意义}{74}{subsection.6.7.6}%
+\contentsline {subsection}{\numberline {6.7.7}局限与未来工作}{76}{subsection.6.7.7}%
+\contentsline {subsection}{\numberline {6.7.8}小结}{77}{subsection.6.7.8}%
+\contentsline {chapter}{\numberline {第\ \textrm {\textup {7}}\,章\hspace {.3em}}总结与展望}{78}{chapter.7}%
+\contentsline {section}{\numberline {7.1}工作总结}{78}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}瓶颈识别与量化}{78}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}方法设计与实现}{78}{subsection.7.1.2}%
+\contentsline {subsection}{\numberline {7.1.3}实验效果与启示}{79}{subsection.7.1.3}%
+\contentsline {section}{\numberline {7.2}不足与未来工作}{79}{section.7.2}%
+\contentsline {section}{\numberline {7.3}研究启示与方法论讨论}{81}{section.7.3}%
+\contentsline {chapter}{参考文献}{83}{section*.68}%
+\contentsline {chapter}{致谢}{83}{chapter*.69}%
+\contentsline {chapter}{攻读硕士学位期间取得的学术成果}{84}{chapter*.70}%
+\contentsfinish 

@@ -8,7 +8,7 @@
 二是高维稀疏带来的大量"空计算"。
 为量化这些瓶颈的严重程度，
 本文对基线窗口化倒排索引系统进行了详细的运行时性能剖析（profiling），
-在 SPLADE-FULL 的 100K 文档子集（29,669 维，从完整 8.8M 语料中随机采样）上
+在 SPLADE-FULL 的 100K 文档子集（30,108 维，从完整 884 万语料中随机采样）上
 统计了各阶段的工作量分布与浪费比例。
 
 分析结果揭示了三方面的显著浪费：
@@ -116,7 +116,12 @@ $q^j$ & 0.9 & 0.5 & 0.4 & 0.6 & 0.3 & 0.8 \\
 \end{table}
 
 \section{值存储倒排索引}
-为消除随机前向访问，DyLB-IVF 采用值存储倒排索引，
+在倒排列表中同时存储文档 ID 与权重值（而非仅存 ID 后按需查前向索引）是经典的索引设计选择，
+已在部分检索系统中使用。
+本文的贡献不在于"值存储"这一基本思路本身，而在于将其与 SoA 内存布局、
+AVX-512 SIMD 批量累加及缓存友好的 Block-Partitioning 进行协同设计，
+使得值存储的访存收益能够被 SIMD 向量化和块级缓存局部性充分放大。
+具体地，DyLB-IVF 采用值存储倒排索引，
 将文档 ID 与对应权重值在倒排列表中共置存储：
 \begin{equation}
 I_j = \{(id, x_{id}^j)\mid x_{id}^j \neq 0\}.
@@ -150,7 +155,7 @@ I_j = \{(id, x_{id}^j)\mid x_{id}^j \neq 0\}.
 \node[font=\scriptsize, right=0.1cm of pl2] {$\langle (\mathrm{id}, \mathrm{val})_1, \ldots \rangle$};
 \node[box, fill=blue!10] (acc2) at (4, -1.8) {累加器};
 \draw[arr] (pl2) -- node[above, font=\scriptsize] {顺序扫描} (acc2);
-\node[font=\scriptsize, text=green!50!black] at (6, -1.8) {无随机访问};
+\node[font=\scriptsize, text=green!50!black] at (6, -1.8) {无需前向随机查值};
 \end{tikzpicture}
 \caption{传统倒排索引 vs 值存储倒排索引访问模式对比}
 \label{fig:inv_compare}
@@ -168,8 +173,8 @@ I_j = \{(id, x_{id}^j)\mid x_{id}^j \neq 0\}.
 
 从运行时 profiling 的结果来看，平均每个候选被 2.5 个查询维度命中，
 这意味着在传统方案中每个候选平均需要 2.5 次随机前向访问。
-共置设计完全消除了这些随机访问，
-使检索过程的访存模式从"随机跳转"退化为"顺序扫描加局部累加"，
+共置设计完全消除了这些前向随机访问，
+使检索过程的主要访存模式从"随机跳转查值"转化为"顺序扫描加局部累加"，
 为后续的 SIMD 向量化和块级局部性优化提供了连续访问基础。
 
 \subsection{SoA 布局与缓存分析}
@@ -226,7 +231,7 @@ SoA 布局的优势在于，SIMD 向量化累加时
 传统倒排仅存 ID 列表 $\langle 0, 2, 3, 5, 6 \rangle$，扫描时需按 ID 跳转前向索引取权；
 值存储倒排的 SoA 布局为 $\texttt{ids\_}[0] = \langle 0, 2, 3, 5, 6 \rangle$、
 $\texttt{vals\_}[0] = \langle 0.8, 0.2, 0.5, 0.3, 0.6 \rangle$，
-顺序扫描即可同时得到 ID 与权重，无需额外随机访问。
+顺序扫描即可同时得到 ID 与权重，无需额外前向随机访问。
 图~\ref{fig:running_inv} 对比该维度下两种布局的访问路径。
 
 \begin{figure}[htbp]
@@ -257,10 +262,10 @@ $\texttt{vals\_}[0] = \langle 0.8, 0.2, 0.5, 0.3, 0.6 \rangle$，
 
 \subsection{向量化累加内核}
 \begin{algorithm}[t]
-\caption{SIMD 加速的得分累加算法}
+\caption{SIMD-Accelerated Score Accumulation}
 \label{alg:simd_kernel}
 \begin{algorithmic}[1]
-\Require 查询权重 $q^{(j)}$, 倒排列表段 $L_j$, 局部累加数组 $A$
+\Require Query weight $q^{(j)}$, posting segment $L_j$, local accumulator array $A$
 \State $\mathbf{v}_{q} \leftarrow \text{Broadcast}(q^{(j)})$
 \State $N \leftarrow |L_j|$
 \For{$i \leftarrow 0$ \textbf{to} $N$ \textbf{step} $W$}
@@ -459,8 +464,9 @@ FMA 后 $\mathbf{v}_{acc}$ & 0.72 & 0.18 & 0.45 & -- \\
 局部累加数组 $A[0..3]$ 的更新过程为：先处理 $j=0$ 得 $A[0]=0.72, A[2]=0.18, A[3]=0.45$；
 再处理 $j=1,2,\ldots$ 累加，最终窗口 0 内被触及的文档为 0、1、2、3（touched 列表）。
 第二趟仅遍历 touched 中 4 个位置做堆判断与清零，而非对整个 $A[0..3]$ 做 memset；
-窗口 1 同理，触及文档 4、5、6、7。因此惰性清零仅写 4 次（每窗口），全量清零则写 $\lambda=4$ 次，
-本例中两者相等，但当 $\lambda$ 很大而 touched 很小时节省明显。
+窗口 1 同理，触及文档 4、5、6、7。因此惰性清零仅写 4 次（每窗口），全量清零则写 $\lambda=4$ 次。
+本例因 6 个查询维度覆盖了窗口内全部 4 个文档，touched 与 $\lambda$ 恰好相等，因此主要用于说明机制；
+当 $\lambda$ 很大而 touched 很小时，惰性清零才会体现出显著的写带宽节省。
 
 \section{自适应 LMRP 剪枝}
 前述的 Block-Partitioning 与触及文档记录优化
@@ -482,8 +488,8 @@ DyLB-IVF 提出自适应 L1 Mass Ratio Pruning（LMRP），
 55.17\% 的（维度, 窗口）组合为空，
 在更细粒度的分区级别（$P=8$）空比例高达 83.37\%。
 
-然而，实际测试揭示了一个关键发现：
-\textbf{全局稀疏性不等于查询局部稀疏性}。
+然而，实际测试印证了信息检索中已知的现象——
+\textbf{全局稀疏性不等于查询局部稀疏性}（查询项天然偏向高频维度）。
 对于任意一个查询，其选定的高权重维度
 几乎总是在每个窗口中都有 posting——
 查询级空窗口比例为 0.00\%，查询级空分区比例不到 0.001\%。
@@ -497,7 +503,7 @@ DyLB-IVF 提出自适应 L1 Mass Ratio Pruning（LMRP），
 \subsection{L1 质量阈值}
 与简单跳过策略不同，LMRP 直接从源头减少需要处理的查询维度数量。
 设查询 $\vec{q}$ 的非零维度权重按降序排列为 $\{w_1, w_2, \dots, w_m\}$，
-LMRP 保留最小的 $r$ 个维度使得：
+LMRP 保留权重最大的前 $r$ 个维度使得：
 \begin{equation}
 \frac{\sum_{i=1}^{r} w_i}{\sum_{i=1}^{m} w_i} \ge \alpha.
 \label{eq:lmrp}
@@ -511,7 +517,7 @@ LMRP 保留最小的 $r$ 个维度使得：
 对应的 posting 扫描量减少约三分之一，而召回率仍保持在 99\% 以上。
 LMRP 的有效性根源在于稀疏向量的权重分布高度集中：
 少数高权重维度贡献了绝大部分的内积得分，
-而大量低权重维度的贡献可以在保持检索质量的前提下安全忽略。
+而大量低权重维度的贡献在两阶段重排配合下通常只带来有限的精度损失。
 
 \subsection{两阶段检索策略}
 为进一步保障召回率，DyLB-IVF 将 LMRP 嵌入两阶段检索框架。
@@ -578,7 +584,8 @@ $+0.5/3.5$ 得 $0.800 \ge 0.7$，故保留前 $r=4$ 个维度（对应原维度 
 \textbf{定理（LMRP 得分误差界）。}
 设查询 $\vec{q}$ 的非零维度按权重降序为 $w_1 \ge w_2 \ge \cdots \ge w_m > 0$，
 LMRP 保留前 $r$ 个维度使得 $\sum_{i=1}^r w_i \ge \alpha \sum_{i=1}^m w_i$。
-记丢弃维度的权重和为 $W_{\mathrm{drop}} = \sum_{i=r+1}^m w_i$，则对任意文档 $\vec{x}_d$（$\|\vec{x}_d\|_\infty \le 1$），
+记丢弃维度的权重和为 $W_{\mathrm{drop}} = \sum_{i=r+1}^m w_i$。若文档权重经过归一化或缩放满足 $\|\vec{x}_d\|_\infty \le 1$，
+则对任意文档 $\vec{x}_d$，
 有 $|s(d) - s_J(d)| \le W_{\mathrm{drop}}$。
 
 \textbf{证明：}
@@ -586,8 +593,14 @@ LMRP 保留前 $r$ 个维度使得 $\sum_{i=1}^r w_i \ge \alpha \sum_{i=1}^m w_i
 由于 $|x_d^j| \le \|\vec{x}_d\|_\infty \le 1$，有
 $|s(d) - s_J(d)| \le \sum_{j \in \Gamma(\vec{q}) \setminus J} |q^j| = W_{\mathrm{drop}}$。
 
-因此，当 $\alpha$ 接近 1 时 $W_{\mathrm{drop}}$ 很小，Top-$k$ 的排序受剪枝影响有限；
-实验中选择 $\alpha=0.7$ 可在扫描量减少与排序稳定性之间取得平衡。
+该上界成立的关键前提是文档维度权重满足 $\|\vec{x}_d\|_\infty \le 1$；若采用其他缩放方式，
+则上界可相应写为 $\|\vec{x}_d\|_\infty \cdot W_{\mathrm{drop}}$。
+
+因此，在上述归一化假设下，当 $\alpha$ 接近 1 时 $W_{\mathrm{drop}}$ 很小，单文档得分误差有限。
+需要指出，该上界为最坏情况界，对实际 Top-$k$ 排序变化的指导作用有限——
+它无法直接回答"有多少 Top-$k$ 文档会因剪枝而被错排"这一更关键的问题。
+LMRP 的实际排序稳定性主要通过实验验证（见第六章参数敏感性分析）：
+$\alpha=0.7$ 时 Recall@50 仍保持 99\% 以上，说明排序变化极小。
 
 \section{与块级剪枝方法的对比讨论}
 LMRP 与 BMP/BMW（Block-Max Pruning / Block-Max Wand）是两种互补的剪枝策略，

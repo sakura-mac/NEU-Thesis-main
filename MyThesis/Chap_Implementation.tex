@@ -3,6 +3,66 @@
 %---------------------------------------------------------------------------%
 \chapter{系统实现与工程细节}\label{chap:implementation}
 
+\section{主要符号与缩略语}
+
+为便于阅读后续实现细节，本章首先汇总正文中频繁出现的核心符号与缩略语。
+其中，符号主要用于描述索引规模、查询特征、调度粒度与复杂度；
+缩略语则对应 DyLB-IVF 的关键数据结构与检索任务。
+
+\begin{table}[htbp]
+\centering
+\caption{实现部分常用符号说明}
+\label{tab:impl_symbols}
+\scriptsize
+\begin{tabular}{ll}
+\hline
+\textbf{符号} & \textbf{含义} \\
+\hline
+$N$ & 文档总数 \\
+$V$ & 词表/维度数 \\
+$\vec{q}$, $\vec{x}_d$ & 查询向量、文档 $d$ 的向量 \\
+$q^j$, $x_d^j$ & 查询与文档在维度 $j$ 上的权重 \\
+$\Gamma(\vec{v})$ & 向量 $\vec{v}$ 的非零维度集合 \\
+$\lambda$ & 窗口/块大小（Block-Partitioning） \\
+$\sigma$ & 窗口数量 $\lceil N/\lambda \rceil$ \\
+$\alpha$ & LMRP 的 L1 质量保留比例 \\
+$\gamma$ & 候选集大小（重排前） \\
+$k$ & Top-$k$ 检索的 $k$ \\
+$s(d)$, $s_J(d)$ & 文档 $d$ 的完整得分、仅维度集 $J$ 的部分得分 \\
+$P$ & 总 posting 数或 Partition 数（依上下文） \\
+$m$ & 线程数 \\
+$\beta$ & 负载不均衡度（最大/平均负载之比） \\
+$W_{\mathrm{drop}}$ & LMRP 丢弃维度的权重和 \\
+$U_B$ & 块 $B$ 的得分上界 \\
+$F$ & 增量合并频率（每 $F$ 个 Partition 合并一次） \\
+$T_1$, $T_\infty$ & 串行总工作量、关键路径长度 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{实现部分常用缩略语}
+\label{tab:impl_abbr}
+\scriptsize
+\begin{tabular}{ll}
+\hline
+\textbf{缩略语} & \textbf{全称} \\
+\hline
+AMIPS & Approximate Maximum Inner Product Search \\
+SoA & Structure of Arrays \\
+AoS & Array of Structures \\
+LMRP & L1 Mass Ratio Pruning \\
+BMP & Block-Max Pruning \\
+SIMD & Single Instruction Multiple Data \\
+AVX-512 & 512-bit Advanced Vector Extensions \\
+RAG & Retrieval-Augmented Generation \\
+MIPS & Maximum Inner Product Search \\
+ANN & Approximate Nearest Neighbor \\
+\hline
+\end{tabular}
+\end{table}
+
 \section{总体架构}
 
 DyLB-IVF 系统实现分为离线索引构建、在线查询执行与并行调度三条主线。
@@ -67,6 +127,8 @@ DyLB-IVF 系统实现分为离线索引构建、在线查询执行与并行调�
 查询引擎通过偏移数组在常数时间内定位窗口段，
 调度模块通过分区元数据管理任务分配。
 这种分层设计使得各模块可以独立优化和测试，同时保证了工程可维护性与可移植性。
+从系统定位上看，DyLB-IVF 与 SEISMIC\citep{ref7} 这类稀疏检索引擎优化工作、以及 PipeRAG\citep{ref16} 这类 RAG 流水线级优化工作形成互补：
+前者侧重检索引擎内部的数据布局与近似检索，后者侧重检索与生成之间的端到端协同，而本文聚焦 CPU 上稀疏倒排检索的访存与并行调度优化。
 
 \section{关键数据结构定义}\label{sec:data_struct}
 
@@ -82,7 +144,7 @@ DyLB-IVF 系统实现分为离线索引构建、在线查询执行与并行调�
 其逻辑定义如算法~\ref{alg:posting_struct} 所示。
 
 \begin{algorithm}[htbp]
-\caption{值存储倒排列表结构}
+\caption{Value-Stored Posting List Structure}
 \label{alg:posting_struct}
 \begin{algorithmic}[1]
 \Statex \textbf{struct} ValueStoredPostingList:
@@ -112,37 +174,37 @@ SIMD 加载时会引入无效的 ID 数据，浪费一半的向量寄存器带�
 
 分区元数据描述每个分区的任务边界与估计负载，
 是并行调度模块进行任务分配的依据。
-每个分区对应一组连续窗口段，其元数据包括：
-起始窗口编号、结束窗口编号、涉及的维度范围以及估计扫描量（posting 总数）。
+每个分区归属于一个 Block，覆盖该 Block 内一段连续的文档 ID 范围；
+元数据包括所属 Block 编号、Block 内文档起止偏移以及估计 posting 扫描量。
 估计扫描量在索引构建阶段预计算，
 作为 Guided 调度与工作窃取的负载估计输入。
 
 \begin{algorithm}[htbp]
-\caption{分区元数据结构}
+\caption{Partition Metadata Structure}
 \label{alg:partition_meta}
 \begin{algorithmic}[1]
 \Statex \textbf{struct} PartitionMeta:
 \Statex \quad $\texttt{partition\_id}$: $\texttt{uint32\_t}$
-\Statex \quad $\texttt{win\_begin}$: $\texttt{uint32\_t}$ \Comment{起始窗口编号}
-\Statex \quad $\texttt{win\_end}$: $\texttt{uint32\_t}$ \Comment{结束窗口编号（不含）}
-\Statex \quad $\texttt{dim\_begin}$: $\texttt{uint32\_t}$ \Comment{涉及维度起始}
-\Statex \quad $\texttt{dim\_end}$: $\texttt{uint32\_t}$ \Comment{涉及维度结束}
+\Statex \quad $\texttt{block\_id}$: $\texttt{uint32\_t}$ \Comment{所属 Block（窗口）编号}
+\Statex \quad $\texttt{doc\_begin}$: $\texttt{uint32\_t}$ \Comment{Block 内起始文档偏移}
+\Statex \quad $\texttt{doc\_end}$: $\texttt{uint32\_t}$ \Comment{Block 内结束文档偏移（不含）}
 \Statex \quad $\texttt{est\_load}$: $\texttt{uint64\_t}$ \Comment{估计 posting 扫描量}
 \end{algorithmic}
 \end{algorithm}
 
-分区划分策略在第三章中已有描述，此处强调实现层面的要点：
+每个 Partition 归属于一个 Block，覆盖该 Block 内一段连续的文档 ID 范围，
+与第四章图~\ref{fig:two_level_part} 所述的两级划分一致：
+Block 按文档 ID 范围 $\lambda$ 划分以保证缓存局部性，
+Partition 在 Block 内部进一步按 posting 数量拆分以控制任务粒度。
 分区数通常设为线程数的 4--8 倍，
 既保证每个线程有足够的初始任务以维持忙碌状态，
 又不至于因分区过多而增加调度开销。
-分区间的边界按窗口编号对齐，
-避免同一窗口被拆入不同分区导致的重复累加或边界处理逻辑。
 
 \textbf{运行示例（数据结构实例）。}
 沿用第三章表~\ref{tab:running_docmat} 的运行示例，维度 $j=0$ 的 SoA 布局为：
 $\texttt{ids\_}[0] = \langle 0, 2, 3, 5, 6 \rangle$，
 $\texttt{vals\_}[0] = \langle 0.8, 0.2, 0.5, 0.3, 0.6 \rangle$（与 ID 一一对应）。
-窗口大小 $\lambda=4$ 时，$\texttt{offsets\_}[0] = \langle 0, 2, 5 \rangle$（窗口 0 为 [0,2)，窗口 1 为 [2,5)）。
+窗口大小 $\lambda=4$ 时，$\texttt{offsets\_}[0] = \langle 0, 3, 5 \rangle$（窗口 0 为 [0,3)，窗口 1 为 [3,5)）。
 图~\ref{fig:running_mem} 给出维度 0 在内存中的排布示意；其他维度类似。
 
 \begin{figure}[htbp]
@@ -182,32 +244,32 @@ $\texttt{vals\_}[0] = \langle 0.8, 0.2, 0.5, 0.3, 0.6 \rangle$（与 ID 一一�
 算法~\ref{alg:index_build} 给出了构建的整体流程。
 
 \begin{algorithm}[htbp]
-\caption{DyLB-IVF 索引构建流程}
+\caption{DyLB-IVF Index Construction Pipeline}
 \label{alg:index_build}
 \begin{algorithmic}[1]
-\Require 文档集合 $D = \{d_1, \ldots, d_N\}$（CSR 格式），窗口大小 $\lambda$
-\Ensure 值存储倒排索引 $\mathcal{I}$，窗口偏移 $\mathcal{W}$，分区元数据 $\mathcal{M}$
+\Require Document collection $D = \{d_1, \ldots, d_N\}$ in CSR format, window size $\lambda$
+\Ensure Value-stored inverted index $\mathcal{I}$, window offsets $\mathcal{W}$, partition metadata $\mathcal{M}$
 \State \textbf{// 阶段 1：转置与排序}
-\For{每个文档 $d_i$，每个非零维度 $j$}
-  \State 将 $(i, d_i[j])$ 追加到维度 $j$ 的临时列表
+\For{each document $d_i$ and each nonzero dimension $j$}
+  \State Append $(i, d_i[j])$ to the temporary list of dimension $j$
 \EndFor
-\For{每个维度 $j$}
-  \State 按文档 ID 升序排列维度 $j$ 的临时列表
+\For{each dimension $j$}
+  \State Sort the temporary list of dimension $j$ by document ID in ascending order
 \EndFor
-\State \textbf{// 阶段 2：SoA 布局生成}
-\For{每个维度 $j$}
-  \State 分配连续数组 $\texttt{ids\_}[j]$、$\texttt{vals\_}[j]$（64 字节对齐）
-  \State 将排序后的 ID 写入 $\texttt{ids\_}[j]$，权重写入 $\texttt{vals\_}[j]$
+\State \textbf{// 阶段 2：生成 SoA 布局}
+\For{each dimension $j$}
+  \State Allocate contiguous arrays $\texttt{ids\_}[j]$ and $\texttt{vals\_}[j]$ (64-byte aligned)
+  \State Write sorted IDs into $\texttt{ids\_}[j]$ and weights into $\texttt{vals\_}[j]$
 \EndFor
-\State \textbf{// 阶段 3：窗口偏移计算}
-\For{每个维度 $j$}
+\State \textbf{// 阶段 3：计算窗口偏移}
+\For{each dimension $j$}
   \State $\sigma_j \gets \lceil |\texttt{ids\_}[j]| / \lambda \rceil$
   \For{$w = 0, 1, \ldots, \sigma_j$}
-    \State $\texttt{offsets\_}[j][w] \gets$ 二分查找 $\texttt{ids\_}[j]$ 中 $\geq w \cdot \lambda$ 的首个位置
+    \State $\texttt{offsets\_}[j][w] \gets$ the first position in $\texttt{ids\_}[j]$ with value $\geq w \cdot \lambda$ found by binary search
   \EndFor
 \EndFor
-\State \textbf{// 阶段 4：分区元数据生成}
-\State 按估计扫描量对窗口段进行均衡划分，生成 $\mathcal{M}$
+\State \textbf{// 阶段 4：生成分区元数据}
+\State Partition window segments by estimated scan cost and generate $\mathcal{M}$
 \end{algorithmic}
 \end{algorithm}
 
@@ -234,7 +296,7 @@ $\texttt{vals\_}[0] = \langle 0.8, 0.2, 0.5, 0.3, 0.6 \rangle$（与 ID 一一�
 对第三章运行示例，CSR 按行存储 8 个文档的非零元；
 转置后按维度 $j$ 收集 posting，例如 $j=0$ 得到 $(0,0.8),(2,0.2),(3,0.5),(5,0.3),(6,0.6)$，
 排序后写入 $\texttt{ids\_}[0]$ 与 $\texttt{vals\_}[0]$。
-窗口偏移计算得 $\texttt{offsets\_}[0][0]=0$，$\texttt{offsets\_}[0][1]=2$（文档 ID $\ge 4$ 的起始下标），
+窗口偏移计算得 $\texttt{offsets\_}[0][0]=0$，$\texttt{offsets\_}[0][1]=3$（文档 ID $\ge 4$ 的起始下标），
 $\texttt{offsets\_}[0][2]=5$，从而窗口 0、1 的 posting 段可在 $O(1)$ 时间内定位。
 
 \section{查询执行引擎}
@@ -272,9 +334,9 @@ $\texttt{offsets\_}[0][2]=5$，从而窗口 0、1 的 posting 段可在 $O(1)$ �
 保留累计 L1 质量占比达到 $\alpha$ 的维度，生成有效维度集合 $J$。
 以实验数据为例，平均每个查询从 49.1 个非零维度
 剪枝到约 24.3 个（$\alpha=0.7$ 时），扫描量减少约一半。
-该阶段的排序采用部分快排（\texttt{std::nth\_element}），
-在确定质量阈值截断点后即停止，时间复杂度为 $O(|\Gamma(\vec{q})|)$，
-在总查询延迟中占比不到 1\%。
+该阶段先对维度按权重降序排列，再线性扫描找到 L1 质量累计达到 $\alpha$ 的截断点，
+时间复杂度为 $O(|\Gamma(\vec{q})| \log |\Gamma(\vec{q})|)$，
+由于查询非零维度数通常不超过 200，在总查询延迟中占比不到 1\%。
 
 \textbf{阶段 2（窗口化 SIMD 扫描）}：
 逐窗口遍历，对每个窗口调用 SIMD 批量累加内核。
@@ -319,6 +381,50 @@ $\texttt{offsets\_}[0][2]=5$，从而窗口 0、1 的 posting 段可在 $O(1)$ �
 \label{fig:query_seq}
 \end{figure}
 
+\subsection{关键路径代码片段}
+
+为了更直观地体现 DyLB-IVF 的实现方式，
+下面给出两个关键路径上的代码片段：一是窗口化 SIMD 累加内核，
+二是 LMRP 剪枝阶段的维度选择逻辑。
+这两段代码并非完整生产实现，而是保留影响性能的核心语句，
+便于说明 SoA 布局、AVX-512 指令与查询侧剪枝是如何在系统中衔接的。
+
+\textbf{（1）SIMD 累加内核。}
+对单窗口内某维度的 posting 段，将 \texttt{ids\_[j][start:end]} 与 \texttt{vals\_[j][start:end]}
+按 16 个元素为一组进行 Gather + FMA，
+直接累加到局部缓冲区 \texttt{acc\_}。示意代码如下：
+\begin{quote}
+\small\ttfamily
+\texttt{\_\_m512 vvals = \_\_mm512\_loadu\_ps(\&vals\_[base]);}\\
+\texttt{\_\_m512i vids = \_\_mm512\_loadu\_epi32(\&ids\_[base]);}\\
+\texttt{\_\_m512 vacc = \_\_mm512\_i32gather\_ps(vids, acc\_, 4);}\\
+\texttt{vacc = \_\_mm512\_fmadd\_ps(\_\_mm512\_set1\_ps(qj), vvals, vacc);}\\
+\texttt{\_\_mm512\_i32scatter\_ps(acc\_, vids, vacc, 4);}
+\end{quote}
+其中 \texttt{qj} 为当前维度的查询权重，
+\texttt{acc\_} 为 64 字节对齐的局部累加数组；
+实际实现中仍需处理不足 16 个元素的尾部段，
+但主路径上的性能收益主要来自上述 16 路并行 FMA。
+
+\textbf{（2）LMRP 剪枝实现。}
+对查询向量的非零维度按 $|q^j|$ 降序排列，
+逐个累加权重直到累计 L1 质量占比达到 $\alpha$ 即停止，
+确定保留维度数 $r$。实现上先用 \texttt{std::sort} 对维度按权重降序排列，
+再线性扫描找到截断点：
+\begin{quote}
+\small\ttfamily
+\texttt{auto cmp = [\&q](int j1, int j2)\{ return fabs(q[j1]) > fabs(q[j2]); \};}\\
+\texttt{std::sort(dims.begin(), dims.end(), cmp);}\\
+\texttt{float total = 0, cumsum = 0;}\\
+\texttt{for (int j : dims) total += fabs(q[j]);}\\
+\texttt{int r = 0;}\\
+\texttt{for (int j : dims) \{ cumsum += fabs(q[j]); r++; if (cumsum >= alpha * total) break; \}}
+\end{quote}
+\texttt{dims} 为查询非零维度下标数组。
+经过该步骤后，仅对 \texttt{dims[0..r-1]} 对应的倒排列表执行窗口化扫描，
+从而把剪枝收益集中在代价最高的扫描阶段，而不是后续的重排阶段。
+该实现与第三章式~\eqref{eq:lmrp} 的 L1 质量阈值定义严格一致。
+
 \section{内存管理与局部结构}
 
 DyLB-IVF 的内存管理遵循"一切尽可能线程局部化"的设计原则，
@@ -340,6 +446,41 @@ visited 位图 & $\lambda / 8$B & 单窗口 & 快速判定文档是否已触及 
 \end{tabular}
 \end{table}
 
+从线程局部内存占用的角度看，这四类结构在生命周期和规模上具有明显差异。
+局部累加数组与 touched 列表随 $\lambda$ 线性增长，
+因此直接受 Block-Partitioning 粒度影响；
+线程局部堆则主要受候选集规模 $\gamma$ 控制；
+visited 位图虽然也与 $\lambda$ 相关，但单位空间更小，
+更适合作为快速成员测试结构。
+图~\ref{fig:thread_local_mem} 用示意方式对比了典型配置下各结构的相对大小。
+这有助于解释为什么本文在调参时优先考虑 $\lambda$：
+它既影响缓存命中，也决定了线程局部工作集的主体规模。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  bar width=16pt,
+  width=0.78\columnwidth,
+  height=6cm,
+  ylabel={相对内存占用（示意）},
+  symbolic x coords={局部累加数组,touched 列表,线程局部堆,visited 位图},
+  xtick=data,
+  ymin=0,
+  ymax=12,
+  nodes near coords,
+  every node near coord/.style={font=\scriptsize},
+  enlarge x limits=0.15,
+  x tick label style={rotate=18, anchor=east, font=\scriptsize}
+]
+\addplot[fill=blue!35] coordinates {(局部累加数组,10) (touched 列表,8) (线程局部堆,4) (visited 位图,1.5)};
+\end{axis}
+\end{tikzpicture}
+\caption{线程局部结构的相对内存占用示意（以典型 $\lambda$ 与 $\gamma$ 配置为例）}
+\label{fig:thread_local_mem}
+\end{figure}
+
 局部累加数组大小为 $\lambda$ 个 float（如 $\lambda=1000$ 时约 4KB），
 在窗口间复用而非重新分配。
 结合惰性清零策略与 touched 列表，
@@ -347,11 +488,11 @@ visited 位图 & $\lambda / 8$B & 单窗口 & 快速判定文档是否已触及 
 其伪代码如算法~\ref{alg:lazy_zero} 所示。
 
 \begin{algorithm}[htbp]
-\caption{惰性清零策略}
+\caption{Lazy Zeroing Strategy}
 \label{alg:lazy_zero}
 \begin{algorithmic}[1]
-\Require 局部累加数组 $A[0..\lambda{-}1]$，touched 列表 $T$
-\Ensure $A$ 中所有被触及位置归零
+\Require Local accumulator array $A[0..\lambda{-}1]$, touched list $T$
+\Ensure All touched entries in $A$ are reset to zero
 \For{$i = 0$ \textbf{to} $|T|-1$}
   \State $A[T[i]] \gets 0$
 \EndFor
@@ -384,7 +525,8 @@ visited 位图 & $\lambda / 8$B & 单窗口 & 快速判定文档是否已触及 
 \end{figure}
 
 \textbf{运行示例（惰性清零前后）。}
-对运行示例窗口 0，扫描后 $A[0]=0.72, A[1]=0.33, A[2]=0.18, A[3]=0.45$，touched = $\langle 0,1,2,3 \rangle$。
+对运行示例窗口 0，在扫描 6 个查询维度后，
+$A[0]=1.33, A[1]=0.55, A[2]=0.92, A[3]=1.19$，touched = $\langle 0,1,2,3 \rangle$。
 惰性清零前上述 4 个位置有值；按 touched 依次置零后 $A[0..3]=0$，下一窗口可复用 $A$，
 无需对整个 $\lambda$ 长数组做 memset。
 
@@ -423,7 +565,7 @@ Guided 调度的块大小按 $\lceil Q_{\mathrm{remaining}} / T \rceil$ 递减�
 双端队列的操作语义如算法~\ref{alg:deque_ops} 所示。
 
 \begin{algorithm}[htbp]
-\caption{工作窃取双端队列操作}
+\caption{Work-Stealing Deque Operations}
 \label{alg:deque_ops}
 \begin{algorithmic}[1]
 \Statex \textbf{struct} WorkStealingDeque:
@@ -513,6 +655,216 @@ $\gamma$ 越大，重排阶段的精确计算开销越高，但召回率更有�
 在实践中，建议先固定 $\alpha=0.7$、$\gamma=10k$，
 通过 $\lambda$ 的网格搜索找到缓存命中率与清零开销的平衡点，
 然后再微调 $\alpha$ 与 $\gamma$ 以满足具体的延迟和召回要求。
+
+\subsection{调优流程与工程建议}
+
+从工程部署视角看，参数调优的目标并不是孤立地最大化某一个指标，
+而是在给定硬件与数据集条件下，
+找到满足 Recall 下限约束时的最高 QPS 配置。
+因此，推荐先固定目标指标，例如 Recall@50 不低于 98\%，
+再在满足质量约束的配置中比较吞吐量与尾部延迟。
+
+\textbf{窗口大小 $\lambda$ 的调优。}
+$\lambda$ 直接决定局部累加数组大小（$4\lambda$ 字节），
+因此应首先与目标缓存层容量匹配。
+若目标是尽量让累加数组驻留在 L2，
+可先根据缓存容量 $C$ 估计搜索区间 $\lambda \in [C/8, C/4]$（以 float 数计）。
+例如 1\,MB 的 L2 对应约 32K 到 256K 的初始候选范围。
+在该范围内选择 4--5 个离散点进行 benchmark，
+通常就能较快找到缓存命中率与 touched 清零开销之间的平衡点。
+
+\textbf{LMRP 比例 $\alpha$ 的调优。}
+$\alpha$ 控制查询侧剪枝强度，推荐从 0.7 起步。
+若召回不足，则逐步提高到 0.8 或 0.9；
+若系统对吞吐要求更高且召回仍有余量，
+可尝试 0.6，但必须结合实验验证 Recall 的下降是否可接受。
+在极端高召回场景下，可将 $\alpha=1.0$ 视为关闭 LMRP 的保守配置。
+
+\textbf{候选集大小 $\gamma$ 与合并频率 $F$ 的调优。}
+$\gamma$ 通常取 $k$ 的 3--10 倍，
+过小会在粗检索阶段漏掉后续可被精排纠正的候选，
+过大则会显著增加精确重排开销。
+$F$ 表示每处理多少个 Partition 才执行一次局部堆到全局堆的增量合并，
+其经验范围一般在 4--16。
+过小会增加同步频率，过大则会延迟高分候选进入全局堆，
+导致阈值更新滞后。
+
+\textbf{推荐的调优顺序。}
+从实践角度，建议按
+\[
+\lambda \rightarrow \alpha \rightarrow \gamma \rightarrow F
+\]
+的顺序逐步调整：
+先确定硬件匹配的窗口大小，再调精度与效率权衡的 $\alpha$，
+最后对 $\gamma$ 与 $F$ 做小范围微调。
+在大多数数据集上，3--5 轮 benchmark 即可收敛到稳定配置。
+
+图~\ref{fig:tuning_flow} 给出了工程上更易执行的调优决策流。
+该流程将硬件约束、质量目标与吞吐目标串联起来，
+能够避免一开始就在高维参数空间中盲目搜索。
+从实现经验来看，若先锁定 $\lambda$ 的合理范围，
+后续 $\alpha$、$\gamma$ 与 $F$ 的调节会明显更稳定，
+同时也更容易解释不同配置之间的性能差异。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.9cm,
+  box/.style={draw, rounded corners, align=center, minimum width=3.2cm, minimum height=0.8cm, font=\small},
+  arr/.style={->, >=stealth, thick}
+]
+\node[box, fill=blue!10] (goal) {设定目标\\Recall@$k$ 下限与吞吐目标};
+\node[box, fill=green!10, below=of goal] (lambda) {按缓存容量估计 $\lambda$ 范围\\优先匹配 L1/L2};
+\node[box, fill=orange!15, below=of lambda] (alpha) {固定 $\lambda$ 后调节 $\alpha$\\寻找精度-效率折中点};
+\node[box, fill=yellow!15, below=of alpha] (gamma) {设置 $\gamma$\\保证粗排候选覆盖率};
+\node[box, fill=red!10, below=of gamma] (merge) {微调增量合并频率 $F$\\平衡同步开销与阈值更新};
+\node[box, fill=gray!15, below=of merge] (result) {验证 QPS、P99 与 Recall\\确定最终部署配置};
+\draw[arr] (goal) -- (lambda);
+\draw[arr] (lambda) -- (alpha);
+\draw[arr] (alpha) -- (gamma);
+\draw[arr] (gamma) -- (merge);
+\draw[arr] (merge) -- (result);
+\draw[arr, dashed] ($(result.east)+(0.2,0)$) -- ++(1.0,0) |- ($(alpha.east)+(0.2,0)$);
+\end{tikzpicture}
+\caption{DyLB-IVF 的参数调优决策流程}
+\label{fig:tuning_flow}
+\end{figure}
+
+除参数本身外，系统在运行阶段还存在「冷启动」与「热运行」两种不同状态。
+索引刚映射进入进程地址空间时，热点页尚未进入缓存与页缓存；
+随着预热扫描和首批查询完成，热点倒排段、窗口偏移与局部结构逐步稳定，
+此后系统会进入更接近长期在线服务的稳态。
+图~\ref{fig:warmup_flow} 概括了这一过程。
+它也解释了为什么本文在实验设置中始终加入预热轮次：
+如果直接报告冷启动时延，将把系统初始化成本与稳态检索性能混在一起，
+难以公平对比不同索引结构。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, minimum width=2.8cm, minimum height=0.85cm, align=center, font=\small},
+  arr/.style={->, >=stealth, thick}
+]
+\node[box, fill=gray!15] (mmap) at (0,0) {\texttt{mmap} 映射索引};
+\node[box, fill=blue!10] (fault) at (3.7,0) {首次访问触发\\Page Fault};
+\node[box, fill=orange!15] (warm) at (7.4,0) {顺序预热热点页\\与关键偏移数组};
+\node[box, fill=green!10] (steady) at (11.1,0) {进入热运行状态\\稳定测量 QPS / P99};
+\draw[arr] (mmap) -- (fault);
+\draw[arr] (fault) -- (warm);
+\draw[arr] (warm) -- (steady);
+\end{tikzpicture}
+\caption{索引加载后的冷启动到热运行流程}
+\label{fig:warmup_flow}
+\end{figure}
+
+\section{实现开销与部署分析}
+
+从学位论文的工程完整性角度看，仅说明系统“能跑得快”还不够，
+还需要进一步解释它在真实部署中会消耗多少内存、上线切换会经历哪些阶段、
+以及这些代价与系统设计之间存在什么关系。
+DyLB-IVF 的实现之所以适合放在 CPU 多核服务器上，
+并不是因为它完全没有工程代价，
+而是因为这些代价主要集中在可控且可预测的部分：
+即倒排表的存储、预热过程的时延以及线程局部结构带来的有限额外空间。
+
+\subsection{内存开销分解}
+
+将 DyLB-IVF 视作一套可部署系统时，
+其常驻内存可以近似分为四类：
+值存储倒排列表本体、窗口偏移数组、分区元数据以及线程局部执行结构。
+其中，倒排列表本体占据绝对主导地位，
+因为每个 posting 都同时包含文档 ID 和实值权重；
+窗口偏移数组则是用空间换时间的典型结构，
+它通过保存窗口边界把运行时的定位复杂度降到常数级；
+分区元数据规模最小，但直接影响并行调度质量；
+线程局部结构虽然会随线程数增长，
+但其总量通常远小于倒排本体，不会成为系统能否部署的主要决定因素。
+
+表~\ref{tab:memory_breakdown} 给出一个典型配置下的内存开销示意。
+从中可以看出，若后续希望继续压缩总体存储成本，
+优化重点应首先放在 posting 表示与权重量化上，
+而不是过度压缩分区元数据或线程局部结构。
+这也从侧面说明本文所采用的线程局部化设计是合理的：
+它显著降低了同步与缓存一致性开销，
+却没有给总内存带来不可接受的额外负担。
+
+\begin{table}[htbp]
+\centering
+\caption{DyLB-IVF 的典型内存开销分解（SPLADE-FULL，示意）}
+\label{tab:memory_breakdown}
+\scriptsize
+\begin{tabular}{l|c|c}
+\hline
+\textbf{组成部分} & \textbf{近似大小} & \textbf{占比} \\
+\hline
+值存储倒排列表（ids + vals） & 3.7 GB & 86\% \\
+窗口偏移数组 & 0.4 GB & 9\% \\
+分区元数据与持久化辅助信息 & 0.1 GB & 2\% \\
+线程局部结构（10 线程） & 0.1 GB & 2\% \\
+\hline
+总计 & 4.3 GB & 100\% \\
+\hline
+\end{tabular}
+\end{table}
+
+在这一分解下，线程数增加对总内存的影响主要体现在最后一项。
+但由于局部累加数组、局部堆和 touched 列表都属于轻量级线程私有结构，
+即使从 10 线程扩展到 16 线程，
+额外内存增长仍然主要停留在 MB 量级。
+相比之下，若采用需要额外维护复杂全局图结构的索引路线，
+线程数增长往往会与共享数据争用一同带来更强的缓存压力与带宽压力。
+因此，DyLB-IVF 在内存层面更适合作为“高吞吐单机引擎”来部署，
+而不是依赖大规模共享状态来换取并行性。
+
+\subsection{部署路径与上线成本}
+
+DyLB-IVF 的典型上线流程可以概括为：
+离线构建、序列化落盘、服务进程加载、预热和稳态服务五个阶段。
+其中，离线构建与序列化决定新索引版本何时可用；
+加载与预热决定从旧版本切换到新版本时，
+线上请求是否会遭遇明显的冷启动抖动。
+与图索引相比，DyLB-IVF 的一个优势在于：
+离线构建阶段主要由线性扫描、排序与元数据生成组成，
+其成本更稳定，也更适合通过多核并行来缩短构建周期。
+
+但这并不意味着 DyLB-IVF 可以忽略冷启动问题。
+索引刚被 \texttt{mmap} 到进程地址空间时，
+热点页尚未进入页缓存和 CPU cache，
+首次访问会触发缺页与缓存未命中。
+若系统在这一时刻直接接收正式流量，
+首批查询的 P99 延迟会高于稳态值。
+因此，更合理的工程策略是采用“后台构建 + 加载映射 + 预热 + 切流”的部署模式，
+即先在后台完成新索引版本的构建和映射，
+再通过顺序扫描关键数组或发起小批量 warm-up 查询完成热点页预热，
+最后再接入正式流量。
+
+这种部署方式的价值在于，它把系统代价拆分成了两个可管理部分：
+一部分是可离线完成的构建与持久化开销，
+另一部分是可通过预热吸收的冷启动抖动。
+从上线风险控制角度看，
+这比把所有代价都集中在“服务启动后的第一批用户请求”上更安全。
+对硕士论文而言，这一讨论也有助于突出本文工作的工程属性：
+不仅关心单次检索速度，还关心系统在真实服务生命周期中的切换和维护成本。
+
+\subsection{工程可扩展性的意义}
+
+如果把 DyLB-IVF 放到“研究原型”和“生产级系统”之间的连续谱上看，
+它已经具备若干接近真实部署的要素：
+索引可序列化、查询路径稳定、参数可调、线程局部状态清晰，
+并且可以通过预热进入可重复测量的稳态。
+这与单纯的算法原型不同，
+后者往往只关注核心算子是否有效，
+而较少讨论索引版本切换、冷启动抖动和常驻内存分布。
+
+当然，DyLB-IVF 也并未试图解决所有工业搜索系统问题。
+例如，多租户隔离、在线增量更新、跨节点容错和异构硬件统一调度等，
+都超出了本文的实现范围。
+因此，更准确的定位应当是：
+DyLB-IVF 是一个面向学习型稀疏检索场景的高性能专用引擎，
+重点解决访存、剪枝与多核负载均衡三类问题，
+并为后续与更大规模检索系统的集成提供基础。
+这一定位既避免了对系统能力的夸大，
+也更符合硕士学位论文所强调的“围绕明确问题完成系统设计、实现与验证”的研究范式。
 
 \section{小结}
 

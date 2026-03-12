@@ -295,8 +295,8 @@ Dynamic 每查询分配一次，调度开销最大。
 \end{figure}
 
 \section{增量式结果合并}
-每个线程维护局部 Top-$k$ 堆，
-在满足条件时批量合并到全局堆，
+每个线程维护局部 Top-$\gamma$ 候选堆，
+在满足条件时批量合并到全局候选堆，
 降低锁持有时间与同步频率。
 这种设计的核心思想是将同步操作的频率从"每个候选一次"
 降低到"每若干 Partition 一次"，
@@ -309,14 +309,14 @@ Dynamic 每查询分配一次，调度开销最大。
 开销将远超实际有效计算。
 局部堆机制使得这些"试探性"的候选竞争
 完全在线程本地完成，仅将最终存活的优质候选
-批量提交到全局堆。
+批量提交到全局候选堆。
 
 \subsection{局部堆与批量合并}
-每个线程维护一个大小为 $K$ 的最小堆作为局部 Top-$k$ 缓冲区。
+每个线程维护一个大小为 $\gamma$ 的最小堆作为局部候选缓冲区。
 在处理 Partition 过程中，候选得分仅与局部堆顶比较和操作，
 不涉及任何跨线程同步。
 当线程处理完若干 Partition 或局部堆满足合并条件时，
-将局部堆中的候选批量合并到全局堆中。
+将局部堆中的候选批量合并到全局候选堆中。
 
 图~\ref{fig:incr_merge} 展示了增量合并的流程。
 批量合并的优势在于单次锁获取即可提交多个候选，
@@ -331,7 +331,7 @@ Dynamic 每查询分配一次，调度开销最大。
 \node[box, fill=blue!10] (t2) at (0, -1) {线程 2 局部堆};
 \node[box, fill=green!10] (t3) at (0, -2) {线程 3 局部堆};
 
-\node[box, fill=yellow!20, minimum width=2.5cm] (gh) at (4.5, -1) {全局 Top-$k$ 堆};
+\node[box, fill=yellow!20, minimum width=2.5cm] (gh) at (4.5, -1) {全局候选堆（Top-$\gamma$）};
 
 \draw[arr] (t1.east) -- node[above, font=\scriptsize] {批量} (gh.west);
 \draw[arr] (t2.east) -- (gh.west);
@@ -339,27 +339,28 @@ Dynamic 每查询分配一次，调度开销最大。
 
 \node[font=\scriptsize, text=gray] at (4.5, -2.2) {单次加锁提交多个候选};
 \end{tikzpicture}
-\caption{增量式结果合并流程}
+\caption{增量式候选结果合并流程}
 \label{fig:incr_merge}
 \end{figure}
 将锁持有时间从 $O(1) \times n$ 次降低到 $O(n)$ 一次，
 显著减少了锁竞争的频率。
 合并后，线程清空局部堆并继续处理后续 Partition，
-全局堆的堆顶值随着合并不断收紧，
+全局候选堆的阈值随着合并不断收紧，
 为后续窗口的候选剪枝提供更严格的阈值。
 
 \textbf{运行示例（局部堆到全局堆合并）。}
-设 $k=2$，使用 LMRP 保留维度 $\{0,1,3,5\}$ 计算部分得分。
-线程 1 处理窗口 0（文档 0--3），局部堆为 $\{(d_0, 1.33), (d_3, 1.13)\}$（堆顶 1.13）；
-线程 2 处理窗口 1（文档 4--7），局部堆为 $\{(d_5, 1.07), (d_6, 0.78)\}$（堆顶 0.78）。
-合并时一次性加锁，将 4 个候选并入全局堆，保留 Top-2：$d_0(1.33)$, $d_3(1.13)$，
-全局堆顶更新为 1.13；随后各线程清空局部堆，后续 Partition 产生的候选需超过 1.13 才可能进入全局堆。
+设最终输出 $k=2$，粗检索候选集大小 $\gamma=4$，并使用 LMRP 保留维度 $\{0,1,3,5\}$ 计算部分得分。
+线程 1 处理窗口 0（文档 0--3），局部候选堆为 $\{(d_0, 1.33), (d_3, 1.13)\}$（堆顶 1.13）；
+线程 2 处理窗口 1（文档 4--7），局部候选堆为 $\{(d_5, 1.07), (d_6, 0.88)\}$（堆顶 0.88）。
+合并时一次性加锁，将 4 个候选并入全局候选堆，保留 Top-4 候选：
+$d_0(1.33)$、$d_3(1.13)$、$d_5(1.07)$、$d_6(0.88)$，全局候选阈值更新为 0.88；
+随后各线程清空局部堆，后续 Partition 产生的候选需超过 0.88 才可能进入全局候选堆。
 
 \subsection{合并频率与延迟权衡}
 合并频率的选择需要在两个目标之间取得平衡：
 合并过于频繁会增大锁竞争开销，
 降低多线程并行度；
-合并过于稀疏则会延迟全局堆顶值的更新，
+合并过于稀疏则会延迟全局候选阈值的更新，
 使得后续窗口的候选剪枝阈值偏松，
 导致更多无效候选进入局部堆。
 
@@ -373,16 +374,17 @@ Partition 粒度已经确保了每次处理的工作量适中，
 \section{端到端查询流程}
 综合上述机制，DyLB-IVF 的并行流程如下：
 \begin{algorithm}[t]
-\caption{DyLB-IVF 并行检索框架}
+\caption{DyLB-IVF Parallel Retrieval Framework}
 \label{alg:parallel_search}
 \begin{algorithmic}[1]
-\Require 查询 $q$, 索引 $\mathcal{I}$, Top-$k$ $K$, 线程池 $\mathcal{T}=\{t_1,\dots,t_m\}$
-\Ensure 全局结果集合 $\mathcal{R}$
+\Require Query $q$, index $\mathcal{I}$, candidate size $\gamma \ge K$, Top-$k$ $K$, thread pool $\mathcal{T}=\{t_1,\dots,t_m\}$
+\Ensure Global result set $\mathcal{R}$
 \State $\mathcal{P} \leftarrow \text{Partition}(\mathcal{I})$
 \State $\mathcal{Q} \leftarrow \{Q_1,\dots,Q_m\}$
+\State $\mathcal{C} \leftarrow \text{MinHeap}(\gamma)$
 \State $\text{Distribute}(\mathcal{P}, \mathcal{Q})$
 \ForAll{$t_i \in \mathcal{T}$ \textbf{in parallel}}
-  \State $H_i \leftarrow \text{MinHeap}(K)$
+  \State $H_i \leftarrow \text{MinHeap}(\gamma)$
   \While{$\text{NotEmpty}(\mathcal{Q})$}
     \If{$Q_i \neq \emptyset$}
       \State $p \leftarrow Q_i.\text{pop\_front}()$
@@ -392,20 +394,21 @@ Partition 粒度已经确保了每次处理的工作量适中，
     \EndIf
     \If{$p \neq \text{NULL}$}
       \State $\text{ProcessPartition}(p, q, H_i)$
-      \If{$H_i.\text{size}() \ge K \land \text{ShouldSync}()$}
-        \State $\text{GlobalMerge}(\mathcal{R}, H_i)$
+      \If{$H_i.\text{size}() \ge \gamma \land \text{ShouldSync}()$}
+        \State $\text{GlobalMerge}(\mathcal{C}, H_i)$
       \EndIf
     \EndIf
   \EndWhile
-  \State $\text{GlobalMerge}(\mathcal{R}, H_i)$
+  \State $\text{GlobalMerge}(\mathcal{C}, H_i)$
 \EndFor
+\State $\mathcal{R} \leftarrow \text{ReRank}(\mathcal{C}, q, K)$
 \Return $\mathcal{R}$
 \end{algorithmic}
 \end{algorithm}
 
 \subsection{复杂度与参数讨论}
 并行阶段的主要开销与 Partition 数量、线程数及同步频率相关。
-参数 $p$ 决定任务粒度，$K$ 与合并阈值影响同步开销，
+参数 $p$ 决定任务粒度，$\gamma$ 与合并阈值影响同步开销，
 需结合数据分布与硬件条件进行调优。
 在实际系统中，Partition 数量通常设置为线程数的数倍到数十倍，
 使得每个线程的初始任务量充足，
@@ -420,8 +423,8 @@ $\max_i(\text{load}(t_i))$ 拉近理想值。
 窃取频率低、调度开销小，多核效率接近线性扩展。
 
 \textbf{运行示例（端到端 trace）。}
-对表~\ref{tab:running_query} 的查询，从 LMRP 剪枝到 Top-2 输出的各阶段可概括为表~\ref{tab:running_trace}。
-粗检索阶段仅扫描保留的 4 个维度，窗口 0/1 扫描后经局部堆与全局合并得到候选集，
+对表~\ref{tab:running_query} 的查询，在本示例中取 $\gamma=4$、$k=2$，从 LMRP 剪枝到 Top-2 输出的各阶段可概括为表~\ref{tab:running_trace}。
+粗检索阶段仅扫描保留的 4 个维度，窗口 0/1 扫描后经局部堆与全局候选堆合并得到候选集，
 重排阶段对候选计算完整内积并输出 Top-2：$d_0(1.33)$、$d_5(1.27)$。
 
 \begin{table}[htbp]
@@ -436,7 +439,7 @@ $\max_i(\text{load}(t_i))$ 拉近理想值。
 LMRP 剪枝 & 0.8\% & 保留维度 $\{0,1,3,5\}$ \\
 窗口 0 扫描 & 35.1\% & 局部累加、touched \\
 窗口 1 扫描 & 35.1\% & 局部累加、touched \\
-堆操作与合并 & 18.1\% & 局部堆 $\to$ 全局堆 \\
+堆操作与合并 & 18.1\% & 局部堆 $\to$ 全局候选堆 \\
 精确重排 & 10.9\% & Top-2 \\
 \hline
 \end{tabular}
@@ -455,9 +458,9 @@ LMRP 剪枝 & 0.8\% & 保留维度 $\{0,1,3,5\}$ \\
 \textbf{阶段} & \textbf{时间} & \textbf{空间（每线程）} \\
 \hline
 分区分配 & $O(P)$ & $O(1)$ \\
-Partition 处理 & $O(\bar{L})$（$\bar{L}$ 为分区均长） & $O(\lambda + K)$ \\
+Partition 处理 & $O(\bar{L})$（$\bar{L}$ 为分区均长） & $O(\lambda + \gamma)$ \\
 工作窃取 & $O(\log P)$（期望） & $O(1)$ \\
-全局合并 & $O(K \log K)$（每次） & $O(K)$ \\
+全局合并 & $O(\gamma \log \gamma)$（每次） & $O(\gamma)$ \\
 \hline
 \end{tabular}
 \end{table}
@@ -522,9 +525,9 @@ Guided 调度由 OpenMP 运行时管理，其块大小递减的计算（$\lceil 
 Guided 在批量前期的大块分配减少了约 60\%--70\% 的调度器交互次数。
 
 \textbf{全局合并开销。}
-全局堆的锁持有时间取决于合并的候选数量。
-每次合并平均提交 $K$ 个候选，堆操作耗时约 $K \log K$；
-在 $K=200$ 的典型设置下，单次合并约 3--5$\mu$s。
+全局候选堆的锁持有时间取决于合并的候选数量。
+每次合并平均提交 $\gamma$ 个候选，堆操作耗时约 $\gamma \log \gamma$；
+在 $\gamma=200$ 的典型设置下，单次合并约 3--5$\mu$s。
 合并频率由"每 $F$ 个 Partition 合并一次"控制（默认 $F=4$--16），
 10 线程下每查询约触发 5--20 次全局合并，总开销约 15--100$\mu$s，
 占单查询时间的 3\%--5\%。

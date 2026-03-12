@@ -2,37 +2,21 @@
 
 set -e
 
-if [[ "$#" == "1" ]]; then
-    FileName="Thesis"
-elif [[ "$#" == "2" ]]; then
-    FileName="$2"
-fi
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT_DIR"
 
+OUT_DIR="Tmp/MyThesis"
+ENTRY_FILE="MyThesis/Thesis.tex"
+ENTRY_BASE="Thesis"
 
-TexCompiler="xelatex"
+mkdir -p "$OUT_DIR"
 
-if [[ $1 == *'a'* ]]; then
-    BibCompiler="bibtex"
-elif [[ $1 == *'b'* ]]; then
-    BibCompiler="biber"
-fi
-
-
-Tmp="Tmp"
-
-
-$TexCompiler --output-directory=$Tmp $FileName || exit
-
-
-if [[ -n $BibCompiler ]]; then
-
-    $BibCompiler $Tmp/$FileName
-
-    $TexCompiler --output-directory=$Tmp $FileName || exit
-    $TexCompiler --output-directory=$Tmp $FileName || exit
-fi
-
-echo "build finished..."
+echo "=== Building thesis with XeLaTeX + BibTeX ==="
+xelatex -interaction=nonstopmode -output-directory="$OUT_DIR" "$ENTRY_FILE"
+bibtex "$OUT_DIR/$ENTRY_BASE"
+xelatex -interaction=nonstopmode -output-directory="$OUT_DIR" "$ENTRY_FILE"
+xelatex -interaction=nonstopmode -output-directory="$OUT_DIR" "$ENTRY_FILE"
+echo "=== Done: $OUT_DIR/$ENTRY_BASE.pdf ==="
 
 
 

@@ -1,4 +1,4 @@
-\begin{thebibliography}{81}
+\begin{thebibliography}{74}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{#1}
 \expandafter\ifx\csname urlstyle\endcsname\relax\relax\else
@@ -19,12 +19,6 @@ Gao~Y, Xiong~Y, Gao~X, et~al.
 \newblock Retrieval-augmented generation for large language models: A
   survey\allowbreak[J].
 \newblock arXiv preprint arXiv:2312.10997, 2023.
-
-\bibitem[Ren\ et~al.(2024)Ren et~al.]{ref54}
-Ren~R, et~al.
-\newblock A comprehensive survey on retrieval-augmented generation for large
-  language models\allowbreak[J].
-\newblock arXiv preprint arXiv:2402.10955, 2024.
 
 \bibitem[Jiang\ et~al.(2025)Jiang, Zhang, Han, Wang, Wang, and Kraska]{ref16}
 Jiang~W, Zhang~S, Han~B, et~al.
@@ -197,12 +191,6 @@ Shrivastava~A, Li~P.
   Processing Systems (NeurIPS).
 \newblock 2014: 2321-2329.
 
-\bibitem[Liu\ et~al.(2024)Liu et~al.]{ref60}
-Liu~Y, et~al.
-\newblock Greedy search for approximate nearest neighbor: A
-  survey\allowbreak[J].
-\newblock ACM Computing Surveys, 2024, 56\penalty0 (5):\penalty0 1-39.
-
 \bibitem[Bruch\ et~al.(2024{\natexlab{a}})Bruch, Nardini, Ingber, and
   Liberty]{ref27}
 Bruch~S, Nardini~F~M, Ingber~A, et~al.
@@ -226,12 +214,6 @@ Zhan~J, Mao~J, Liu~Y, et~al.
 \newblock Optimizing dense retrieval model training with hard
   negatives\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
 \newblock 2021{\natexlab{a}}: 1503-1512.
-
-\bibitem[MacAvaney\ et~al.(2022)MacAvaney et~al.]{ref80}
-MacAvaney~S, et~al.
-\newblock Learning robust dense retrieval models from hard
-  negatives\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
-\newblock 2022: 43-52.
 
 \bibitem[Hofst{\"a}tter\ et~al.(2021)Hofst{\"a}tter et~al.]{ref63}
 Hofst{\"a}tter~S, et~al.
@@ -353,7 +335,7 @@ Robertson~S, et~al.
 
 \bibitem[Zhan\ et~al.(2021{\natexlab{c}})Zhan et~al.]{ref64}
 Zhan~J, et~al.
-\newblock Comparing score aggregation methods for document retrieval with
+\newblock Comparing score aggregation approaches for document retrieval with
   pretrained transformers\allowbreak[C]//\allowbreak{}Proceedings of ECIR.
 \newblock 2021{\natexlab{c}}: 150-163.
 
@@ -386,12 +368,6 @@ Guu~K, et~al.
   pre-training\allowbreak[C]//\allowbreak{}Proceedings of ICML.
 \newblock 2020: 3929-3938.
 
-\bibitem[Zhou\ et~al.(2023)Zhou et~al.]{ref75}
-Zhou~K, et~al.
-\newblock Filtering and decoding for retrieval-augmented
-  generation\allowbreak[C]//\allowbreak{}Proceedings of EMNLP.
-\newblock 2023: 12317-12331.
-
 \bibitem[Sachan\ et~al.(2022)Sachan, Lewis, Joshi, Aghajanyan, Yih, Pineau, and
   Zettlemoyer]{ref77}
 Sachan~D, Lewis~M, Joshi~M, et~al.
@@ -401,15 +377,9 @@ Sachan~D, Lewis~M, Joshi~M, et~al.
 
 \bibitem[Wang\ et~al.(2023{\natexlab{b}})Wang et~al.]{ref76}
 Wang~S, et~al.
-\newblock Self-instruct: Aligning language model with self generated
+\newblock Self-instruct: Aligning language models with self-generated
   instructions\allowbreak[C]//\allowbreak{}Proceedings of ACL.
 \newblock 2023{\natexlab{b}}: 13484-13508.
-
-\bibitem[Wang\ et~al.(2022)Wang et~al.]{ref79}
-Wang~Z, et~al.
-\newblock Learning listwise relationship in information
-  retrieval\allowbreak[C]//\allowbreak{}Proceedings of SIGIR.
-\newblock 2022: 2189-2194.
 
 \bibitem[Hu\ et~al.(2025)Hu, Cai, Dinh, Xie, Yue, Chen, and Ooi]{ref20}
 Hu~G, Cai~S, Dinh~T~T~A, et~al.
@@ -485,12 +455,6 @@ Kwon~W, Li~Z, Zhuang~S, et~al.
   Symposium on Operating Systems Principles (SOSP).
 \newblock 2023: 611-626.
 
-\bibitem[Sakar\ et~al.(2025)Sakar and Emekci]{ref4}
-Sakar~T, Emekci~H.
-\newblock Maximizing rag efficiency: A comparative analysis of rag
-  methods\allowbreak[J].
-\newblock Natural Language Processing, 2025, 31\penalty0 (1):\penalty0 1-25.
-
 \bibitem[Pogrebinsky\ et~al.(2025)Pogrebinsky, Carmel, and Kurland]{ref6}
 Pogrebinsky~I, Carmel~D, Kurland~O.
 \newblock Enhancing retrieval-augmented generation for text completion through
@@ -504,12 +468,6 @@ Ma~X, Pradeep~R, Nogueira~R, et~al.
   International ACM SIGIR Conference on Research and Development in Information
   Retrieval (SIGIR).
 \newblock 2022: 3187-3197.
-
-\bibitem[Lu\ et~al.(2022)Lu et~al.]{ref73}
-Lu~K, et~al.
-\newblock Understanding and improving lexical retrieval for zero-shot dense
-  retrieval\allowbreak[C]//\allowbreak{}Proceedings of ACL.
-\newblock 2022: 7670-7682.
 
 \bibitem[Chase\ et~al.(2005)Chase and Lev]{ref41}
 Chase~D, Lev~Y.

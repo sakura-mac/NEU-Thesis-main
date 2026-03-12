@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  2 MAR 2026 22:21
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.2.6)  10 MAR 2026 18:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1715,8 +1715,11 @@ ex
 )
 (c:/texlive/2025/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydec
 orations.pathreplacing.code.tex))
-(c:/texlive/2025/texmf-dist/tex/latex/pgfplots/pgfplots.sty
-(c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
+(c:/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzli
+brarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/texlive/2025/texmf-dist/tex/latex/pgfplots/pgfplots.sty (c:/texlive/2025/
+texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
 Package: pgfplots 2025/08/14 v1.18.2 Data Visualization (1.18.2)
 
 (c:/texlive/2025/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex
@@ -2295,9 +2298,9 @@ LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 
 
 ]
-Overfull \hbox (2.33537pt too wide) in paragraph at lines 27--39
-[]\TU/entextsf/m/n/12.045 Sparse approximate maximum inner product search (Spar
-se-AMIPS) is a core prim-
+Overfull \hbox (4.3243pt too wide) in paragraph at lines 28--43
+[]\TU/entextsf/m/n/12.045 High-dimensional sparse vector retrieval is a fundame
+ntal building block for learned
  []
 
 ) [3
@@ -2335,58 +2338,28 @@ Overfull \hbox (2.00807pt too wide) detected at line 86
  []
 
 [6]
-Overfull \hbox (2.00807pt too wide) detected at line 102
+Overfull \hbox (3.01126pt too wide) detected at line 104
+\TU/entextsf/m/n/12.045 5.10 
+ []
+
+
+Overfull \hbox (2.56427pt too wide) detected at line 108
+\TU/entextsf/m/n/12.045 5.11 
+ []
+
+
+Overfull \hbox (2.00807pt too wide) detected at line 109
 \TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 6\TU/SimSun(1)/b/n/15.05
 624 章  
  []
 
 [7]
-Overfull \hbox (2.00807pt too wide) detected at line 137
+Overfull \hbox (2.00807pt too wide) detected at line 146
 \TU/SimSun(1)/b/n/15.05624 第 \TU/entextrm/b/n/15.05624 7\TU/SimSun(1)/b/n/15.05
 624 章  
  []
 
-
-Overfull \hbox (2.84193pt too wide) detected at line 144
-\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 A  
- []
-
-
-Overfull \hbox (2.0112pt too wide) detected at line 145
-\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 B  
- []
-
-
-Overfull \hbox (2.84193pt too wide) detected at line 146
-\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 C  
- []
-
-
-Overfull \hbox (2.84193pt too wide) detected at line 147
-\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 D  
- []
-
-
-Overfull \hbox (2.0112pt too wide) detected at line 148
-\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 E  
- []
-
-
-Overfull \hbox (1.16576pt too wide) detected at line 149
-\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 F  
- []
-
-
-Overfull \hbox (3.68002pt too wide) detected at line 150
-\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 G  
- []
-
-[8]
-Overfull \hbox (3.68002pt too wide) detected at line 151
-\TU/SimSun(1)/b/n/15.05624 附 录 \TU/entextrm/b/n/15.05624 H  
- []
-
-)
+[8])
 \tf@toc=\write5
 \openout5 = `Thesis.toc'.
 
@@ -2472,9 +2445,9 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 
 ] [20] [21] [22]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 260.
+put line 265.
  [23] [24] [25] [26] [27]
-Overfull \hbox (4.83025pt too wide) in paragraph at lines 538--539
+Overfull \hbox (4.83025pt too wide) in paragraph at lines 544--545
 []\TU/entextsf/m/n/12.045 BEIR \TU/SimSun(2)/m/n/12.045 等 基 准 也 表 明 首 阶 段 检 索 与
  重 排 序 的 联 合 优 化 对 最 终 效 果 至 关 重 要$[]$。| 
  []
@@ -2505,14 +2478,14 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removed on input line 4.
 
 
-Overfull \hbox (83.85963pt too wide) in paragraph at lines 57--58
+Overfull \hbox (83.85963pt too wide) in paragraph at lines 117--118
  [][] 
  []
 
 [40
 
-] [41] [42] [43]
-Overfull \hbox (56.68523pt too wide) in paragraph at lines 233--239
+] [41] [42] [43] [44]
+Overfull \hbox (56.68523pt too wide) in paragraph at lines 295--301
 \TU/SimSun(2)/m/n/12.045 非 零 元；|  转 置 后 按 维 度 $\OML/ntxmi/m/it/12.045 j$ \TU/Si
 mSun(2)/m/n/12.045 收 集 \TU/entextsf/m/n/12.045 posting\TU/SimSun(2)/m/n/12.045 
 ，|  例 如 $\OML/ntxmi/m/it/12.045 j \U/ntxmia/m/it/12.045 = \OT1/lmr/m/n/12.045 0
@@ -2532,7 +2505,7 @@ xmi/m/it/12.045 ; \OT1/lmr/m/n/12.045 0\OML/ntxmi/m/it/12.045 :\OT1/lmr/m/n/12.
  []
 
 
-Overfull \hbox (38.91438pt too wide) in paragraph at lines 233--239
+Overfull \hbox (38.91438pt too wide) in paragraph at lines 295--301
 \TU/SimSun(2)/m/n/12.045 排 序 后 写 入 $[]\LMS/ntxsy/m/n/12.045 »\OT1/lmr/m/n/12.04
 5 0\LMS/ntxsy/m/n/12.045 ¼$ \TU/SimSun(2)/m/n/12.045 与 $[]\LMS/ntxsy/m/n/12.045
  »\OT1/lmr/m/n/12.045 0\LMS/ntxsy/m/n/12.045 ¼$\TU/SimSun(2)/m/n/12.045 。|  窗 口
@@ -2544,26 +2517,49 @@ r/m/n/12.045 0$\TU/SimSun(2)/m/n/12.045 ，| $[]\LMS/ntxsy/m/n/12.045 »\OT1/lmr
  []
 
 
-Overfull \hbox (3.47647pt too wide) in paragraph at lines 265--266
+Overfull \hbox (3.47647pt too wide) in paragraph at lines 327--328
  [][] 
  []
 
-[44] [45] [46]
-Overfull \hbox (2.005pt too wide) in paragraph at lines 462--471
+[45]
+Overfull \hbox (3.19359pt too wide) in paragraph at lines 392--396
+[]|\TU/SimSun(1)/b/n/12.045 （\TU/entextrm/b/n/12.045 1\TU/SimSun(1)/b/n/12.045 
+）| \TU/entextrm/b/n/12.045 SIMD \TU/SimSun(1)/b/n/12.045 累 加 内 核。|  \TU/SimSun(
+2)/m/n/12.045 对 单 窗 口 内 某 维 度 的 \TU/entextsf/m/n/12.045 posting \TU/SimSun(2)/m
+/n/12.045 段，|  将 \TU/lmtt/m/n/12.045 ids_[j][start:end]
+ []
+
+
+Overfull \hbox (8.07173pt too wide) in paragraph at lines 416--422
+[]\TU/lmtt/m/n/10.53937 auto cmp = [&q](int j1, int j2){ return fabs(q[j1]) > f
+abs(q[j2]);
+ []
+
+
+Overfull \hbox (15.4493pt too wide) in paragraph at lines 416--422
+\TU/lmtt/m/n/10.53937 for (int j : dims) { cumsum += fabs(q[j]); r++; if (cumsu
+m >= alpha
+ []
+
+[46]
+Package pgfplots info on input line 476: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+ [47] [48]
+Overfull \hbox (2.005pt too wide) in paragraph at lines 604--613
 []\TU/SimSun(2)/m/n/12.045 本 地 操 作  |（\TU/entextrm/m/sc/12.045 PushBottom\TU/Si
 mSun(2)/m/n/12.045 、| \TU/entextrm/m/sc/12.045 PopBottom\TU/SimSun(2)/m/n/12.04
 5 ）|  不 需 要 原 子 操 作，|  仅 在 窃 取 操 作  |（\TU/entextrm/m/sc/12.045 Steal-
  []
 
-[47]
-Overfull \hbox (26.79625pt too wide) in paragraph at lines 473--479
+
+Overfull \hbox (26.79625pt too wide) in paragraph at lines 615--621
 \TU/SimSun(2)/m/n/12.045 确 保 观 察 到 拥 有 者 最 新 完 成 的 \TU/entextrm/m/sc/12.045 Pus
 hBottom\TU/SimSun(2)/m/n/12.045 ；| \TU/entextsf/m/n/12.045 CAS \TU/SimSun(2)/m/
 n/12.045 成 功 时 使 用 \TU/lmtt/m/n/12.045 memory_order_release\TU/SimSun(2)/m/n/12
 .045 ，|
  []
 
-[48]) (./MyThesis/Chap_Experiment.tex [49]
+[49] [50] [51] [52] [53] [54]) (./MyThesis/Chap_Experiment.tex [55] [56]
 第\ \textrm {\textup {6}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2574,79 +2570,144 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
 (hyperref)                removed on input line 5.
 
-[50
+[57
 
-]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-[51]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 146.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\alpha' on input line 146.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 146.
-
+] [58]
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+[59]
+Overfull \hbox (17.27002pt too wide) in paragraph at lines 201--203
+[]\TU/SimSun(2)/m/n/12.045 为 了 全 面 评 估 算 法 在 不 同 参 数 配 置 下 的 综 合 表 现，|  我 们 在 \
+TU/entextsf/m/n/12.045 NQ-10M \TU/SimSun(2)/m/n/12.045 和 \TU/entextsf/m/n/12.04
+5 AntSparse-
+ []
 
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 176.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\lambda' on input line 176.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 176.
-
-[52]
-Package pgfplots info on input line 205: Using 'lua backend=false' for axis: xm
+Package pgfplots info on input line 220: Using 'lua backend=false' for axis: ym
 ode=log unsupported (yet).
- [53]
-LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
-(Font)              scaled to size 9.03374pt on input line 276.
-LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 276.
-LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 276.
-LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
-(Font)              scaled to size 9.03374pt on input line 276.
-LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 276.
-LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 276.
-LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
-(Font)              scaled to size 9.03374pt on input line 276.
- [54]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 376.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 376.
-
-[55] [56] [57] [58]
-Package pgfplots info on input line 595: Using 'lua backend=false' for axis: x 
+Package pgfplots info on input line 250: Using 'lua backend=false' for axis: ym
+ode=log unsupported (yet).
+Package pgfplots info on input line 299: Using 'lua backend=false' for axis: x 
 coord trafo unsupported.
-Package pgfplots info on input line 615: Using 'lua backend=false' for axis: xm
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 6.52437pt on input line 302.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 302.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 302.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 6.52437pt on input line 302.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 302.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 302.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 6.52437pt on input line 302.
+Package pgfplots info on input line 319: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+[60] [61] [62]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 405.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\alpha' on input line 405.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 405.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 458.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\lambda' on input line 458.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 458.
+
+[63]
+Package pgfplots info on input line 487: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
-Package pgfplots info on input line 624: Using 'lua backend=false' for axis: xm
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 496.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\alpha' on input line 496.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 496.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 496.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\lambda' on input line 496.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 496.
+
+Package pgfplots info on input line 526: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
- [59] [60] [61] [62] [63]) (./MyThesis/Chap_Conclusion.tex
-[64]
+Package pgfplots info on input line 554: Using 'lua backend=false' for axis: xm
+ode=log unsupported (yet).
+[64] [65]
+LaTeX Font Info:    Font shape `OML/ntxmi/m/it' will be
+(Font)              scaled to size 9.03374pt on input line 629.
+LaTeX Font Info:    Font shape `LMS/ntxsy/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 629.
+LaTeX Font Info:    Font shape `LMX/ntxexx/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxmia/m/it' will be
+(Font)              scaled to size 9.03374pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxsym/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxsyc/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 629.
+LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
+(Font)              scaled to size 9.03374pt on input line 629.
+ [66]
+Package pgfplots info on input line 697: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+Package pgfplots info on input line 723: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+ [67]
+Package pgfplots info on input line 762: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 775.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 775.
+
+[68] [69] [70]
+Package pgfplots info on input line 946: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+Package pgfplots info on input line 979: Using 'lua backend=false' for axis: x 
+coord trafo unsupported.
+Package pgfplots info on input line 1000: Using 'lua backend=false' for axis: x
+ coord trafo unsupported.
+ [71]
+Package pgfplots info on input line 1026: Using 'lua backend=false' for axis: x
+mode=log unsupported (yet).
+Package pgfplots info on input line 1036: Using 'lua backend=false' for axis: x
+mode=log unsupported (yet).
+ [72] [73] [74] [75] [76]) (./MyThesis/Chap_Conclusion.tex
+[77]
 第\ \textrm {\textup {7}}\,章
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2657,92 +2718,28 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                \kern 2.00792pt
 (hyperref)                removed on input line 4.
 
-[65
+[78
 
-] [66] [67] [68])) (./MyThesis/Appendix.tex [69]
-附录 A
-[70
-
-] [71]
-附录 B
-
-Overfull \hbox (25.77217pt too wide) in paragraph at lines 62--71
- [][] 
- []
-
-[72
-
-]
-附录 C
-[73
-
-]
-附录 D
-[74
-
-]
-附录 E
-
-Overfull \hbox (31.3369pt too wide) in paragraph at lines 112--114
-[]\TU/SimSun(2)/m/n/12.045 对 单 窗 口 内 某 维 度 的 \TU/entextrm/m/it/12.045 posting \
-TU/SimSun(2)/m/n/12.045 段，|  将 \TU/lmtt/m/n/12.045 ids_[j][start:end] \TU/SimSu
-n(2)/m/n/12.045 与 \TU/lmtt/m/n/12.045 vals_[j][start:end]
- []
-
-
-Overfull \hbox (39.6669pt too wide) in paragraph at lines 125--126
-[]\TU/SimSun(2)/m/n/12.045 对 查 询 向 量 非 零 维 度 按 $\LMS/ntxsy/m/n/12.045 j\OML/ntx
-mi/m/it/12.045 q[]\LMS/ntxsy/m/n/12.045 j$ \TU/SimSun(2)/m/n/12.045 降 序 选 取 前 $
-\OML/ntxmi/m/it/12.045 r \U/ntxmia/m/it/12.045 = \LMS/ntxsy/m/n/12.045 d\OML/nt
-xmi/m/it/12.045 ^^K \LMS/ntxsy/m/n/12.045 ^^A j\U/ntxmia/m/it/12.045 ^^@\LMS/nt
-xsy/m/n/12.045 ¹[]ºje$ \TU/SimSun(2)/m/n/12.045 维，|  可 使 用 \TU/lmtt/m/n/12.045 
-std::nth_element
- []
-
-
-Overfull \hbox (8.07173pt too wide) in paragraph at lines 128--131
-[]\TU/lmtt/m/n/10.53937 auto cmp = [&q](int j1, int j2){ return fabs(q[j1]) > f
-abs(q[j2]);
- []
-
-
-Overfull \hbox (8.07172pt too wide) in paragraph at lines 128--131
-\TU/lmtt/m/n/10.53937 std::nth_element(dims.begin(), dims.begin() + r, dims.end
-(), cmp); 
- []
-
-[75
-
-]
-附录 F
-[76
-
-]
-附录 G
-[77
-
-]
-附录 H
-) [78
-
-]
+] [79] [80] [81])) [82]
 
 Package fancyhdr Warning: \fancyfoot's `E' option without twoside option is use
 less.
 (fancyhdr)                Please consider using the `twoside' option on input l
-ine 74.
+ine 68.
 
 (Tmp/MyThesis/Thesis.bbl
-Underfull \hbox (badness 1448) in paragraph at lines 113--117
+Underfull \hbox (badness 1448) in paragraph at lines 107--111
 []\TU/entextsf/m/n/10.53937 Quinn D, Nouri M, Patel N, et al.  Accelerating ret
 rieval-augmented generation[C]//
  []
 
-[79
+[83
 
 
 
-] [80] [81] [82]) (./MyThesis/Backmatter.tex [83]) [84
+] [84] [85] [86]) (./MyThesis/Backmatter.tex [87] [88
+
+]) [89
 
 ]
 (Tmp/MyThesis/Thesis.aux)
@@ -2755,15 +2752,15 @@ L3 programming layer <2022/08/05>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `Thesis.out' has not changed.
-(rerunfilecheck)             Checksum: 5BC66C4FB69B45E97E93D594A8CAFBF9;22417.
+(rerunfilecheck)             Checksum: CC97A7922CAB444B2E26AD7D6E430119;22967.
  ) 
 Here is how much of TeX's memory you used:
- 52458 strings out of 468174
- 1264710 string characters out of 5436828
- 1710366 words of memory out of 5000000
- 80254 multiletter control sequences out of 15000+600000
- 725654 words of font info for 237 fonts, out of 8000000 for 9000
+ 52833 strings out of 468174
+ 1271037 string characters out of 5436828
+ 1748515 words of memory out of 5000000
+ 80629 multiletter control sequences out of 15000+600000
+ 732113 words of font info for 247 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 107i,17n,131p,1740b,2400s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 107i,18n,131p,1740b,2391s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on Tmp/MyThesis/Thesis.pdf (97 pages).
+Output written on Tmp/MyThesis/Thesis.pdf (102 pages).

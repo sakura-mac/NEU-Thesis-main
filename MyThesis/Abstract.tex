@@ -6,35 +6,39 @@
 \linespread{1.5}
 \zihao{-4}
 
-稀疏向量近似最大内积搜索（Sparse-AMIPS）是检索增强生成（RAG）系统中的关键环节。
-现有倒排索引方案仍面临冗余访存、空计算与多核负载不均衡等问题，
-限制了吞吐量与稳定性。本文提出 DyLB-IVF 并行检索系统，
-从索引布局、缓存友好优化与并行调度三方面协同改进：
+高维稀疏向量检索是学习型稀疏表示、问答检索与检索增强应用中的基础能力。
+现有基于倒排索引的稀疏检索方案仍面临冗余访存、空计算与多核负载不均衡等问题，
+限制了吞吐量与稳定性。本文围绕基于倒排索引的高维稀疏向量检索任务，设计并实现 DyLB-IVF 系统，
+从索引布局、缓存友好优化与并行调度三方面进行协同改进：
 首先，采用值存储倒排索引消除前向随机访问，并结合 SIMD 批量累加提升计算密度；
 其次，提出缓存友好的 Block-Partitioning 与自适应 L1 Mass Ratio Pruning（LMRP），
 减少无效维度扫描并提升缓存命中率；最后，设计细粒度分区与工作窃取调度机制，
 并通过增量式结果合并降低同步开销，实现多核负载均衡。
 实验结果表明，DyLB-IVF 在 NQ、SPLADE-FULL 与 RANDOM-5M 数据集上
-取得显著吞吐提升，单线程 QPS 最高提升 4.4$\times$，
-10 线程加速比达 9.2$\times$，同时保持较高召回率与稳定尾部延迟。
+取得显著吞吐提升，单线程 QPS 相比 BMP 块级剪枝基线提升约 6$\times$、
+相比 SEISMIC 提升约 4.2$\times$，
+16 线程多核效率 84.3\%，同时保持较高召回率与稳定尾部延迟。
 
-\keywords{稀疏向量检索; 倒排索引; SIMD; 工作窃取; 检索增强生成;}% 中文关键词
+\keywords{高维稀疏向量检索; 倒排索引; SIMD; 工作窃取; 并行检索;}% 中文关键词
 %-
 %-> 英文摘要
 %-
 \chapter{Abstract}\chaptermark{Abstract}% 摘要标题
 
-Sparse approximate maximum inner product search (Sparse-AMIPS) is a core
-primitive in retrieval-augmented generation (RAG) systems. Existing inverted-index
-solutions still suffer from redundant memory accesses, empty computations, and
-limited multi-core scalability. This thesis presents DyLB-IVF, a parallel sparse
-vector retrieval system with three key optimizations: (1) a value-storing inverted
+High-dimensional sparse vector retrieval is a fundamental building block for
+learned sparse representations, question answering, and retrieval-augmented
+applications. Existing inverted-index-based sparse retrieval systems still
+suffer from redundant memory accesses, empty computations, and limited multi-core
+scalability. This thesis studies high-dimensional sparse vector retrieval based
+on inverted indexes and presents DyLB-IVF, a parallel retrieval system with
+three key optimizations: (1) a value-storing inverted
 index that eliminates redundant forward lookups and enables SIMD batch accumulation;
 (2) cache-aware Block-Partitioning and adaptive L1 Mass Ratio Pruning (LMRP) to
 improve locality and reduce search space; and (3) a fine-grained work-stealing
 scheduler with incremental result merging to balance workloads. Experiments on NQ,
-SPLADE-FULL, and RANDOM-5M show that DyLB-IVF improves single-thread QPS by up to
-4.4$\times$, achieves 9.2$\times$ speedup at 10 threads, and maintains high recall
-across diverse data distributions.
+SPLADE-FULL, and RANDOM-5M show that DyLB-IVF achieves 6$\times$ single-thread QPS over
+Block-Max Pruning (BMP) and 约 4.2$\times$ over SEISMIC,
+with 84.3\% parallel efficiency at 16 threads,
+while maintaining high recall across diverse data distributions.
 
-\englishkeywords{sparse AMIPS; inverted index; SIMD; work stealing; retrieval-augmented generation;}
+\englishkeywords{high-dimensional sparse vector retrieval; inverted index; SIMD; work stealing; parallel retrieval;}
