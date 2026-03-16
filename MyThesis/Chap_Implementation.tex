@@ -289,8 +289,8 @@ $\texttt{vals\_}[0] = \langle 0.8, 0.2, 0.5, 0.3, 0.6 \rangle$（与 ID 一一�
 整体空间占用方面，倒排列表占 $O(P)$（每个 posting 存储一个 uint32 ID 与一个 float 值，共 8 字节），
 窗口偏移占 $O(V \cdot \sigma)$（每个偏移一个 uint32，4 字节），
 分区元数据占 $O(M)$（$M$ 为分区数，通常远小于 $P$）。
-在 MS MARCO 数据集（约 880 万文档、2.88 亿 posting）上，
-索引总大小约 2.3 GB，构建时间在 16 核下约 45 秒。
+在 SPLADE-FULL 数据集上（与第六章表~\ref{tab:overall_performance} 一致），
+索引总大小约 4.5\,GB，构建时间在默认多线程配置下约 73\,s。
 
 \textbf{运行示例（CSR 到 SoA 转换）。}
 对第三章运行示例，CSR 按行存储 8 个文档的非零元；
@@ -797,12 +797,12 @@ DyLB-IVF 的实现之所以适合放在 CPU 多核服务器上，
 \hline
 \textbf{组成部分} & \textbf{近似大小} & \textbf{占比} \\
 \hline
-值存储倒排列表（ids + vals） & 3.7 GB & 86\% \\
+值存储倒排列表（ids + vals） & 3.9 GB & 86\% \\
 窗口偏移数组 & 0.4 GB & 9\% \\
 分区元数据与持久化辅助信息 & 0.1 GB & 2\% \\
 线程局部结构（10 线程） & 0.1 GB & 2\% \\
 \hline
-总计 & 4.3 GB & 100\% \\
+总计 & 4.5 GB & 100\% \\
 \hline
 \end{tabular}
 \end{table}

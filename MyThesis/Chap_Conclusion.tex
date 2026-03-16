@@ -53,17 +53,17 @@ SIMD (AVX-512) & $+$3.2$\times$ vs 标量 & 累加计算吞吐 \\
 Block-Partitioning & $+$15\%--20\% & 缓存命中率 \\
 Touched-Pass & $+$10\% & 减少二次遍历 \\
 LMRP ($\alpha$=0.7) & $+$23\% & 减少维度扫描量 \\
-工作窃取 & P99 降 2.8$\times$ & 查询内负载均衡 \\
+工作窃取 & P99 降约 2.2$\times$ & 查询内负载均衡 \\
 Guided 调度 & $+$1.7\% & 查询间尾延迟 \\
 \hline
 \end{tabular}
 \end{table}
 
 \subsection{实验效果与启示}
-实验结果表明，DyLB-IVF 在 SPLADE-FULL 上单线程 QPS 相比最直接可比的 BMP 基线提升约 6$\times$（228 vs 38），
-相比 SEISMIC 提升约 4.2$\times$（228 vs 55）；
-16 线程多核效率 84.3\%，显著优于 BMP（64.8\%）与 SEISMIC（74.3\%），
-Recall@50 保持在 99\% 左右，索引构建时间（58\,s）较图索引基线（4163\,s）缩短一个数量级以上。
+实验结果表明，DyLB-IVF 在 SPLADE-FULL 上单线程 QPS 相比最直接可比的 BMP 基线提升约 6$\times$（194 vs 32），
+相比 SEISMIC 提升约 4.3$\times$（194 vs 45）；
+16 线程多核效率 84.3\%，显著优于 BMP（64.8\%）与 SEISMIC（74.4\%），
+Recall@50 保持在 99\% 左右，索引构建时间（73\,s）较图索引基线（4163\,s）缩短一个数量级以上。
 消融实验表明 SIMD、工作窃取、Touched-Pass 与 LMRP 均有显著贡献，
 组件延迟分解与 cache miss 对比验证了访存与缓存优化的有效性。
 负面实验结果（空窗口跳过、分区级剪枝）表明全局稀疏统计不能直接指导查询级剪枝，

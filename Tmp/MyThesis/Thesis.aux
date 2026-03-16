@@ -419,7 +419,7 @@
 \newlabel{fig:pareto_frontier}{{6.1}{61}{各算法在 NQ-10M 与 AntSparse-10M 数据集上的 Recall-QPS 权衡对比}{figure.caption.41}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces AntSparse-10M 上不同系统的构建时间与索引大小双轴对比（HNSW 因 OOM 未列出）}}{61}{figure.caption.42}\protected@file@percent }
 \newlabel{fig:build_size_dual}{{6.2}{61}{AntSparse-10M 上不同系统的构建时间与索引大小双轴对比（HNSW 因 OOM 未列出）}{figure.caption.42}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.3}综合部署成本评估}{62}{subsection.6.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.3}综合部署成本评估}{61}{subsection.6.2.3}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {6.4}{\ignorespaces 面向部署的综合成本对比}}{62}{table.caption.43}\protected@file@percent }
 \newlabel{tab:deploy_compare}{{6.4}{62}{面向部署的综合成本对比}{table.caption.43}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {6.3}参数敏感性分析}{63}{section.6.3}\protected@file@percent }
@@ -427,62 +427,62 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Recall@50 与 QPS 随 LMRP 比例 $\alpha $ 的变化（SPLADE-FULL）}}{63}{figure.caption.44}\protected@file@percent }
 \newlabel{fig:recall_alpha}{{6.3}{63}{Recall@50 与 QPS 随 LMRP 比例 $\alpha $ 的变化（SPLADE-FULL）}{figure.caption.44}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.3.2}Block 大小 $\lambda $}{63}{subsection.6.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.3}$\alpha $ 与 $\lambda $ 的联合影响}{63}{subsection.6.3.3}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {6.4}{\ignorespaces QPS 随 $\lambda $ 变化（SPLADE-FULL，单线程）}}{64}{figure.caption.45}\protected@file@percent }
 \newlabel{fig:lambda_sens}{{6.4}{64}{QPS 随 $\lambda $ 变化（SPLADE-FULL，单线程）}{figure.caption.45}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.3}$\alpha $ 与 $\lambda $ 的联合影响}{64}{subsection.6.3.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.5}{\ignorespaces $\alpha $ 与 $\lambda $ 组合对 QPS 和 Recall@50 的联合影响}}{65}{figure.caption.46}\protected@file@percent }
-\newlabel{fig:extra_alpha_lambda}{{6.5}{65}{$\alpha $ 与 $\lambda $ 组合对 QPS 和 Recall@50 的联合影响}{figure.caption.46}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.4}消融实验与并行扩展性}{65}{section.6.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6.5}{\ignorespaces SPLADE-FULL 上的消融实验（10 线程）}}{66}{table.caption.47}\protected@file@percent }
-\newlabel{tab:ablation}{{6.5}{66}{SPLADE-FULL 上的消融实验（10 线程）}{table.caption.47}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.5}{\ignorespaces $\alpha $ 与 $\lambda $ 组合对 QPS 和 Recall@50 的联合影响}}{64}{figure.caption.46}\protected@file@percent }
+\newlabel{fig:extra_alpha_lambda}{{6.5}{64}{$\alpha $ 与 $\lambda $ 组合对 QPS 和 Recall@50 的联合影响}{figure.caption.46}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}消融实验与并行扩展性}{64}{section.6.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.5}{\ignorespaces SPLADE-FULL 上的消融实验（10 线程）}}{65}{table.caption.47}\protected@file@percent }
+\newlabel{tab:ablation}{{6.5}{65}{SPLADE-FULL 上的消融实验（10 线程）}{table.caption.47}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.6}{\ignorespaces 多线程扩展性与 QPS 变化趋势（SPLADE-FULL）}}{66}{figure.caption.48}\protected@file@percent }
+\newlabel{fig:qps_threads}{{6.6}{66}{多线程扩展性与 QPS 变化趋势（SPLADE-FULL）}{figure.caption.48}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.4.1}组件延迟分解与缓存缺失分析}{66}{subsection.6.4.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.6}{\ignorespaces 多线程扩展性与 QPS 变化趋势（SPLADE-FULL）}}{67}{figure.caption.48}\protected@file@percent }
-\newlabel{fig:qps_threads}{{6.6}{67}{多线程扩展性与 QPS 变化趋势（SPLADE-FULL）}{figure.caption.48}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.2}跨数据分布鲁棒性}{66}{subsection.6.4.2}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {6.7}{\ignorespaces 单查询各阶段平均耗时占比（SPLADE-FULL，10 线程）}}{67}{figure.caption.49}\protected@file@percent }
 \newlabel{fig:latency_breakdown}{{6.7}{67}{单查询各阶段平均耗时占比（SPLADE-FULL，10 线程）}{figure.caption.49}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {6.8}{\ignorespaces L1/LLC cache miss 率对比（SPLADE-FULL，单线程）}}{67}{figure.caption.50}\protected@file@percent }
 \newlabel{fig:cache_miss}{{6.8}{67}{L1/LLC cache miss 率对比（SPLADE-FULL，单线程）}{figure.caption.50}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.2}跨数据分布鲁棒性}{67}{subsection.6.4.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.9}{\ignorespaces 不同数据分布下的鲁棒性结果（QPS，10 线程，$\alpha =0.7$）}}{68}{figure.caption.51}\protected@file@percent }
-\newlabel{fig:robustness}{{6.9}{68}{不同数据分布下的鲁棒性结果（QPS，10 线程，$\alpha =0.7$）}{figure.caption.51}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.3}不同 $k$ 值的性能分析}{68}{subsection.6.4.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.9}{\ignorespaces 不同数据分布下的鲁棒性结果（QPS，10 线程，$\alpha =0.7$）}}{67}{figure.caption.51}\protected@file@percent }
+\newlabel{fig:robustness}{{6.9}{67}{不同数据分布下的鲁棒性结果（QPS，10 线程，$\alpha =0.7$）}{figure.caption.51}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.3}不同 $k$ 值的性能分析}{67}{subsection.6.4.3}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {6.10}{\ignorespaces 不同 $k$ 下的 QPS 与 Recall@k（SPLADE-FULL，10 线程，$\alpha =0.7$）}}{68}{figure.caption.52}\protected@file@percent }
 \newlabel{fig:k_sensitivity}{{6.10}{68}{不同 $k$ 下的 QPS 与 Recall@k（SPLADE-FULL，10 线程，$\alpha =0.7$）}{figure.caption.52}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.4.4}索引构建性能分析}{68}{subsection.6.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.5}实际检索案例分析}{69}{section.6.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.5.1}多维度查询案例展示}{69}{subsection.6.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.5}实际检索案例分析}{68}{section.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5.1}多维度查询案例展示}{68}{subsection.6.5.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {6.6}{\ignorespaces 三类代表性查询案例（SPLADE-FULL）}}{69}{table.caption.53}\protected@file@percent }
 \newlabel{tab:case_queries}{{6.6}{69}{三类代表性查询案例（SPLADE-FULL）}{table.caption.53}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {6.7}{\ignorespaces LMRP 剪枝与候选集、Top-10 重合度（$\alpha =0.7$）}}{69}{table.caption.54}\protected@file@percent }
 \newlabel{tab:case_lmrp}{{6.7}{69}{LMRP 剪枝与候选集、Top-10 重合度（$\alpha =0.7$）}{table.caption.54}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.5.2}长尾查询并行调度轨迹分析}{69}{subsection.6.5.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.11}{\ignorespaces 重查询在 4 线程下的执行时间线（示意：窃取后尾延迟由 118ms 降至 42ms）}}{70}{figure.caption.55}\protected@file@percent }
-\newlabel{fig:gantt_heavy}{{6.11}{70}{重查询在 4 线程下的执行时间线（示意：窃取后尾延迟由 118ms 降至 42ms）}{figure.caption.55}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.5.3}适用边界与局限性分析}{70}{subsection.6.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.11}{\ignorespaces 重查询在 4 线程下的执行时间线（示意：窃取后尾延迟由 118ms 降至 42ms）}}{69}{figure.caption.55}\protected@file@percent }
+\newlabel{fig:gantt_heavy}{{6.11}{69}{重查询在 4 线程下的执行时间线（示意：窃取后尾延迟由 118ms 降至 42ms）}{figure.caption.55}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5.3}适用边界与局限性分析}{69}{subsection.6.5.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {6.6}系统调优与扩展实验}{70}{section.6.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.6.1}指令集与预取的影响}{70}{subsection.6.6.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.12}{\ignorespaces 不同 SIMD 配置下的 QPS 对比（SPLADE-FULL，单线程）}}{71}{figure.caption.56}\protected@file@percent }
-\newlabel{fig:simd_bar}{{6.12}{71}{不同 SIMD 配置下的 QPS 对比（SPLADE-FULL，单线程）}{figure.caption.56}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.6.2}内存分配器对比}{71}{subsection.6.6.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.12}{\ignorespaces 不同 SIMD 配置下的 QPS 对比（SPLADE-FULL，单线程）}}{70}{figure.caption.56}\protected@file@percent }
+\newlabel{fig:simd_bar}{{6.12}{70}{不同 SIMD 配置下的 QPS 对比（SPLADE-FULL，单线程）}{figure.caption.56}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6.2}内存分配器对比}{70}{subsection.6.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6.3}增量合并频率的 U 型权衡}{70}{subsection.6.6.3}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {6.13}{\ignorespaces 内存分配器对建库时间与 QPS 的影响（SPLADE-FULL）}}{71}{figure.caption.57}\protected@file@percent }
 \newlabel{fig:allocator}{{6.13}{71}{内存分配器对建库时间与 QPS 的影响（SPLADE-FULL）}{figure.caption.57}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.6.3}增量合并频率的 U 型权衡}{71}{subsection.6.6.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.14}{\ignorespaces 合并频率 $F$ 的 U 型权衡：$F$=4--16 时 QPS 与 P99 均取得较优折中}}{72}{figure.caption.58}\protected@file@percent }
-\newlabel{fig:merge_u}{{6.14}{72}{合并频率 $F$ 的 U 型权衡：$F$=4--16 时 QPS 与 P99 均取得较优折中}{figure.caption.58}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.6.4}长时运行稳定性}{72}{subsection.6.6.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.6.5}检索系统设计理念对比}{72}{subsection.6.6.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.14}{\ignorespaces 合并频率 $F$ 的 U 型权衡：$F$=4--16 时 QPS 与 P99 均取得较优折中}}{71}{figure.caption.58}\protected@file@percent }
+\newlabel{fig:merge_u}{{6.14}{71}{合并频率 $F$ 的 U 型权衡：$F$=4--16 时 QPS 与 P99 均取得较优折中}{figure.caption.58}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6.4}长时运行稳定性}{71}{subsection.6.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6.5}检索系统设计理念对比}{71}{subsection.6.6.5}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {6.8}{\ignorespaces 检索系统设计理念定性对比}}{72}{table.caption.59}\protected@file@percent }
 \newlabel{tab:system_compare}{{6.8}{72}{检索系统设计理念定性对比}{table.caption.59}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.7}总结与讨论}{73}{section.6.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.7.1}统计与可重复性}{73}{subsection.6.7.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.7.2}多线程与 LMRP 的联合扩展趋势}{73}{subsection.6.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.7}总结与讨论}{72}{section.6.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7.1}统计与可重复性}{72}{subsection.6.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7.2}多线程与 LMRP 的联合扩展趋势}{72}{subsection.6.7.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.15}{\ignorespaces 不同 LMRP 比例 $\alpha $ 下，QPS 与 Recall@50 随多线程扩展的联合趋势}}{73}{figure.caption.60}\protected@file@percent }
+\newlabel{fig:qps_alpha_threads}{{6.15}{73}{不同 LMRP 比例 $\alpha $ 下，QPS 与 Recall@50 随多线程扩展的联合趋势}{figure.caption.60}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.7.3}整体性能与机理分析}{73}{subsection.6.7.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.7.4}参数与成本权衡}{73}{subsection.6.7.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.15}{\ignorespaces 不同 LMRP 比例 $\alpha $ 下，QPS 与 Recall@50 随多线程扩展的联合趋势}}{74}{figure.caption.60}\protected@file@percent }
-\newlabel{fig:qps_alpha_threads}{{6.15}{74}{不同 LMRP 比例 $\alpha $ 下，QPS 与 Recall@50 随多线程扩展的联合趋势}{figure.caption.60}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.7.5}消融与扩展性启示}{75}{subsection.6.7.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7.5}消融与扩展性启示}{74}{subsection.6.7.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.7.6}鲁棒性与部署意义}{75}{subsection.6.7.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.7.7}局限与未来工作}{76}{subsection.6.7.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7.7}局限与未来工作}{75}{subsection.6.7.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.7.8}小结}{76}{subsection.6.7.8}\protected@file@percent }
 \@writefile{toc}{\contentsline {chapter}{\numberline {第\ \textrm  {\textup  {7}}\,章\hspace  {.3em}}总结与展望}{77}{chapter.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10.0pt}}

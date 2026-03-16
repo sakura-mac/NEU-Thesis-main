@@ -1,0 +1,64 @@
+%---------------------------------------------------------------------------%
+%->> 主入口：在本文件夹内编译，工作目录即本文件夹（可整体移出独立使用）
+%---------------------------------------------------------------------------%
+\documentclass[fontset=windows]{Style/neuthesis}%
+
+\usepackage[bibtex,myhdr,table,list,geometry,math]{Style/artratex}
+\usepackage{Style/artracom}%
+\usepackage{amssymb}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,decorations.pathreplacing,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\def\alltex{}
+\begin{document}
+
+{
+  \titlecontents{chapter}
+  [1.55cm]
+  {\vspace{-1.2ex}\bf\large}
+  {\contentslabel{3em}}
+  {\hspace*{-3em}}
+  {
+    \mytitlerule
+    \chapterPageNumber
+    \contentspage
+  }
+  \titlecontents{section}
+  [1.4cm]
+  {\vspace{-0.8ex}\songti\normalsize}
+  {\contentslabel{1.5em}}{}
+  {\titlerule*[0.3pc]{\raisebox{0.5ex}{.}}\contentspage}
+
+  \titlecontents{subsection}
+  [2.6cm]{\vspace{-1.2ex}\songti}
+  {\contentslabel{2.5em}}{}
+  {\titlerule*[0.3pc]{\raisebox{0.5ex}{.}}\contentspage}
+}
+
+\frontmatter
+\input{Frontpages}
+\input{Abstract}
+
+{
+  \begingroup
+  \let\cleardoublepage\clearpage
+  \setcounter{tocdepth}{2}
+  \tableofcontents
+  \endgroup
+  \linespread{1.5}
+}
+
+\mainmatter
+\linespread{1.4}
+\zihao{-4}
+\input{Mainmatter}
+
+\backmatter
+\intotoc{\bibname}
+\bibliography{Biblio/ref}
+\input{Backmatter}
+
+\end{document}

@@ -114,34 +114,34 @@
 \contentsline {section}{\numberline {6.2}整体性能结果}{59}{section.6.2}%
 \contentsline {subsection}{\numberline {6.2.1}查询效率与精度的综合权衡分析}{60}{subsection.6.2.1}%
 \contentsline {subsection}{\numberline {6.2.2}极端稀疏场景下的时空开销}{60}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {6.2.3}综合部署成本评估}{62}{subsection.6.2.3}%
+\contentsline {subsection}{\numberline {6.2.3}综合部署成本评估}{61}{subsection.6.2.3}%
 \contentsline {section}{\numberline {6.3}参数敏感性分析}{63}{section.6.3}%
 \contentsline {subsection}{\numberline {6.3.1}LMRP 比例 $\alpha $}{63}{subsection.6.3.1}%
 \contentsline {subsection}{\numberline {6.3.2}Block 大小 $\lambda $}{63}{subsection.6.3.2}%
-\contentsline {subsection}{\numberline {6.3.3}$\alpha $ 与 $\lambda $ 的联合影响}{64}{subsection.6.3.3}%
-\contentsline {section}{\numberline {6.4}消融实验与并行扩展性}{65}{section.6.4}%
+\contentsline {subsection}{\numberline {6.3.3}$\alpha $ 与 $\lambda $ 的联合影响}{63}{subsection.6.3.3}%
+\contentsline {section}{\numberline {6.4}消融实验与并行扩展性}{64}{section.6.4}%
 \contentsline {subsection}{\numberline {6.4.1}组件延迟分解与缓存缺失分析}{66}{subsection.6.4.1}%
-\contentsline {subsection}{\numberline {6.4.2}跨数据分布鲁棒性}{67}{subsection.6.4.2}%
-\contentsline {subsection}{\numberline {6.4.3}不同 $k$ 值的性能分析}{68}{subsection.6.4.3}%
+\contentsline {subsection}{\numberline {6.4.2}跨数据分布鲁棒性}{66}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}不同 $k$ 值的性能分析}{67}{subsection.6.4.3}%
 \contentsline {subsection}{\numberline {6.4.4}索引构建性能分析}{68}{subsection.6.4.4}%
-\contentsline {section}{\numberline {6.5}实际检索案例分析}{69}{section.6.5}%
-\contentsline {subsection}{\numberline {6.5.1}多维度查询案例展示}{69}{subsection.6.5.1}%
+\contentsline {section}{\numberline {6.5}实际检索案例分析}{68}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}多维度查询案例展示}{68}{subsection.6.5.1}%
 \contentsline {subsection}{\numberline {6.5.2}长尾查询并行调度轨迹分析}{69}{subsection.6.5.2}%
-\contentsline {subsection}{\numberline {6.5.3}适用边界与局限性分析}{70}{subsection.6.5.3}%
+\contentsline {subsection}{\numberline {6.5.3}适用边界与局限性分析}{69}{subsection.6.5.3}%
 \contentsline {section}{\numberline {6.6}系统调优与扩展实验}{70}{section.6.6}%
 \contentsline {subsection}{\numberline {6.6.1}指令集与预取的影响}{70}{subsection.6.6.1}%
-\contentsline {subsection}{\numberline {6.6.2}内存分配器对比}{71}{subsection.6.6.2}%
-\contentsline {subsection}{\numberline {6.6.3}增量合并频率的 U 型权衡}{71}{subsection.6.6.3}%
-\contentsline {subsection}{\numberline {6.6.4}长时运行稳定性}{72}{subsection.6.6.4}%
-\contentsline {subsection}{\numberline {6.6.5}检索系统设计理念对比}{72}{subsection.6.6.5}%
-\contentsline {section}{\numberline {6.7}总结与讨论}{73}{section.6.7}%
-\contentsline {subsection}{\numberline {6.7.1}统计与可重复性}{73}{subsection.6.7.1}%
-\contentsline {subsection}{\numberline {6.7.2}多线程与 LMRP 的联合扩展趋势}{73}{subsection.6.7.2}%
+\contentsline {subsection}{\numberline {6.6.2}内存分配器对比}{70}{subsection.6.6.2}%
+\contentsline {subsection}{\numberline {6.6.3}增量合并频率的 U 型权衡}{70}{subsection.6.6.3}%
+\contentsline {subsection}{\numberline {6.6.4}长时运行稳定性}{71}{subsection.6.6.4}%
+\contentsline {subsection}{\numberline {6.6.5}检索系统设计理念对比}{71}{subsection.6.6.5}%
+\contentsline {section}{\numberline {6.7}总结与讨论}{72}{section.6.7}%
+\contentsline {subsection}{\numberline {6.7.1}统计与可重复性}{72}{subsection.6.7.1}%
+\contentsline {subsection}{\numberline {6.7.2}多线程与 LMRP 的联合扩展趋势}{72}{subsection.6.7.2}%
 \contentsline {subsection}{\numberline {6.7.3}整体性能与机理分析}{73}{subsection.6.7.3}%
 \contentsline {subsection}{\numberline {6.7.4}参数与成本权衡}{73}{subsection.6.7.4}%
-\contentsline {subsection}{\numberline {6.7.5}消融与扩展性启示}{75}{subsection.6.7.5}%
+\contentsline {subsection}{\numberline {6.7.5}消融与扩展性启示}{74}{subsection.6.7.5}%
 \contentsline {subsection}{\numberline {6.7.6}鲁棒性与部署意义}{75}{subsection.6.7.6}%
-\contentsline {subsection}{\numberline {6.7.7}局限与未来工作}{76}{subsection.6.7.7}%
+\contentsline {subsection}{\numberline {6.7.7}局限与未来工作}{75}{subsection.6.7.7}%
 \contentsline {subsection}{\numberline {6.7.8}小结}{76}{subsection.6.7.8}%
 \contentsline {chapter}{\numberline {第\ \textrm {\textup {7}}\,章\hspace {.3em}}总结与展望}{77}{chapter.7}%
 \contentsline {section}{\numberline {7.1}工作总结}{77}{section.7.1}%

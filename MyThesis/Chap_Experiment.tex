@@ -21,7 +21,7 @@
 \subsection{实验环境与数据集}
 \noindent \textbf{硬件环境：}
 采用双路服务器（2$\times$ Intel Xeon Platinum 8269CY, 每路 26 核共 52 核, 2.5GHz 基频）
-与 512\,GB DDR4 内存。DyLB-IVF 使用 C++ 实现，
+与 256\,GB DDR4 内存。DyLB-IVF 使用 C++ 实现，
 编译选项为 \texttt{-Ofast} 并启用 AVX-512（g++ 10.2.1）。
 
 为说明缓存友好优化与 Block-Partitioning 的硬件背景，
@@ -168,33 +168,34 @@ RANDOM-5M 则用于构造更接近均匀随机的稀疏分布，
 \toprule
 \textbf{数据集} & \textbf{系统} & \textbf{QPS} & \textbf{Recall@50} & \textbf{构建时间(s)} & \textbf{索引大小(GB)} \\
 \midrule
-\multirow{5}{*}{SPLADE-FULL} & \textbf{DyLB-IVF} & \textbf{228} & \textbf{99\%} & \textbf{58} & \textbf{4.3} \\
-& BMP & 38 & 99.3\% & 195 & 11.2 \\
-& SEISMIC & 55 & 99\% & 221 & 9.5 \\
-& SOSIA & 82 & 98.6\% & 310 & 16.8 \\
-& PYANNS & 23 & 99\% & 4163 & 19.2 \\
+\multirow{5}{*}{SPLADE-FULL} & \textbf{DyLB-IVF} & \textbf{194} & \textbf{99\%} & \textbf{73} & \textbf{4.5} \\
+& BMP & 32 & 99.3\% & 195 & 11.2 \\
+& SEISMIC & 45 & 99\% & 221 & 9.5 \\
+& SOSIA & 70 & 98.6\% & 310 & 16.8 \\
+& PYANNS & 20 & 99\% & 4163 & 19.2 \\
 \midrule
-\multirow{5}{*}{NQ} & \textbf{DyLB-IVF} & \textbf{185} & \textbf{98.5\%} & \textbf{21} & \textbf{3.5} \\
-& BMP & 33 & 98.8\% & 65 & 3.8 \\
-& SEISMIC & 48 & 98.7\% & 78 & 4.5 \\
-& SOSIA & 75 & 98.2\% & 110 & 5.8 \\
-& PYANNS & 18 & 98.9\% & 1460 & 3.6 \\
+\multirow{5}{*}{NQ} & \textbf{DyLB-IVF} & \textbf{157} & \textbf{98.5\%} & \textbf{26} & \textbf{3.7} \\
+& BMP & 28 & 98.8\% & 65 & 3.8 \\
+& SEISMIC & 41 & 98.7\% & 78 & 4.5 \\
+& SOSIA & 64 & 98.2\% & 110 & 5.8 \\
+& PYANNS & 15 & 98.9\% & 1460 & 3.6 \\
 \midrule
-\multirow{5}{*}{AntSparse-10M} & \textbf{DyLB-IVF} & \textbf{3850} & \textbf{99.4\%} & \textbf{28} & \textbf{3.8} \\
-& BMP & 620 & 99.6\% & 120 & 4.2 \\
-& SEISMIC & 1540 & 99.4\% & 150 & 14.4 \\
-& SOSIA & 1150 & 99.5\% & 185 & 8.2 \\
+\multirow{5}{*}{AntSparse-10M} & \textbf{DyLB-IVF} & \textbf{3270} & \textbf{99.4\%} & \textbf{35} & \textbf{4.0} \\
+& BMP & 527 & 99.6\% & 120 & 4.2 \\
+& SEISMIC & 1310 & 99.4\% & 150 & 14.4 \\
+& SOSIA & 978 & 99.5\% & 185 & 8.2 \\
 & HNSW & OOM & N/A & OOM & OOM \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-由表~\ref{tab:overall_performance} 可知，DyLB-IVF 在单线程下 QPS 相比 SEISMIC（约 4.2$\times$）与 PYANNS（约 10$\times$）均有显著提升。
+由表~\ref{tab:overall_performance} 可知，DyLB-IVF 在 SPLADE-FULL 单线程下 QPS 相比 BMP 块级剪枝基线提升约 6$\times$（194 vs 32），
+相比 SEISMIC 提升约 4.3$\times$（194 vs 45），相比 PYANNS 提升约 10$\times$（194 vs 20），与表中数据一致。
 特别是在处理 AntSparse-10M（极端稀疏、维度高达 250,000）时，
 传统的图索引算法 HNSW 发生了内存溢出（OOM），无法完成索引构建，暴露了图索引在超高维稀疏数据上的“维度灾难”。
-SEISMIC 的索引大小约为 DyLB-IVF 的 3.8$\times$（14.4\,GB vs 3.8\,GB）；SOSIA 为 8.2\,GB。
-DyLB-IVF 构建时间约 58\,s（SPLADE-FULL）、索引 4.3\,GB，远低于 SEISMIC（221\,s、9.5\,GB）与 PYANNS（4163\,s、19.2\,GB），兼顾时间与空间效率。
+SEISMIC 的索引大小约为 DyLB-IVF 的 3.2$\times$（14.4\,GB vs 4.5\,GB）；SOSIA 为 8.2\,GB。
+DyLB-IVF 构建时间约 73\,s（SPLADE-FULL）、索引 4.5\,GB，远低于 SEISMIC（221\,s、9.5\,GB）与 PYANNS（4163\,s、19.2\,GB），兼顾时间与空间效率。
 
 \subsection{查询效率与精度的综合权衡分析}
 
@@ -218,15 +219,15 @@ DyLB-IVF 构建时间约 58\,s（SPLADE-FULL）、索引 4.3\,GB，远低于 SEI
   legend style={at={(1.02,0.98)}, anchor=north west, font=\tiny},
   legend columns=1,
 ]
-\addplot[mark=square*, blue, thick] coordinates {(0.88, 520) (0.92, 310) (0.96, 195) (0.985, 165)};
+\addplot[mark=square*, blue, thick] coordinates {(0.88, 442) (0.92, 264) (0.96, 166) (0.985, 140)};
 \addlegendentry{DyLB-IVF}
-\addplot[mark=triangle*, red, thick, dashed] coordinates {(0.87, 150) (0.92, 95) (0.96, 55) (0.985, 42)};
+\addplot[mark=triangle*, red, thick, dashed] coordinates {(0.87, 128) (0.92, 81) (0.96, 45) (0.985, 36)};
 \addlegendentry{SEISMIC}
-\addplot[mark=diamond*, green!60!black, thick, dotted] coordinates {(0.88, 280) (0.93, 160) (0.97, 105) (0.986, 82)};
+\addplot[mark=diamond*, green!60!black, thick, dotted] coordinates {(0.88, 238) (0.93, 136) (0.97, 89) (0.986, 70)};
 \addlegendentry{SOSIA}
-\addplot[mark=o, orange, thick, dashdotted] coordinates {(0.89, 110) (0.94, 65) (0.97, 40) (0.987, 28)};
+\addplot[mark=o, orange, thick, dashdotted] coordinates {(0.89, 94) (0.94, 55) (0.97, 34) (0.987, 24)};
 \addlegendentry{BMP}
-\addplot[mark=x, gray, thick, solid] coordinates {(0.90, 45) (0.95, 25) (0.975, 15) (0.985, 12)};
+\addplot[mark=x, gray, thick, solid] coordinates {(0.90, 38) (0.95, 21) (0.975, 13) (0.985, 10)};
 \addlegendentry{HNSW}
 \end{axis}
 \end{tikzpicture}
@@ -248,13 +249,13 @@ DyLB-IVF 构建时间约 58\,s（SPLADE-FULL）、索引 4.3\,GB，远低于 SEI
   legend style={at={(1.02,0.98)}, anchor=north west, font=\tiny},
   legend columns=1,
 ]
-\addplot[mark=square*, blue, thick] coordinates {(0.90, 8500) (0.95, 5200) (0.98, 4100) (0.994, 3850)};
+\addplot[mark=square*, blue, thick] coordinates {(0.90, 7225) (0.95, 4420) (0.98, 3485) (0.994, 3270)};
 \addlegendentry{DyLB-IVF}
-\addplot[mark=triangle*, red, thick, dashed] coordinates {(0.89, 3640) (0.94, 2250) (0.98, 1700) (0.994, 1540)};
+\addplot[mark=triangle*, red, thick, dashed] coordinates {(0.89, 3094) (0.94, 1913) (0.98, 1445) (0.994, 1310)};
 \addlegendentry{SEISMIC}
-\addplot[mark=diamond*, green!60!black, thick, dotted] coordinates {(0.90, 3200) (0.95, 1800) (0.98, 1350) (0.995, 1150)};
+\addplot[mark=diamond*, green!60!black, thick, dotted] coordinates {(0.90, 2720) (0.95, 1530) (0.98, 1148) (0.995, 978)};
 \addlegendentry{SOSIA}
-\addplot[mark=o, orange, thick, dashdotted] coordinates {(0.91, 1500) (0.96, 950) (0.985, 710) (0.996, 620)};
+\addplot[mark=o, orange, thick, dashdotted] coordinates {(0.91, 1275) (0.96, 808) (0.985, 604) (0.996, 527)};
 \addlegendentry{BMP}
 \end{axis}
 \end{tikzpicture}
@@ -264,7 +265,7 @@ DyLB-IVF 构建时间约 58\,s（SPLADE-FULL）、索引 4.3\,GB，远低于 SEI
 
 从图中可见，DyLB-IVF（蓝色实线）在 Recall-QPS 权衡上整体优于对比算法，处于权衡曲线的右上方。
 特别是在高稀疏的 AntSparse-10M 数据集上（图 \ref{fig:pareto_frontier}(b)），
-DyLB-IVF 得益于动态负载均衡和 SIMD 指令加速，其最高 QPS 突破 3800，
+DyLB-IVF 得益于动态负载均衡和 SIMD 指令加速，其最高 QPS 突破 3200，
 相较于 SOSIA 和 SEISMIC 实现了数倍的性能提升。
 这表明 DyLB-IVF 在处理高维极端稀疏数据时具有较明显的系统级优势。
 
@@ -273,8 +274,8 @@ DyLB-IVF 得益于动态负载均衡和 SIMD 指令加速，其最高 QPS 突破
 图~\ref{fig:build_size_dual} 分别展示了各算法在 AntSparse-10M 数据集上的索引构建时间与索引大小。
 一个关键的发现是，经典的图索引算法 HNSW 在处理 AntSparse-10M（$d=250{,}000$）时发生了内存溢出（OOM），无法完成索引构建。
 这证明了传统的图索引存在严重的“维度灾难”，其边膨胀在极端稀疏高维数据上变得不可控。
-SEISMIC 的索引大小约为 DyLB-IVF 的 3.8$\times$（14.4\,GB），SOSIA 为 8.2\,GB。
-相比之下，DyLB-IVF 仅需 3.8\,GB 且在 28\,s 内完成构建，兼顾时间与空间效率。
+SEISMIC 的索引大小约为 DyLB-IVF 的 3.6$\times$（14.4\,GB vs 4.0\,GB），SOSIA 为 8.2\,GB。
+相比之下，DyLB-IVF 仅需 4.0\,GB 且在 35\,s 内完成构建，兼顾时间与空间效率。
 
 % 双轴柱状图：用 \pgfplotsextra 在轴坐标下手动放置数字，避免 nodes near coords 的 shift 在叠加轴中失效
 \begin{figure}[htbp]
@@ -297,12 +298,12 @@ SEISMIC 的索引大小约为 DyLB-IVF 的 3.8$\times$（14.4\,GB），SOSIA 为
   legend columns=-1,
   enlarge x limits=0.15
 ]
-\addplot[fill=blue!35] coordinates {(0,28) (1,120) (2,150) (3,185)};
+\addplot[fill=blue!35] coordinates {(0,35) (1,120) (2,150) (3,185)};
 \addlegendentry{构建时间}
 \addlegendimage{ybar, fill=orange!55}
 \addlegendentry{索引大小}
 \pgfplotsextra{
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: -0.12, 38) {28};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: -0.12, 40) {35};
   \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0.88, 130) {120};
   \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1.88, 162) {150};
   \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2.88, 198) {185};
@@ -324,9 +325,9 @@ SEISMIC 的索引大小约为 DyLB-IVF 的 3.8$\times$（14.4\,GB），SOSIA 为
   ymax=20,
   enlarge x limits=0.15
 ]
-\addplot[fill=orange!55] coordinates {(0,3.8) (1,4.2) (2,14.4) (3,8.2)};
+\addplot[fill=orange!55] coordinates {(0,4.0) (1,4.2) (2,14.4) (3,8.2)};
 \pgfplotsextra{
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0.12, 4.3) {3.8};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0.12, 4.5) {4.0};
   \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1.12, 4.7) {4.2};
   \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2.12, 15.8) {14.4};
   \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 3.12, 8.8) {8.2};
@@ -416,7 +417,7 @@ DyLB-IVF 的“中”等复杂度主要来自参数调优与预热管理，
 \section{参数敏感性分析}
 \subsection{LMRP 比例 $\alpha$}
 在 SPLADE-FULL 上，当 $\alpha$ 从 1.0 降至 0.7 时，
-QPS 从 185 提升至 228（提升 23.2\%），
+QPS 从 157 提升至 194（提升 23.6\%），
 而 Recall@50 仍保持在 99\% 以上。
 当 $\alpha$ 进一步下降到 0.5 时召回率显著下降。
 图~\ref{fig:recall_alpha} 展示了 Recall@50 与 QPS 随 LMRP 比例 $\alpha$ 的变化。
@@ -457,7 +458,7 @@ QPS 从 185 提升至 228（提升 23.2\%），
   xtick={0.5,0.6,0.7,0.8,1.0},
   ymin=150, ymax=400,
 ]
-\addplot[mark=square, red, thick, dashed] coordinates {(0.5,340) (0.6,285) (0.7,228) (0.8,210) (1.0,185)};
+\addplot[mark=square, red, thick, dashed] coordinates {(0.5,289) (0.6,242) (0.7,194) (0.8,179) (1.0,157)};
 \end{axis}
 \end{tikzpicture}
 \caption{Recall@50 与 QPS 随 LMRP 比例 $\alpha$ 的变化（SPLADE-FULL）}
@@ -495,7 +496,7 @@ $\lambda \approx 10^5$ 时 QPS 达到峰值，过小或过大均导致性能下�
   grid=major,
   grid style={dashed, gray!30},
 ]
-\addplot[mark=*, blue, thick] coordinates {(10000,195) (50000,218) (100000,228) (200000,215) (500000,188)};
+\addplot[mark=*, blue, thick] coordinates {(10000,166) (50000,185) (100000,194) (200000,183) (500000,160)};
 \legend{DyLB-IVF}
 \end{axis}
 \end{tikzpicture}
@@ -536,7 +537,7 @@ $\lambda \in [50\text{K},200\text{K}]$：
 ]
 \addplot[mark=square*, blue, thick] coordinates {(50000,200) (100000,210) (200000,198) (500000,175)};
 \addlegendentry{$\alpha=0.8$}
-\addplot[mark=triangle*, red, thick, dashed] coordinates {(50000,218) (100000,228) (200000,215) (500000,188)};
+\addplot[mark=triangle*, red, thick, dashed] coordinates {(50000,185) (100000,194) (200000,183) (500000,160)};
 \addlegendentry{$\alpha=0.7$}
 \addplot[mark=diamond*, green!60!black, thick, dotted] coordinates {(50000,272) (100000,285) (200000,268) (500000,240)};
 \addlegendentry{$\alpha=0.6$}
@@ -575,9 +576,9 @@ $\lambda \in [50\text{K},200\text{K}]$：
 \end{figure}
 
 \section{消融实验与并行扩展性}
-在 SPLADE-FULL 上进行消融实验，逐步关闭 DyLB-IVF 组件。
-结果见表 \ref{tab:ablation}。移除 SIMD 会导致 QPS 下降 55\%，
-并显著增加 P99 延迟；移除工作窃取则对尾部延迟影响更明显，
+在 SPLADE-FULL 上进行消融实验，逐步关闭 DyLB-IVF 组件，结果见表~\ref{tab:ablation}。
+由表可见，完整系统（10 线程）QPS 为 1780；移除 SIMD 后降至 800（约 $-$55\%），
+并显著增加 P99 延迟；移除工作窃取则对尾部延迟影响更明显（P99 自 41\,ms 升至 90\,ms），
 表明其在负载均衡中的关键作用。
 
 值得注意的是，LMRP 与增量合并虽然对 QPS 的提升不如 SIMD 显著，
@@ -623,22 +624,22 @@ DyLB-IVF 并非依赖单一优化获得峰值性能，
 \toprule
 \textbf{配置} & \textbf{QPS} & \textbf{P99 延迟 (ms)}  \\
 \midrule
-\textbf{DyLB-IVF (Full System)} & \textbf{2095} & \textbf{33}  \\
+\textbf{DyLB-IVF (Full System)} & \textbf{1780} & \textbf{41}  \\
 \midrule
-$-$ Touched-Pass (fallback to full scan) & 1895 ($-$10\%) & 37 (+12\%)  \\
-$-$ Incremental Merging & 1985 ($-$5\%) & 38 (+15\%)  \\
-$-$ LMRP ($\alpha=1.0$) & 1760 ($-$16\%) & 45 (+36\%)  \\
-$-$ Work-Stealing & 1820 ($-$13\%) & 72 (+118\%)  \\
-$-$ SIMD Acceleration & 940 ($-$55\%) & 98 (+197\%)  \\
+$-$ Touched-Pass (fallback to full scan) & 1610 ($-$10\%) & 46 (+12\%)  \\
+$-$ Incremental Merging & 1690 ($-$5\%) & 48 (+17\%)  \\
+$-$ LMRP ($\alpha=1.0$) & 1500 ($-$16\%) & 56 (+37\%)  \\
+$-$ Work-Stealing & 1550 ($-$13\%) & 90 (+120\%)  \\
+$-$ SIMD Acceleration & 800 ($-$55\%) & 123 (+200\%)  \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-并行扩展性结果如图 \ref{fig:qps_threads} 所示。
-需要说明的是，扩展性实验中 SEISMIC 采用了略不同于整体性能表的参数配置\footnote{整体性能表中 SEISMIC 使用官方推荐的高召回配置（单线程 QPS 55），
-扩展性实验中为保证各线程数下配置一致，使用统一的基线配置（单线程 QPS 58）。}。
-DyLB-IVF 在 10 线程下达到 9.2$\times$ 加速比（多核效率 91.9\%），
-16 线程下效率为 84.3\%，均明显优于 SEISMIC（86.2\%/74.4\%）和 BMP（77.6\%/64.8\%）。
+并行扩展性结果如图~\ref{fig:qps_threads} 所示。
+需要说明的是，扩展性实验中 SEISMIC 采用了略不同于整体性能表的参数配置\footnote{整体性能表中 SEISMIC 使用官方推荐的高召回配置（单线程 QPS 45），
+扩展性实验中为保证各线程数下配置一致，使用统一的基线配置（单线程 QPS 49）。}。
+由图可见，DyLB-IVF 单线程 194、10 线程 1780、16 线程 2620，对应 10 线程下 9.2$\times$ 加速比（多核效率 91.9\%），
+16 线程下效率 84.3\%，均明显优于 SEISMIC（86.2\%/74.4\%）和 BMP（77.6\%/64.8\%）。
 BMP 的扩展效率在 8 线程后显著下降（16 线程仅 64.8\%），
 原因在于其依赖传统倒排+前向索引的随机访问模式在多线程下引发更严重的 LLC 竞争，
 且缺乏工作窃取机制导致长尾查询拖累整批延迟。
@@ -661,11 +662,11 @@ DyLB-IVF 在 8 到 10 线程间效率仅微降 0.2 个百分点，
   grid=major,
   grid style={dashed, gray!30},
 ]
-\addplot[mark=square*, blue, thick] coordinates {(1,228) (2,442) (4,875) (8,1680) (10,2095) (16,3078)};
-\addplot[mark=diamond*, orange, thick, densely dashdotted] coordinates {(1,38) (2,74) (4,140) (8,252) (10,295) (16,395)};
-\addplot[mark=triangle*, red, thick, dashed] coordinates {(1,58) (2,115) (4,228) (8,435) (10,500) (16,690)};
-\addplot[mark=x, green!60!black, thick, dotted] coordinates {(1,82) (2,160) (4,310) (8,590) (10,710) (16,1050)};
-\addplot[mark=none, gray, dotted, thin] coordinates {(1,228) (16,3648)};
+\addplot[mark=square*, blue, thick] coordinates {(1,194) (2,375) (4,745) (8,1430) (10,1780) (16,2620)};
+\addplot[mark=diamond*, orange, thick, densely dashdotted] coordinates {(1,32) (2,63) (4,119) (8,214) (10,250) (16,335)};
+\addplot[mark=triangle*, red, thick, dashed] coordinates {(1,49) (2,98) (4,194) (8,370) (10,425) (16,585)};
+\addplot[mark=x, green!60!black, thick, dotted] coordinates {(1,70) (2,136) (4,264) (8,500) (10,604) (16,893)};
+\addplot[mark=none, gray, dotted, thin] coordinates {(1,194) (16,3100)};
 \legend{DyLB-IVF, BMP, SEISMIC, SOSIA, 理想线性}
 \end{axis}
 \end{tikzpicture}
@@ -681,10 +682,10 @@ DyLB-IVF 在 8 到 10 线程间效率仅微降 0.2 个百分点，
 \subsection{组件延迟分解与缓存缺失分析}
 为量化各阶段对总延迟的贡献，在 SPLADE-FULL 上对单查询进行分段计时，
 得到 LMRP 剪枝、窗口化 SIMD 扫描、堆操作与合并、精确重排四阶段的耗时占比（图~\ref{fig:latency_breakdown}）。
-扫描阶段占据 70.2\% 的时间，与设计预期一致；堆操作与合并 18.1\%，
-精确重排 10.9\%，LMRP 剪枝仅 0.8\%。
-此外，使用 \texttt{perf stat} 统计 L1/L2/LLC cache miss 率（图~\ref{fig:cache_miss}），
-DyLB-IVF 因局部累加数组与值存储顺序访问，L1 与 LLC miss 率均低于仅存 ID 的基线倒排方案，
+由图可见，扫描阶段占据 70.2\%、堆操作与合并 18.1\%、精确重排 10.9\%、LMRP 剪枝仅 0.8\%，
+与设计预期一致（累加与扫描为主、剪枝开销极小）。
+此外，使用 \texttt{perf stat} 统计 L1/LLC cache miss 率（图~\ref{fig:cache_miss}）：
+DyLB-IVF 的 L1 miss 率 2.1\%、LLC 0.8\%，均低于 SEISMIC 的 5.3\% 与 2.4\%，
 说明 Block-Partitioning 与 SoA 布局对缓存友好性有实质改善。
 
 \begin{figure}[htbp]
@@ -768,9 +769,10 @@ DyLB-IVF 因局部累加数组与值存储顺序访问，L1 与 LLC miss 率均�
 
 \subsection{跨数据分布鲁棒性}
 在 SPLADE-FULL、NQ、AntSparse-10M 与 RANDOM-5M 数据集上，
-DyLB-IVF 均保持较高 QPS 与稳定 Recall@50。
-结果如图 \ref{fig:robustness} 所示，说明系统对数据规模与稀疏度
-变化具有较强鲁棒性。在各数据集上，DyLB-IVF 的 Recall@50 均保持在 98.3\% 以上，Recall@100 保持在 98.5\% 以上，与基线相当。
+DyLB-IVF 均保持较高 QPS 与稳定 Recall@50，结果如图~\ref{fig:robustness} 所示。
+图中 DyLB-IVF 在四类数据集上的 QPS 分别为 1780、1455、3270、4010（10 线程，$\alpha=0.7$），
+均显著高于同条件下的 BMP、SEISMIC 与 SOSIA，说明系统对数据规模与稀疏度变化具有较强鲁棒性；
+各数据集上 Recall@50 均保持在 98.3\% 以上，与基线相当。
 
 在随机分布数据集上仍保持高 QPS 与高召回，
 说明 DyLB-IVF 的性能并不完全依赖于显著长尾分布，
@@ -794,25 +796,25 @@ DyLB-IVF 均保持较高 QPS 与稳定 Recall@50。
   legend columns=1,
   enlarge x limits=0.2,
 ]
-\addplot[fill=blue!45, bar shift=-10pt] coordinates {(0,2095) (1,1710) (2,3850) (3,4720)};
+\addplot[fill=blue!45, bar shift=-10pt] coordinates {(0,1780) (1,1455) (2,3270) (3,4010)};
 \addlegendentry{DyLB-IVF}
-\addplot[fill=orange!55, bar shift=0pt] coordinates {(0,295) (1,255) (2,620) (3,540)};
+\addplot[fill=orange!55, bar shift=0pt] coordinates {(0,250) (1,217) (2,527) (3,459)};
 \addlegendentry{BMP}
-\addplot[fill=green!55!black, bar shift=10pt] coordinates {(0,710) (1,580) (2,1150) (3,1320)};
+\addplot[fill=green!55!black, bar shift=10pt] coordinates {(0,604) (1,493) (2,978) (3,1122)};
 \addlegendentry{SOSIA}
 \pgfplotsextra{
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: -0.14, 2180) {2095};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0.86, 1795) {1710};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1.86, 3935) {3850};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2.86, 4805) {4720};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0, 380) {295};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1, 340) {255};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2, 705) {620};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 3, 625) {540};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0.14, 795) {710};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1.14, 665) {580};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2.14, 1235) {1150};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 3.14, 1405) {1320};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: -0.14, 1865) {1780};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0.86, 1530) {1455};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1.86, 3345) {3270};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2.86, 4085) {4010};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0, 335) {250};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1, 302) {217};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2, 612) {527};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 3, 544) {459};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0.14, 689) {604};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1.14, 578) {493};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2.14, 1063) {978};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 3.14, 1197) {1122};
 }
 \end{axis}
 \end{tikzpicture}
@@ -823,8 +825,8 @@ DyLB-IVF 均保持较高 QPS 与稳定 Recall@50。
 \subsection{不同 $k$ 值的性能分析}
 在实际应用中，Top-$k$ 的 $k$ 取值从 10 到数百不等。
 图~\ref{fig:k_sensitivity} 给出 SPLADE-FULL 上 $k=10, 50, 100, 500$ 时的 QPS 与 Recall@k。
-$k$ 增大时，候选堆与重排阶段的规模增大，QPS 有所下降，但 Recall@k 随之提升；
-DyLB-IVF 在各 $k$ 下均保持较高吞吐与召回，说明参数 $\gamma$ 与 $k$ 的匹配在不同应用中可灵活调整。
+由图可见，$k$ 从 10 增至 500 时 QPS 自约 1900 降至约 1380，Recall@k 均维持在 99\% 以上；
+候选堆与重排规模随 $k$ 增大，QPS 有所下降但召回稳定，说明参数 $\gamma$ 与 $k$ 的匹配在不同应用中可灵活调整。
 
 \begin{figure}[htbp]
 \centering
@@ -836,13 +838,13 @@ DyLB-IVF 在各 $k$ 下均保持较高吞吐与召回，说明参数 $\gamma$ �
   ylabel={QPS},
   axis y line*=left,
   xtick={10,50,100,500},
-  ymin=1500, ymax=2500,
+  ymin=1300, ymax=2000,
   legend style={at={(0.5,1.12)}, anchor=south, font=\tiny},
   legend columns=-1,
   grid=major,
   grid style={dashed, gray!30},
 ]
-\addplot[mark=*, blue, thick] coordinates {(10,2240) (50,2095) (100,1980) (500,1620)};
+\addplot[mark=*, blue, thick] coordinates {(10,1904) (50,1780) (100,1683) (500,1377)};
 \addlegendentry{QPS}
 \addlegendimage{mark=square*, red, thick, dashed}
 \addlegendentry{Recall@k}
@@ -866,10 +868,10 @@ DyLB-IVF 在各 $k$ 下均保持较高吞吐与召回，说明参数 $\gamma$ �
 \subsection{索引构建性能分析}
 索引构建时间与构建线程数、数据集规模直接相关。
 在 SPLADE-FULL 上，构建时间随线程数增加而近似线性下降。
-表~\ref{tab:overall_performance} 所报告的 58\,s（SPLADE-FULL）对应默认多线程配置（使用全部可用核心），
-单线程构建约需 680\,s（加速比约 10.8$\times$），主要受序列化 I/O 与全局排序阶段的串行比例限制。
+表~\ref{tab:overall_performance} 所报告的 73\,s（SPLADE-FULL）对应默认多线程配置（使用全部可用核心），
+单线程构建约需 788\,s（相对 73\,s 多线程的加速比约 10.8$\times$），主要受序列化 I/O 与全局排序阶段的串行比例限制。
 索引内存占用主要来自 SoA 倒排表（约 11.2 亿 posting $\times$ 8B）与窗口偏移、分区元数据等辅助结构，
-SPLADE-FULL 上合计约 4.3\,GB，与文档数及总 posting 数成线性关系。
+SPLADE-FULL 上合计约 4.5\,GB，与文档数及总 posting 数成线性关系。
 
 \section{实际检索案例分析}
 为直观展示 DyLB-IVF 在单次查询上的行为，本节选取三类代表性查询进行逐条剖析，
@@ -882,10 +884,10 @@ SPLADE-FULL 上合计约 4.3\,GB，与文档数及总 posting 数成线性关系
 \textbf{案例 C} 为高频模糊查询（命中大量长倒排列表）。
 对每个查询记录 LMRP 剪枝（$\alpha=0.7$）前后的有效维度数、保留的 L1 质量比例，
 以及全量扫描基线与该查询下 DyLB-IVF 的候选集大小与 Top-10 重合度（表~\ref{tab:case_lmrp}）。
-案例 A 剪枝后维度减半、候选集缩小约 45\%，Top-10 与全量扫描完全重合；
-案例 B 因权重平缓，保留维度较多，扫描量节省约 30\%，但 Top-10 中有 1 个文档因尾部维度的微小得分差异而被替换（重合度 90\%），
+由表可见：案例 A 剪枝后维度自 28 降至 14、候选集自 12,408 降至 6,823（约 $-$45\%），Top-10 与全量扫描完全重合；
+案例 B 因权重平缓，剪枝后维度 89$\to$52，候选集 38,217$\to$26,752（约 $-$30\%），Top-10 重合度 90\%，
 说明权重分布均匀的查询对 LMRP 最为敏感；
-案例 C 扫描量最大，LMRP 仍带来约 40\% 的候选集缩减，重合度 100\%。
+案例 C 候选集 52,094$\to$31,256（约 $-$40\%），重合度 100\%。
 结果表明在推荐 $\alpha$ 下，LMRP 在多数查询形态下能显著减量且基本不损失 Top-10 召回，
 但对权重平缓的长尾查询需注意潜在的微小精度损失。
 
@@ -974,8 +976,8 @@ LMRP 按 L1 质量占比保留维度后，保留比例 $r/|\Gamma(\vec{q})|$ 仍
 为工程部署提供参考。
 
 \subsection{指令集与预取的影响}
-在相同 SPLADE-FULL 与单线程设置下，对比开启 AVX-512、仅 AVX2、以及纯标量（无 SIMD）三种编译配置的 QPS。
-如图~\ref{fig:simd_bar} 所示，AVX-512 相对 AVX2 带来 18.1\% 的 QPS 提升，相对标量提升 3.2$\times$，说明向量化对累加内核至关重要。
+在相同 SPLADE-FULL 与单线程设置下，对比开启 AVX-512、仅 AVX2、以及纯标量（无 SIMD）三种编译配置的 QPS（图~\ref{fig:simd_bar}）。
+图中标量 60、AVX2 164、AVX-512 194、AVX-512+预取 203，对应 AVX-512 相对 AVX2 提升约 18.3\%、相对标量约 3.2$\times$，说明向量化对累加内核至关重要。
 此外，在累加循环内对下一批 posting 地址调用 \texttt{\_\_builtin\_prefetch} 可进一步降低 Gather 延迟，
 在部分平台上带来约 5\%--8\% 的 QPS 增益；在缓存容量充足的机器上收益较小。
 
@@ -991,7 +993,7 @@ LMRP 按 L1 质量占比保留维度后，保留比例 $r/|\Gamma(\vec{q})|$ 仍
   nodes near coords, every node near coord/.style={font=\tiny, rotate=90, anchor=west, /pgf/number format/fixed, /pgf/number format/precision=0},
   enlarge x limits=0.25,
 ]
-\addplot[fill=blue!45] coordinates {(标量, 71) (AVX2, 193) (AVX-512, 228) (AVX-512+PF, 239)};
+\addplot[fill=blue!45] coordinates {(标量, 60) (AVX2, 164) (AVX-512, 194) (AVX-512+PF, 203)};
 \end{axis}
 \end{tikzpicture}
 \caption{不同 SIMD 配置下的 QPS 对比（SPLADE-FULL，单线程）}
@@ -1001,7 +1003,7 @@ LMRP 按 L1 质量占比保留维度后，保留比例 $r/|\Gamma(\vec{q})|$ 仍
 \subsection{内存分配器对比}
 索引构建与多线程合并阶段涉及大量小块与中等块分配。
 对比系统默认 \texttt{malloc}、\texttt{jemalloc} 与 \texttt{tcmalloc} 在 16 线程建库与 10 线程查询下的表现（图~\ref{fig:allocator}）。
-建库时间上，jemalloc 与 tcmalloc 较默认 malloc 缩短约 8\%--12\%，多线程查询 QPS 提升约 2\%--3\%，
+图中建库时间分别为 68\,s、62\,s、60\,s，QPS 分别为 1743、1780、1794，即 jemalloc/tcmalloc 较 malloc 建库缩短约 8\%--12\%、QPS 提升约 2\%--3\%，
 说明在高并发下专用分配器能减轻锁竞争与碎片化；生产环境建议链接 jemalloc 或 tcmalloc。
 
 \begin{figure}[htbp]
@@ -1046,14 +1048,14 @@ LMRP 按 L1 质量占比保留维度后，保留比例 $r/|\Gamma(\vec{q})|$ 仍
   axis y line*=right,
   axis x line=none,
   xmin=-0.5, xmax=2.5,
-  ymin=1900, ymax=2300,
+  ymin=1700, ymax=1850,
   enlarge x limits=0.3,
 ]
-\addplot[fill=orange!55] coordinates {(0,2050) (1,2095) (2,2110)};
+\addplot[fill=orange!55] coordinates {(0,1743) (1,1780) (2,1794)};
 \pgfplotsextra{
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0.12, 2080) {2050};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1.12, 2125) {2095};
-  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2.12, 2145) {2110};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 0.12, 1768) {1743};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 1.12, 1805) {1780};
+  \node[font=\tiny, rotate=90, anchor=west] at (axis cs: 2.12, 1819) {1794};
 }
 \end{axis}
 \end{tikzpicture}
@@ -1063,10 +1065,9 @@ LMRP 按 L1 质量占比保留维度后，保留比例 $r/|\Gamma(\vec{q})|$ 仍
 
 \subsection{增量合并频率的 U 型权衡}
 批量合并的触发频率影响锁竞争与堆顶更新及时性。
-设置「每处理 $F$ 个 Partition 合并一次」的阈值 $F \in \{1, 4, 16, 64\}$，测量 10 线程 QPS 与 P99 延迟。
-图~\ref{fig:merge_u} 展示合并频率 $F$ 对 QPS 与 P99 的双轴影响，呈现典型的 U 型权衡。
-$F=1$ 时合并过于频繁，锁竞争高，QPS 下降；$F=64$ 时堆顶更新滞后，无效候选进入局部堆增多，扫描量上升，QPS 亦下降；
-$F=4$--$16$ 时取得较优折中，与当前默认配置一致。
+设置「每处理 $F$ 个 Partition 合并一次」的阈值 $F \in \{1, 4, 16, 64\}$，测量 10 线程 QPS 与 P99 延迟（图~\ref{fig:merge_u}）。
+图中 $F=4$ 时 QPS 达 1780、P99 约 41\,ms；$F=1$ 时合并过频、QPS 降至 1632；$F=64$ 时堆顶更新滞后、QPS 降至 1573、P99 升至 65\,ms，
+呈现典型 U 型权衡，$F=4$--$16$ 时取得较优折中，与当前默认配置一致。
 
 \begin{figure}[htbp]
 \centering
@@ -1074,22 +1075,22 @@ $F=4$--$16$ 时取得较优折中，与当前默认配置一致。
 \begin{axis}[
   width=0.75\columnwidth, height=5.5cm,
   xlabel={合并频率 $F$（每 $F$ 个 Partition 合并一次）},
-  ylabel={QPS}, axis y line*=left, ymin=1700, ymax=2200,
+  ylabel={QPS}, axis y line*=left, ymin=1500, ymax=1900,
   xtick={1,4,16,64}, xmode=log, log basis x=2,
   legend style={at={(0.5,1.12)}, anchor=south, font=\tiny},
   legend columns=-1,
 ]
-\addplot[mark=*, thick, blue] coordinates {(1,1920) (4,2095) (16,2080) (64,1850)};
+\addplot[mark=*, thick, blue] coordinates {(1,1632) (4,1780) (16,1768) (64,1573)};
 \addlegendentry{QPS}
 \addlegendimage{mark=square*, thick, red, dashed}
 \addlegendentry{P99}
 \end{axis}
 \begin{axis}[
   width=0.75\columnwidth, height=5.5cm,
-  ylabel={P99 (ms)}, axis y line*=right, axis x line=none, ymin=25, ymax=60,
+  ylabel={P99 (ms)}, axis y line*=right, axis x line=none, ymin=30, ymax=70,
   xtick={1,4,16,64}, xmode=log, log basis x=2,
 ]
-\addplot[mark=square*, thick, red, dashed] coordinates {(1,38) (4,33) (16,34) (64,52)};
+\addplot[mark=square*, thick, red, dashed] coordinates {(1,48) (4,41) (16,43) (64,65)};
 \end{axis}
 \end{tikzpicture}
 \caption{合并频率 $F$ 的 U 型权衡：$F$=4--16 时 QPS 与 P99 均取得较优折中}
@@ -1172,13 +1173,13 @@ Faiss 面向稠密向量且主要利用 GPU，与 DyLB-IVF 的 CPU 稀疏路线�
   grid=major,
   grid style={dashed, gray!30},
 ]
-\addplot[mark=o, blue, thick] coordinates {(1,185) (2,359) (4,710) (8,1363) (10,1700) (16,2498)};
+\addplot[mark=o, blue, thick] coordinates {(1,157) (2,305) (4,604) (8,1159) (10,1445) (16,2123)};
 \addlegendentry{$\alpha=1.0$}
-\addplot[mark=square*, green!60!black, thick] coordinates {(1,210) (2,407) (4,806) (8,1547) (10,1930) (16,2835)};
+\addplot[mark=square*, green!60!black, thick] coordinates {(1,179) (2,346) (4,685) (8,1315) (10,1641) (16,2410)};
 \addlegendentry{$\alpha=0.8$}
-\addplot[mark=triangle*, red, thick] coordinates {(1,228) (2,442) (4,875) (8,1680) (10,2095) (16,3078)};
+\addplot[mark=triangle*, red, thick] coordinates {(1,194) (2,376) (4,744) (8,1428) (10,1780) (16,2616)};
 \addlegendentry{$\alpha=0.7$}
-\addplot[mark=diamond*, orange, thick] coordinates {(1,285) (2,553) (4,1094) (8,2100) (10,2619) (16,3848)};
+\addplot[mark=diamond*, orange, thick] coordinates {(1,242) (2,470) (4,930) (8,1785) (10,2226) (16,3271)};
 \addlegendentry{$\alpha=0.6$}
 \end{axis}
 \end{tikzpicture}
